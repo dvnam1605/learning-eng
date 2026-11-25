@@ -25,4 +25,6 @@ Tiến độ học được lưu trong trình duyệt của từng máy (điện
 2. Chạy `sh build.sh` để tạo lại `index.html`.
 3. Commit và push lên nhánh `main`. GitHub Pages tự cập nhật sau khoảng 1 phút.
 
+Logo và biểu tượng (thư mục `icons/`) được tạo bằng `node make-icons.js`.
+
 Cách nhanh nhất: mở Claude Code, nhờ *"clone repo dvnam1605/learning-eng, thêm 30 từ TOEIC về chủ đề X rồi deploy lại"*.
