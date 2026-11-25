@@ -236,8 +236,9 @@ kbd{font:500 .68rem var(--f-body);border:1px solid currentColor;border-radius:4p
 .err{color:var(--red);margin:0}
 .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.voice-btn{align-self:center}
-#voice-panel{margin-bottom:18px}
+.hbtns{display:flex;gap:6px;align-self:center;flex-wrap:wrap}
+#voice-panel,#remind-panel{margin-bottom:18px}
+input[type="time"]{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.45rem .7rem;font-size:16px}
 .vpanel{gap:14px}
 .vpanel select{width:100%}
 input[type="range"]{width:100%;accent-color:var(--violet)}
@@ -259,9 +260,13 @@ body:not(.speaking) .stop-tts{display:none}
       </div>
       <div class="stats" aria-label="Tiến độ hôm nay">
         <div class="stat"><b id="st-today">0</b><span>thẻ cần học hôm nay</span></div>
-        <div class="stat"><b><span id="st-known">0</span><span class="muted" style="font-size:.9rem;font-weight:600">/<span id="st-total">0</span></span></b><span>từ đã thuộc</span></div>
+        <div class="stat" title="Từ bạn đã bắt đầu học nhưng chưa qua đủ 4 lần ôn"><b id="st-learning">0</b><span>từ đang học</span></div>
+        <div class="stat" title="Nhớ được qua khoảng 4 lần ôn, cách nhau 1, 3, 7, 14 ngày"><b><span id="st-known">0</span><span class="muted" style="font-size:.9rem;font-weight:600">/<span id="st-total">0</span></span></b><span>từ đã thuộc</span></div>
         <div class="stat"><b id="st-streak">0</b><span>ngày học liên tiếp</span></div>
-        <button id="voice-btn" class="btn sm voice-btn" type="button" aria-expanded="false" aria-controls="voice-panel">Giọng đọc</button>
+        <div class="hbtns">
+          <button id="voice-btn" class="btn sm" type="button" aria-expanded="false" aria-controls="voice-panel">Giọng đọc</button>
+          <button id="remind-btn" class="btn sm" type="button" aria-expanded="false" aria-controls="remind-panel">Nhắc học</button>
+        </div>
       </div>
     </div>
     <nav class="tabs" aria-label="Chế độ luyện tập">
@@ -278,6 +283,7 @@ body:not(.speaking) .stop-tts{display:none}
 
 <main class="wrap">
   <div id="voice-panel" hidden></div>
+  <div id="remind-panel" hidden></div>
   <section id="v-cards"></section>
   <section id="v-quiz" hidden></section>
   <section id="v-order" hidden></section>
@@ -1256,7 +1262,7 @@ function normalize(o){
   return b;
 }
 let S = blankState();
-let P = {cardMode:"recall", quizSrc:"mix", quizType:"type", dcLen:"all", p2exam:false, ttsSrc:"claude", claudeVoice:"buttery", voiceURI:"", rate:1, randomVoice:false};
+let P = {cardMode:"recall", quizSrc:"mix", quizType:"type", dcLen:"all", p2exam:false, ttsSrc:"claude", claudeVoice:"buttery", voiceURI:"", rate:1, randomVoice:false, remindTime:"20:00"};
 
 function loadLocal(){ try{ const raw = localStorage.getItem(LS_KEY); if(raw) S = normalize(JSON.parse(raw)); }catch(e){} }
 function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
@@ -1585,6 +1591,83 @@ function renderVoicePanel(){
   }
   box.replaceChildren(h("div", {class:"sheet plain vpanel"}, kids));
 }
+/* ============================================================
+   NHẮC HỌC — trang web không tự gửi thông báo khi đã đóng,
+   nên tạo sự kiện trong lịch điện thoại (Google Calendar hoặc file .ics).
+   ============================================================ */
+const SITE_URL = "https://dvnam1605.github.io/learning-eng/";
+const IN_CLAUDE = !!(window.claude && window.claude.use);
+function gcalDate(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00"; }
+function gcalLink(start, daily){
+  const end = new Date(start.getTime() + 15 * 60000);
+  const p = new URLSearchParams({action:"TEMPLATE", text:"Ôn từ vựng tiếng Anh · Từ Trong Câu", dates:gcalDate(start) + "/" + gcalDate(end), details:"Mở " + SITE_URL + " để ôn các thẻ đến hạn."});
+  try{ const tz = Intl.DateTimeFormat().resolvedOptions().timeZone; if(tz) p.set("ctz", tz); }catch(e){}
+  if(daily) p.set("recur", "RRULE:FREQ=DAILY");
+  return "https://calendar.google.com/calendar/render?" + p.toString();
+}
+function icsUtc(d){ return d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); }
+function downloadIcs(start, daily){
+  const end = new Date(start.getTime() + 15 * 60000);
+  const L = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Tu Trong Cau//VI","CALSCALE:GREGORIAN","METHOD:PUBLISH","BEGIN:VEVENT",
+    "UID:" + Date.now() + "@tu-trong-cau","DTSTAMP:" + icsUtc(new Date()),"DTSTART:" + icsUtc(start),"DTEND:" + icsUtc(end)];
+  if(daily) L.push("RRULE:FREQ=DAILY");
+  L.push("SUMMARY:Ôn từ vựng tiếng Anh","DESCRIPTION:Mở " + SITE_URL + " để ôn các thẻ đến hạn.","URL:" + SITE_URL,
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:Đến giờ ôn từ vựng","TRIGGER:PT0M","END:VALARM","END:VEVENT","END:VCALENDAR");
+  try{
+    const blob = new Blob([L.join("\r\n") + "\r\n"], {type:"text/calendar;charset=utf-8"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = daily ? "nhac-hoc-hang-ngay.ics" : "nhac-on-the.ics";
+    document.body.append(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }catch(e){ toast("Không tải được file lịch trên trình duyệt này. Hãy dùng Google Calendar."); }
+}
+function nextDue(){
+  const now = Date.now();
+  const ds = allVocab().map(v => S.srs[v.id] && S.srs[v.id].d).filter(d => d && d > now).sort((a, b) => a - b);
+  if(!ds.length) return null;
+  return {at:new Date(ds[0]), n:ds.filter(d => d <= ds[0] + 36e5).length};
+}
+function fmtWhen(d){
+  const t = new Date(), tm = new Date(); tm.setDate(t.getDate() + 1);
+  const day = ds(d) === ds(t) ? "hôm nay" : ds(d) === ds(tm) ? "ngày mai" : "ngày " + d.getDate() + "/" + (d.getMonth() + 1);
+  return pad(d.getHours()) + ":" + pad(d.getMinutes()) + " " + day;
+}
+function nextDailyAt(hhmm){
+  const [hh, mm] = String(hhmm || "20:00").split(":").map(Number);
+  const d = new Date(); d.setHours(hh || 0, mm || 0, 0, 0);
+  if(d.getTime() <= Date.now()) d.setDate(d.getDate() + 1);
+  return d;
+}
+function calButtons(start, daily){
+  return h("div", {class:"actions"},
+    h("a", {class:"btn primary sm", href:gcalLink(start, daily), target:"_blank", rel:"noopener"}, "Thêm vào Google Calendar"),
+    IN_CLAUDE ? null : h("button", {class:"btn sm", type:"button", onclick:() => downloadIcs(start, daily)}, "Lịch iPhone (.ics)"));
+}
+function renderRemindPanel(){
+  const box = $("#remind-panel"); if(!box || box.hidden) return;
+  const c = counts(), nd = nextDue();
+  const kids = [h("div", {class:"row"}, h("div", {class:"grow"}, h("p", {class:"label"}, "Nhắc học"),
+      h("p", {class:"small muted", style:"margin:2px 0 0"}, "Trang web không tự gửi thông báo khi bạn đã đóng nó, nên hãy để lịch trên điện thoại nhắc bạn. Lịch sẽ báo đúng giờ và có link mở lại trang.")),
+    h("button", {class:"btn ghost sm", type:"button", onclick:() => togglePanel("remind", false)}, "Đóng"))];
+  kids.push(h("div", {class:"sub"}, h("h3", {}, "Lần ôn tới"),
+    c.due ? h("p", {class:"meaning", style:"font-size:1rem"}, "Bạn đang có " + c.due + " thẻ cần ôn ngay bây giờ.") : null,
+    nd ? [h("p", {style:"margin:0 0 8px"}, "Thẻ tiếp theo đến hạn lúc ", h("b", {}, fmtWhen(nd.at)), " (" + nd.n + " thẻ). Thẻ bấm “Hơi khó” sẽ quay lại sau khoảng 12 giờ."), calButtons(nd.at, false)]
+       : (!c.due ? h("p", {class:"muted", style:"margin:0"}, "Chưa có thẻ nào được hẹn ôn. Hãy học vài thẻ trước đã.") : null)));
+  const t = h("input", {type:"time", id:"remind-time", "aria-label":"Giờ nhắc mỗi ngày", onchange:e => { P.remindTime = e.target.value || "20:00"; savePrefs(); renderRemindPanel(); }});
+  t.value = P.remindTime || "20:00";
+  kids.push(h("div", {class:"sub"}, h("h3", {}, "Nhắc mỗi ngày"),
+    h("div", {class:"actions", style:"margin-bottom:8px"}, h("label", {for:"remind-time"}, "Nhắc lúc"), t, h("span", {class:"small muted"}, "lặp lại hằng ngày")),
+    calButtons(nextDailyAt(P.remindTime), true)));
+  kids.push(h("p", {class:"small muted", style:"margin:0"}, IN_CLAUDE
+    ? "Android và máy tính: chọn Google Calendar rồi bấm Lưu. Nếu dùng iPhone, mở bản GitHub để tải file lịch cho ứng dụng Lịch."
+    : "Android: chọn Google Calendar rồi bấm Lưu. iPhone: chọn Lịch iPhone (.ics), mở file rồi bấm Thêm vào lịch."));
+  box.replaceChildren(h("div", {class:"sheet plain vpanel"}, kids));
+}
+function togglePanel(name, open){
+  const box = $("#" + name + "-panel"), btn = $("#" + name + "-btn");
+  box.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+  if(open){ (name === "voice" ? renderVoicePanel : renderRemindPanel)(); box.scrollIntoView({block:"nearest"}); }
+}
 function toggleVoicePanel(open){
   const box = $("#voice-panel"), btn = $("#voice-btn");
   box.hidden = !open; btn.setAttribute("aria-expanded", String(open));
@@ -1640,11 +1723,13 @@ function counts(){
   }
   const intro = S.newDay.date === today() ? S.newDay.n : 0;
   const newAvail = Math.min(Math.max(0, NEW_PER_DAY - intro), all.length - started);
-  return {due, newAvail, known, total:all.length};
+  return {due, newAvail, known, learning:started - known, total:all.length};
 }
 function renderStats(){
   const c = counts();
   $("#st-today").textContent = c.due + c.newAvail;
+  $("#st-learning").textContent = c.learning;
+  if(!$("#remind-panel").hidden) renderRemindPanel();
   $("#st-known").textContent = c.known;
   $("#st-total").textContent = c.total;
   $("#st-streak").textContent = streak();
@@ -1697,7 +1782,12 @@ function checkCard(){
 function rate(g){
   const card = fc.queue.shift(); if(!card) return;
   const wasNew = !S.srs[card.id];
+  const wasKnown = !wasNew && S.srs[card.id].b >= 4;
   S.srs[card.id] = schedule(S.srs[card.id], g);
+  const ns = S.srs[card.id];
+  if(g === "again") toast("“" + card.w + "” sẽ quay lại ngay trong buổi này.");
+  else if(ns.b >= 4 && !wasKnown) toast("Đã thuộc “" + card.w + "”! Hẹn ôn lại sau " + fmtIv(ns.d - Date.now()) + ".");
+  else toast("“" + card.w + "”: bước " + Math.min(ns.b, 4) + "/4 tới “đã thuộc”. Ôn lại sau " + fmtIv(ns.d - Date.now()) + "." + (g === "hard" ? " Bấm “Nhắc học” để đặt lịch nhắc." : ""));
   if(wasNew){ if(S.newDay.date !== today()) S.newDay = {date:today(), n:0}; S.newDay.n++; }
   if(g === "again") fc.queue.splice(Math.min(3, fc.queue.length), 0, card);
   fc.flipped = false; fc.hint = false; fc.typed = ""; fc.res = null;
@@ -1727,7 +1817,7 @@ function renderCards(){
     seg([["recall","Nhớ từ"],["recog","Hiểu nghĩa"]], P.cardMode, m => { P.cardMode = m; savePrefs(); fc.flipped = false; renderCards(); }, "Kiểu thẻ"));
   const card = fc.queue[0];
   root.replaceChildren(
-    head("Thẻ ghi nhớ", "Mỗi thẻ là một câu thật. Thẻ bạn nhớ chắc sẽ được hẹn ôn thưa dần, thẻ hay quên sẽ quay lại sớm."),
+    head("Thẻ ghi nhớ", "Mỗi thẻ là một câu thật. Thẻ bạn nhớ sẽ được hẹn ôn thưa dần (1, 3, 7, 14 ngày). Một từ được tính là “đã thuộc” sau khoảng 4 lần ôn nhớ được; trước đó nó nằm ở “đang học”."),
     bar, card ? cardSheet(card) : cardsDone());
 }
 function cardSheet(v){
@@ -2197,7 +2287,7 @@ function renderWrite(){
    7. KHO TỪ
    ============================================================ */
 const lb = {q:"", tag:"all", open:null, adding:false, manual:false, word:"", ctx:"", mvi:"", mex:"", mexvi:"", busy:false, ctl:null, draft:null, err:"", confirmDel:null, confirmReset:false};
-function statusOf(v){ const s = S.srs[v.id]; if(!s) return ["st-new","Mới"]; if(s.b >= 4) return ["st-known","Đã thuộc"]; return ["st-learn","Đang học"]; }
+function statusOf(v){ const s = S.srs[v.id]; if(!s) return ["st-new","Mới"]; if(s.b >= 4) return ["st-known","Đã thuộc"]; return ["st-learn","Đang học " + s.b + "/4"]; }
 function validateCard(r, w){
   if(!r || typeof r !== "object") return null;
   const str = x => typeof x === "string" ? x.trim() : "";
@@ -2364,7 +2454,8 @@ document.addEventListener("click", e => {
   if(b) speak(b.getAttribute("data-say"), b.getAttribute("data-slow") === "1");
 });
 $("#stop-tts").addEventListener("click", stopSpeaking);
-$("#voice-btn").addEventListener("click", () => toggleVoicePanel($("#voice-panel").hidden));
+$("#voice-btn").addEventListener("click", () => togglePanel("voice", $("#voice-panel").hidden));
+$("#remind-btn").addEventListener("click", () => togglePanel("remind", $("#remind-panel").hidden));
 document.addEventListener("keydown", e => {
   if(e.target.closest("input, textarea, select")) return;
   if(e.metaKey || e.ctrlKey || e.altKey) return;
