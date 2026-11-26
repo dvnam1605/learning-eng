@@ -237,6 +237,21 @@ kbd{font:500 .68rem var(--f-body);border:1px solid currentColor;border-radius:4p
 .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .hbtns{display:flex;gap:6px;align-self:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:16px}
+.plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.plan li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
+.plan li .check{flex:1;min-width:0}
+.plan li.done .check span{color:var(--muted);text-decoration:line-through}
+.phase h3{font-family:var(--f-display);font-weight:700;font-size:1.1rem;margin:0 0 6px}
+.phase ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.phase+.phase{margin-top:6px}
+.princ{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:12px}
+.princ p{margin:2px 0 0}
+.princ .use{color:var(--violet);font-size:.9rem}
+.parts{margin:0;display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:10px 16px}
+.parts dt{font-weight:700}
+.parts dd{margin:0}
+@media (max-width:540px){.parts{grid-template-columns:1fr;gap:2px}.parts dd{margin-bottom:10px}}
 #voice-panel,#remind-panel{margin-bottom:18px}
 input[type="time"]{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:.45rem .7rem;font-size:16px}
 .vpanel{gap:14px}
@@ -277,6 +292,7 @@ body:not(.speaking) .stop-tts{display:none}
       <a href="#hoi-dap">Hỏi – Đáp</a>
       <a href="#dat-cau">Đặt câu</a>
       <a href="#kho-tu">Kho từ</a>
+      <a href="#lo-trinh">Lộ trình 900</a>
     </nav>
   </div>
 </header>
@@ -291,6 +307,7 @@ body:not(.speaking) .stop-tts{display:none}
   <section id="v-part2" hidden></section>
   <section id="v-write" hidden></section>
   <section id="v-lib" hidden></section>
+  <section id="v-guide" hidden></section>
 </main>
 <button id="stop-tts" class="btn stop-tts" type="button">Dừng đọc</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -300,7 +317,7 @@ body:not(.speaking) .stop-tts{display:none}
    DỮ LIỆU — mỗi từ đi kèm câu ví dụ, cụm hay đi cùng, lưu ý và một câu trắc nghiệm.
    Trong câu ví dụ đầu tiên, phần cần học được bọc trong *dấu sao*.
    ============================================================ */
-const TAGS = { work:"Công sở · TOEIC", col:"Collocation", conf:"Dễ nhầm", phr:"Phrasal verb", p1:"Tả tranh (Part 1)", daily:"Hằng ngày", mine:"Từ của tôi" };
+const TAGS = { adv:"Nâng cao 800+", work:"Công sở · TOEIC", col:"Collocation", conf:"Dễ nhầm", phr:"Phrasal verb", p1:"Tả tranh (Part 1)", daily:"Hằng ngày", mine:"Từ của tôi" };
 
 const VOCAB = [
  {id:"v1",w:"make a decision",pos:"cụm động từ",ipa:"/meɪk ə dɪˈsɪʒ.ən/",vi:"đưa ra quyết định",tags:["col","work"],
@@ -1102,10 +1119,351 @@ const VOCAB = [
   ex:[["The match was *called off* because of the rain.","Trận đấu bị hủy vì mưa."],["They called off the meeting at the last minute.","Họ hủy cuộc họp vào phút chót."]],
   col:["call off a meeting","= cancel"],
   note:"call off = cancel; put off = postpone (hoãn). Hai từ hay bị nhầm.",
-  cz:{s:"The outdoor concert was called ___ due to the storm.",a:"off",o:["on","out","up"],why:"Hủy bỏ → call off."}}
+  cz:{s:"The outdoor concert was called ___ due to the storm.",a:"off",o:["on","out","up"],why:"Hủy bỏ → call off."}},
+ /* ---------- Nâng cao 800+ ---------- */
+ {id:"v161",w:"comply with",pos:"động từ",ipa:"/kəmˈplaɪ wɪð/",vi:"tuân thủ",tags:["adv","work"],
+  ex:[["All products must *comply with* safety standards.","Mọi sản phẩm phải tuân thủ tiêu chuẩn an toàn."],["Failure to comply may result in a fine.","Không tuân thủ có thể bị phạt."]],
+  col:["comply with rules/regulations","compliance (n)","in compliance with"],
+  note:"Giới từ cố định là with. Danh từ compliance rất hay ra ở Part 7.",
+  cz:{s:"All employees must comply ___ the new safety regulations.",a:"with",o:["to","by","for"],why:"comply with sth."}},
+ {id:"v162",w:"adhere to",pos:"động từ",ipa:"/ədˈhɪər tuː/",vi:"tuân theo, bám sát",tags:["adv","work"],
+  ex:[["Staff are expected to *adhere to* the dress code.","Nhân viên phải tuân theo quy định trang phục."],["We strictly adhere to the deadline.","Chúng tôi bám sát hạn chót."]],
+  col:["adhere to a policy","strictly adhere to","adherence (n)"],
+  note:"Đồng nghĩa comply with, nhưng giới từ là to.",
+  cz:{s:"Staff are expected to adhere ___ the company's dress code.",a:"to",o:["with","by","on"],why:"adhere to sth (khác comply with)."}},
+ {id:"v163",w:"in accordance with",pos:"cụm giới từ",ipa:"/ɪn əˈkɔː.dəns wɪð/",vi:"theo đúng, phù hợp với",tags:["adv","work"],
+  ex:[["Refunds are processed *in accordance with* our policy.","Việc hoàn tiền được xử lý theo đúng chính sách."],["The work was done in accordance with the contract.","Công việc được làm đúng theo hợp đồng."]],
+  col:["in accordance with the law/policy","= according to"],
+  note:"Trang trọng hơn according to. Giới từ cuối là with.",
+  cz:{s:"The refund will be processed in accordance ___ our return policy.",a:"with",o:["to","of","for"],why:"Cụm cố định: in accordance with."}},
+ {id:"v164",w:"prior to",pos:"giới từ",ipa:"/ˈpraɪ.ər tuː/",vi:"trước (trang trọng)",tags:["adv","work"],
+  ex:[["Please arrive 15 minutes *prior to* your appointment.","Vui lòng đến trước giờ hẹn 15 phút."],["Prior to joining us, she worked in Tokyo.","Trước khi về đây, cô ấy làm ở Tokyo."]],
+  col:["prior to + N/V-ing","= before","prior experience"],
+  note:"prior to + V-ing (to là giới từ). Không dùng 'prior than'.",
+  cz:{s:"Please arrive 15 minutes prior ___ your appointment.",a:"to",o:["than","before","from"],why:"Cụm cố định: prior to."}},
+ {id:"v165",w:"subsequently",pos:"trạng từ",ipa:"/ˈsʌb.sɪ.kwənt.li/",vi:"sau đó",tags:["adv"],
+  ex:[["The plan was approved and *subsequently* implemented.","Kế hoạch được duyệt và sau đó được triển khai."],["Subsequent meetings were held online.","Các buổi họp sau đó được tổ chức trực tuyến."]],
+  col:["subsequent (adj)","subsequent to = after"],
+  note:"subsequent + danh từ; subsequently bổ nghĩa động từ.",
+  cz:{s:"The proposal was approved and ___ implemented in all branches.",a:"subsequently",o:["subsequent","consequence","subsequence"],why:"Bổ nghĩa cho động từ implemented → trạng từ."}},
+ {id:"v166",w:"nevertheless",pos:"trạng từ liên kết",ipa:"/ˌnev.ə.ðəˈles/",vi:"tuy nhiên, dù vậy",tags:["adv","conf"],
+  ex:[["Sales were low in May. *Nevertheless*, we met our annual target.","Doanh số tháng Năm thấp. Dù vậy, chúng tôi vẫn đạt mục tiêu năm."],["It was raining; nevertheless, the event went ahead.","Trời mưa nhưng sự kiện vẫn diễn ra."]],
+  col:["= however, nonetheless","; nevertheless,"],
+  note:"Nối hai câu, đứng đầu câu sau và có dấu phẩy. Although nối hai mệnh đề trong cùng một câu.",
+  cz:{s:"Sales were low in May. ___, the company met its annual target.",a:"Nevertheless",o:["Although","Despite","Because"],why:"Đầu câu, sau có dấu phẩy, ý tương phản → Nevertheless."}},
+ {id:"v167",w:"whereas",pos:"liên từ",ipa:"/weəˈræz/",vi:"trong khi (đối lập)",tags:["adv","conf"],
+  ex:[["The old model was heavy, *whereas* the new one weighs only 1 kg.","Mẫu cũ nặng, trong khi mẫu mới chỉ 1 kg."],["Some staff prefer email, whereas others prefer calls.","Có người thích email, có người lại thích gọi điện."]],
+  col:["A, whereas B","= while (đối lập)"],
+  note:"Nối hai mệnh đề trái ngược. Khác despite (+N) và however (đầu câu).",
+  cz:{s:"The old model was heavy, ___ the new one weighs only 1 kg.",a:"whereas",o:["despite","however","unless"],why:"Nối hai mệnh đề đối lập trong một câu → whereas."}},
+ {id:"v168",w:"provided that",pos:"liên từ",ipa:"/prəˈvaɪ.dɪd ðæt/",vi:"với điều kiện là",tags:["adv","conf"],
+  ex:[["You may work from home *provided that* you finish your tasks.","Bạn được làm ở nhà với điều kiện hoàn thành công việc."],["Provided that the weather is good, the picnic will go ahead.","Nếu thời tiết đẹp, buổi dã ngoại sẽ diễn ra."]],
+  col:["provided (that)","= as long as, on condition that"],
+  note:"Từ nối điều kiện hay ra ở Part 5 mức 800+.",
+  cz:{s:"You may work from home ___ you complete all tasks on time.",a:"provided that",o:["in order that","even so","so as to"],why:"Điều kiện (với điều kiện là) → provided that."}},
+ {id:"v169",w:"otherwise",pos:"trạng từ",ipa:"/ˈʌð.ə.waɪz/",vi:"nếu không thì",tags:["adv","conf"],
+  ex:[["Submit it by Friday; *otherwise*, it won't be accepted.","Nộp trước thứ Sáu, nếu không sẽ không được nhận."],["Hurry up, otherwise we'll miss the train.","Nhanh lên, không thì lỡ tàu."]],
+  col:["; otherwise,","unless stated otherwise"],
+  note:"otherwise = if not. Hay đứng sau dấu chấm phẩy.",
+  cz:{s:"Please submit the form by Friday; ___, your application will not be considered.",a:"otherwise",o:["therefore","moreover","instead"],why:"Nếu không làm vậy thì… → otherwise."}},
+ {id:"v170",w:"therefore",pos:"trạng từ liên kết",ipa:"/ˈðeə.fɔːr/",vi:"do đó, vì vậy",tags:["adv"],
+  ex:[["The flight was overbooked; *therefore*, some passengers got vouchers.","Chuyến bay quá tải; do đó, một số hành khách được tặng phiếu."],["Costs rose. Therefore, prices increased.","Chi phí tăng. Vì vậy, giá cũng tăng."]],
+  col:["= thus, consequently, as a result"],
+  note:"Chỉ kết quả. Không dùng để nối như because.",
+  cz:{s:"The flight was overbooked; ___, some passengers were offered vouchers.",a:"therefore",o:["however","although","despite"],why:"Vế sau là kết quả của vế trước → therefore."}},
+ {id:"v171",w:"moreover",pos:"trạng từ liên kết",ipa:"/mɔːˈrəʊ.vər/",vi:"hơn nữa",tags:["adv"],
+  ex:[["The hotel is near the airport. *Moreover*, it offers free parking.","Khách sạn gần sân bay. Hơn nữa còn có chỗ đậu xe miễn phí."],["The plan is cheap. Furthermore, it is easy to implement.","Kế hoạch rẻ. Hơn nữa, dễ triển khai."]],
+  col:["= furthermore, in addition, besides"],
+  note:"Thêm ý cùng chiều. Đề Part 6 hay hỏi chọn từ nối đúng.",
+  cz:{s:"The hotel is close to the airport. ___, it offers free parking.",a:"Moreover",o:["However","Otherwise","Instead"],why:"Thêm một ý tích cực cùng chiều → Moreover."}},
+ {id:"v172",w:"respectively",pos:"trạng từ",ipa:"/rɪˈspek.tɪv.li/",vi:"lần lượt (theo thứ tự)",tags:["adv","conf"],
+  ex:[["Lan and Minh were promoted to director and manager, *respectively*.","Lan và Minh lần lượt được thăng lên giám đốc và trưởng phòng."],["Sales rose 5% and 8% in May and June, respectively.","Doanh số tăng lần lượt 5% và 8% trong tháng Năm và tháng Sáu."]],
+  col:["A and B …, respectively"],
+  note:"Đừng nhầm với respectfully (một cách kính trọng).",
+  cz:{s:"Mr. Lee and Ms. Park were promoted to director and manager, ___.",a:"respectively",o:["respectfully","respective","respectable"],why:"Ghép theo thứ tự → respectively."}},
+ {id:"v173",w:"accommodate",pos:"động từ",ipa:"/əˈkɒm.ə.deɪt/",vi:"chứa được; đáp ứng",tags:["adv","work"],
+  ex:[["The room can *accommodate* up to 50 people.","Phòng chứa được tối đa 50 người."],["We'll do our best to accommodate your request.","Chúng tôi sẽ cố gắng đáp ứng yêu cầu của bạn."]],
+  col:["accommodate guests","accommodate a request","accommodation (n)"],
+  note:"Chính tả: 2 chữ c, 2 chữ m.",
+  cz:{s:"The conference room can ___ up to 50 people.",a:"accommodate",o:["accommodation","accompany","accumulate"],why:"Sau can cần động từ; nghĩa chứa được → accommodate."}},
+ {id:"v174",w:"accommodation",pos:"danh từ",ipa:"/əˌkɒm.əˈdeɪ.ʃən/",vi:"chỗ ở",tags:["adv","work"],
+  ex:[["The package includes flights and *accommodation*.","Gói bao gồm vé máy bay và chỗ ở."],["Accommodation is provided for all speakers.","Diễn giả được bố trí chỗ ở."]],
+  col:["hotel accommodation","provide accommodation"],
+  note:"Tiếng Anh-Anh dùng không đếm được; tiếng Anh-Mỹ hay dùng accommodations.",
+  cz:{s:"The travel package includes flights and ___.",a:"accommodation",o:["accommodate","accompany","accommodating"],why:"Nối với danh từ flights bằng and → danh từ."}},
+ {id:"v175",w:"allocate",pos:"động từ",ipa:"/ˈæl.ə.keɪt/",vi:"phân bổ",tags:["adv","work"],
+  ex:[["The company will *allocate* more funds to research.","Công ty sẽ phân bổ thêm ngân sách cho nghiên cứu."],["Each team is allocated a budget.","Mỗi đội được phân bổ một khoản ngân sách."]],
+  col:["allocate funds/resources to","allocation (n)"],
+  note:"allocate sth TO sth/sb.",
+  cz:{s:"The company will ___ more funds to research next year.",a:"allocate",o:["locate","allocation","relocate"],why:"Phân bổ ngân sách → allocate."}},
+ {id:"v176",w:"anticipate",pos:"động từ",ipa:"/ænˈtɪs.ɪ.peɪt/",vi:"dự đoán, lường trước",tags:["adv","work"],
+  ex:[["We *anticipate* a 10% increase in demand.","Chúng tôi dự đoán nhu cầu tăng 10%."],["The event drew more people than anticipated.","Sự kiện thu hút nhiều người hơn dự đoán."]],
+  col:["anticipate + N/V-ing","than anticipated","anticipation (n)"],
+  note:"anticipate + V-ing: We anticipate hiring 20 staff.",
+  cz:{s:"We ___ a 10% increase in demand next quarter.",a:"anticipate",o:["participate","anticipation","appreciate"],why:"Dự đoán → anticipate."}},
+ {id:"v177",w:"implement",pos:"động từ",ipa:"/ˈɪm.plɪ.ment/",vi:"triển khai, thực hiện",tags:["adv","work"],
+  ex:[["The new policy will be *implemented* next month.","Chính sách mới sẽ được triển khai tháng sau."],["Implementation will take six weeks.","Việc triển khai mất sáu tuần."]],
+  col:["implement a plan/policy/system","implementation (n)"],
+  note:"Từ Part 5/7 rất hay gặp. Danh từ: implementation.",
+  cz:{s:"The new policy will be ___ starting next month.",a:"implemented",o:["implicated","impressed","imported"],why:"will be + V3; nghĩa triển khai → implemented."}},
+ {id:"v178",w:"streamline",pos:"động từ",ipa:"/ˈstriːm.laɪn/",vi:"tinh gọn, đơn giản hóa (quy trình)",tags:["adv","work"],
+  ex:[["The software will *streamline* the ordering process.","Phần mềm sẽ giúp tinh gọn quy trình đặt hàng."],["We streamlined our hiring process.","Chúng tôi đã tinh gọn quy trình tuyển dụng."]],
+  col:["streamline a process","streamlined (adj)"],
+  note:"help (to) + V nguyên mẫu: help streamline.",
+  cz:{s:"The new software will help ___ the ordering process.",a:"streamline",o:["streamlined","stream","mainstream"],why:"help + V nguyên mẫu → streamline."}},
+ {id:"v179",w:"enhance",pos:"động từ",ipa:"/ɪnˈhɑːns/",vi:"nâng cao, cải thiện",tags:["adv","work"],
+  ex:[["The training will *enhance* your communication skills.","Khóa đào tạo sẽ nâng cao kỹ năng giao tiếp của bạn."],["We added features to enhance security.","Chúng tôi thêm tính năng để tăng cường bảo mật."]],
+  col:["enhance quality/skills","enhancement (n)"],
+  note:"Đồng nghĩa trang trọng của improve.",
+  cz:{s:"The workshop is designed to ___ customer service skills.",a:"enhance",o:["enhancement","enhancing","enhanced"],why:"designed to + V nguyên mẫu → enhance."}},
+ {id:"v180",w:"expedite",pos:"động từ",ipa:"/ˈek.spə.daɪt/",vi:"đẩy nhanh",tags:["adv","work"],
+  ex:[["For an extra fee, we can *expedite* your order.","Trả thêm phí, chúng tôi có thể giao nhanh đơn hàng."],["Please expedite the approval process.","Vui lòng đẩy nhanh việc phê duyệt."]],
+  col:["expedite delivery","expedited shipping"],
+  note:"expedited shipping = giao hàng nhanh (hay gặp trong email đặt hàng).",
+  cz:{s:"For an additional fee, we can ___ the delivery of your order.",a:"expedite",o:["expand","expire","expose"],why:"Đẩy nhanh giao hàng → expedite."}},
+ {id:"v181",w:"facilitate",pos:"động từ",ipa:"/fəˈsɪl.ɪ.teɪt/",vi:"tạo điều kiện thuận lợi",tags:["adv","work"],
+  ex:[["The new layout *facilitates* communication between teams.","Bố trí mới giúp các đội trao đổi dễ hơn."],["She facilitated the workshop.","Cô ấy điều phối buổi hội thảo."]],
+  col:["facilitate communication","facilitator (n)","facility (cơ sở vật chất)"],
+  note:"facility (n) = cơ sở, thiết bị; facilitate (v) = tạo điều kiện.",
+  cz:{s:"The new office layout is intended to ___ communication between teams.",a:"facilitate",o:["facility","facilitator","facile"],why:"to + V nguyên mẫu → facilitate."}},
+ {id:"v182",w:"acknowledge",pos:"động từ",ipa:"/əkˈnɒl.ɪdʒ/",vi:"xác nhận đã nhận; thừa nhận",tags:["adv","work"],
+  ex:[["Please *acknowledge* receipt of this letter.","Vui lòng xác nhận đã nhận thư này."],["He acknowledged his mistake.","Anh ấy thừa nhận sai lầm."]],
+  col:["acknowledge receipt of","acknowledgment (n)"],
+  note:"acknowledge receipt of = xác nhận đã nhận được (cụm Part 6/7).",
+  cz:{s:"Please ___ receipt of this letter by signing below.",a:"acknowledge",o:["knowledge","acknowledgment","know"],why:"Câu mệnh lệnh cần động từ → acknowledge."}},
+ {id:"v183",w:"verify",pos:"động từ",ipa:"/ˈver.ɪ.faɪ/",vi:"xác minh",tags:["adv","work"],
+  ex:[["Please *verify* your email address.","Vui lòng xác minh địa chỉ email."],["We need to verify the figures before publishing.","Cần xác minh số liệu trước khi công bố."]],
+  col:["verify identity","verification (n)"],
+  note:"Danh từ: verification.",
+  cz:{s:"Please ___ your email address by clicking the link below.",a:"verify",o:["verification","verified","very"],why:"Câu mệnh lệnh cần động từ nguyên mẫu → verify."}},
+ {id:"v184",w:"authorize",pos:"động từ",ipa:"/ˈɔː.θər.aɪz/",vi:"cho phép, ủy quyền",tags:["adv","work"],
+  ex:[["Only managers are *authorized* to approve refunds.","Chỉ quản lý được phép duyệt hoàn tiền."],["Authorized personnel only.","Chỉ dành cho người có thẩm quyền."]],
+  col:["be authorized to do","authorized personnel","authorization (n)"],
+  note:"Biển báo: Authorized personnel only = người không phận sự miễn vào.",
+  cz:{s:"Only managers are ___ to approve expenses over $500.",a:"authorized",o:["authority","authorization","author"],why:"be + V3 + to do → authorized."}},
+ {id:"v185",w:"commence",pos:"động từ",ipa:"/kəˈmens/",vi:"bắt đầu (trang trọng)",tags:["adv"],
+  ex:[["Construction will *commence* in early spring.","Việc xây dựng sẽ bắt đầu vào đầu xuân."],["The ceremony commenced at 9 a.m.","Buổi lễ bắt đầu lúc 9 giờ sáng."]],
+  col:["= begin, start","commencement (n)"],
+  note:"Gặp nhiều trong thông báo trang trọng ở Part 7.",
+  cz:{s:"Construction of the new terminal will ___ in early spring.",a:"commence",o:["commerce","comment","commend"],why:"Bắt đầu → commence."}},
+ {id:"v186",w:"conclude",pos:"động từ",ipa:"/kənˈkluːd/",vi:"kết thúc; kết luận",tags:["adv"],
+  ex:[["The seminar *concluded* with a Q&A session.","Hội thảo kết thúc bằng phần hỏi đáp."],["The report concluded that costs were too high.","Báo cáo kết luận rằng chi phí quá cao."]],
+  col:["conclude with","conclude that","conclusion (n)"],
+  note:"Hai nghĩa: kết thúc và đưa ra kết luận.",
+  cz:{s:"The seminar ___ with a question-and-answer session.",a:"concluded",o:["included","excluded","concluding"],why:"Câu cần động từ chính ở quá khứ, nghĩa kết thúc → concluded."}},
+ {id:"v187",w:"adjacent to",pos:"tính từ",ipa:"/əˈdʒeɪ.sənt tuː/",vi:"liền kề, bên cạnh",tags:["adv","p1"],
+  ex:[["The parking lot is *adjacent to* the main building.","Bãi đậu xe nằm cạnh tòa nhà chính."],["The hotel has a café in the adjacent building.","Khách sạn có quán cà phê ở tòa nhà bên cạnh."]],
+  col:["adjacent to","the adjacent room","= next to"],
+  note:"Đồng nghĩa trang trọng của next to.",
+  cz:{s:"The parking lot is adjacent ___ the main building.",a:"to",o:["with","by","of"],why:"adjacent to."}},
+ {id:"v188",w:"vicinity",pos:"danh từ",ipa:"/vɪˈsɪn.ə.ti/",vi:"vùng lân cận",tags:["adv"],
+  ex:[["There are several hotels in the *vicinity* of the airport.","Có vài khách sạn quanh khu sân bay."],["Is there a pharmacy in the vicinity?","Gần đây có hiệu thuốc không?"]],
+  col:["in the vicinity of","= nearby area"],
+  note:"Cụm cố định: in the vicinity of.",
+  cz:{s:"There are several hotels in the ___ of the airport.",a:"vicinity",o:["vacancy","visibility","variety"],why:"Khu vực lân cận → vicinity."}},
+ {id:"v189",w:"amenities",pos:"danh từ",ipa:"/əˈmiː.nə.tiz/",vi:"tiện nghi, tiện ích",tags:["adv","work"],
+  ex:[["The apartment offers modern *amenities*, including a gym.","Căn hộ có tiện ích hiện đại, gồm cả phòng gym."],["Hotel amenities include free Wi-Fi.","Tiện nghi khách sạn có Wi-Fi miễn phí."]],
+  col:["modern amenities","hotel amenities"],
+  note:"Hay gặp trong quảng cáo khách sạn, căn hộ (Part 7).",
+  cz:{s:"The apartment offers modern ___, including a gym and a pool.",a:"amenities",o:["amendments","amounts","enemies"],why:"Tiện ích → amenities."}},
+ {id:"v190",w:"inclement weather",pos:"cụm danh từ",ipa:"/ɪnˈklem.ənt ˈweð.ər/",vi:"thời tiết xấu",tags:["adv","col"],
+  ex:[["The event was cancelled due to *inclement* weather.","Sự kiện bị hủy do thời tiết xấu."],["In case of inclement weather, the party will be held indoors.","Nếu thời tiết xấu, tiệc sẽ tổ chức trong nhà."]],
+  col:["inclement weather","= bad weather"],
+  note:"inclement gần như chỉ đi với weather. Rất hay gặp trong thông báo.",
+  cz:{s:"The outdoor event was cancelled due to ___ weather.",a:"inclement",o:["incremental","incomplete","inconsistent"],why:"Cụm cố định: inclement weather."}},
+ {id:"v191",w:"tentative",pos:"tính từ",ipa:"/ˈten.tə.tɪv/",vi:"tạm thời, chưa chốt",tags:["adv","work"],
+  ex:[["The schedule is *tentative* and may change.","Lịch mới là dự kiến và có thể thay đổi."],["We tentatively agreed to meet on Monday.","Tạm thời chúng tôi hẹn gặp thứ Hai."]],
+  col:["a tentative schedule","tentatively (adv)"],
+  note:"tentative ≠ temporary: tentative là chưa chính thức, temporary là chỉ trong thời gian ngắn.",
+  cz:{s:"The schedule is ___ and may change depending on the weather.",a:"tentative",o:["attentive","tentatively","tension"],why:"Sau is cần tính từ; nghĩa chưa chốt → tentative."}},
+ {id:"v192",w:"preliminary",pos:"tính từ",ipa:"/prɪˈlɪm.ɪ.nər.i/",vi:"sơ bộ, ban đầu",tags:["adv","work"],
+  ex:[["The *preliminary* results look promising.","Kết quả sơ bộ khá khả quan."],["We had a preliminary meeting with the client.","Chúng tôi có buổi gặp sơ bộ với khách hàng."]],
+  col:["preliminary results","preliminary report"],
+  note:"Trước danh từ để chỉ giai đoạn đầu, chưa cuối cùng.",
+  cz:{s:"The ___ results of the survey will be announced next week.",a:"preliminary",o:["preliminarily","preliminaries","preventive"],why:"Trước danh từ results → tính từ preliminary."}},
+ {id:"v193",w:"comprehensive",pos:"tính từ",ipa:"/ˌkɒm.prɪˈhen.sɪv/",vi:"toàn diện, đầy đủ",tags:["adv","conf"],
+  ex:[["The company offers a *comprehensive* benefits package.","Công ty có gói phúc lợi toàn diện."],["We need a comprehensive review of our costs.","Cần rà soát toàn diện chi phí."]],
+  col:["comprehensive insurance","comprehensive review"],
+  note:"Đừng nhầm với comprehensible (dễ hiểu).",
+  cz:{s:"The company offers a ___ benefits package to all full-time staff.",a:"comprehensive",o:["comprehensible","comprehension","comprehend"],why:"Gói phúc lợi đầy đủ → comprehensive."}},
+ {id:"v194",w:"substantial",pos:"tính từ",ipa:"/səbˈstæn.ʃəl/",vi:"đáng kể, lớn",tags:["adv"],
+  ex:[["There has been a *substantial* increase in online orders.","Đơn hàng trực tuyến tăng đáng kể."],["Costs were substantially lower.","Chi phí thấp hơn đáng kể."]],
+  col:["a substantial amount","substantially (adv)"],
+  note:"Đồng nghĩa significant, considerable.",
+  cz:{s:"There has been a ___ increase in online orders this year.",a:"substantial",o:["substance","substantially","substitute"],why:"Trước danh từ increase → tính từ."}},
+ {id:"v195",w:"considerate",pos:"tính từ",ipa:"/kənˈsɪd.ər.ət/",vi:"chu đáo, biết nghĩ cho người khác",tags:["adv","conf"],
+  ex:[["It was very *considerate* of you to call ahead.","Bạn thật chu đáo khi gọi trước."],["There was a considerable delay.","Có sự chậm trễ đáng kể."]],
+  col:["considerate of sb","considerable = đáng kể"],
+  note:"considerate = chu đáo (về người); considerable = đáng kể (về lượng). Cặp bẫy kinh điển.",
+  cz:{s:"It was very ___ of you to let us know about the delay.",a:"considerate",o:["considerable","consideration","considering"],why:"It is + adj + of sb → tính chất của người → considerate."}},
+ {id:"v196",w:"punctual",pos:"tính từ",ipa:"/ˈpʌŋk.tʃu.əl/",vi:"đúng giờ",tags:["adv","work"],
+  ex:[["Employees are expected to be *punctual*.","Nhân viên phải đúng giờ."],["Punctuality is important in this job.","Việc đúng giờ rất quan trọng trong công việc này."]],
+  col:["be punctual","punctuality (n)"],
+  note:"Danh từ: punctuality. Đừng nhầm punctuation (dấu câu).",
+  cz:{s:"Employees are expected to be ___ for all meetings.",a:"punctual",o:["punctually","punctuality","punctuation"],why:"Sau be cần tính từ → punctual."}},
+ {id:"v197",w:"durable",pos:"tính từ",ipa:"/ˈdʒʊə.rə.bəl/",vi:"bền",tags:["adv","work"],
+  ex:[["This bag is made of *durable* material.","Túi làm bằng chất liệu bền."],["The durability of the product is impressive.","Độ bền của sản phẩm rất ấn tượng."]],
+  col:["durable goods","durability (n)"],
+  note:"Hay gặp trong quảng cáo sản phẩm.",
+  cz:{s:"This backpack is made of ___ material that lasts for years.",a:"durable",o:["duration","durably","during"],why:"Trước danh từ material → tính từ."}},
+ {id:"v198",w:"affordable",pos:"tính từ",ipa:"/əˈfɔː.də.bəl/",vi:"giá phải chăng",tags:["adv","work"],
+  ex:[["The new model is more *affordable*.","Mẫu mới có giá phải chăng hơn."],["We offer affordable prices for students.","Chúng tôi có giá phải chăng cho sinh viên."]],
+  col:["affordable price/housing","affordability (n)"],
+  note:"afford (v) → affordable (adj).",
+  cz:{s:"The new model is more ___ than the previous one.",a:"affordable",o:["afford","affordably","affordability"],why:"more + tính từ sau is → affordable."}},
+ {id:"v199",w:"outstanding",pos:"tính từ",ipa:"/aʊtˈstæn.dɪŋ/",vi:"xuất sắc; chưa thanh toán",tags:["adv","conf"],
+  ex:[["Please pay the *outstanding* balance by the 30th.","Vui lòng thanh toán số dư còn nợ trước ngày 30."],["She received an award for outstanding performance.","Cô ấy được thưởng vì thành tích xuất sắc."]],
+  col:["outstanding balance/invoice","outstanding performance"],
+  note:"Nghĩa 'chưa thanh toán' rất hay ra trong email về hóa đơn.",
+  cz:{s:"Please pay the ___ balance by the end of the month.",a:"outstanding",o:["outgoing","outdated","outspoken"],why:"Số dư còn nợ → outstanding balance."}},
+ {id:"v200",w:"overdue",pos:"tính từ",ipa:"/ˌəʊ.vəˈdjuː/",vi:"quá hạn",tags:["adv","work"],
+  ex:[["The payment is two weeks *overdue*.","Khoản thanh toán đã quá hạn hai tuần."],["A reminder was sent about the overdue invoice.","Đã gửi nhắc nhở về hóa đơn quá hạn."]],
+  col:["overdue payment","long overdue"],
+  note:"due = đến hạn; overdue = quá hạn.",
+  cz:{s:"The library book is two weeks ___.",a:"overdue",o:["overtime","overdone","overlooked"],why:"Quá hạn trả → overdue."}},
+ {id:"v201",w:"renew",pos:"động từ",ipa:"/rɪˈnjuː/",vi:"gia hạn",tags:["adv","work"],
+  ex:[["You need to *renew* your subscription.","Bạn cần gia hạn gói đăng ký."],["The contract was renewed for another year.","Hợp đồng được gia hạn thêm một năm."]],
+  col:["renew a contract/membership","renewal (n)"],
+  note:"Danh từ renewal: contract renewal.",
+  cz:{s:"You need to ___ your membership before it expires.",a:"renew",o:["review","renovate","remove"],why:"Gia hạn thẻ thành viên → renew."}},
+ {id:"v202",w:"subscription",pos:"danh từ",ipa:"/səbˈskrɪp.ʃən/",vi:"gói đăng ký (định kỳ)",tags:["adv","work"],
+  ex:[["A one-year *subscription* costs $40.","Gói một năm giá 40 đô."],["Subscribers receive a monthly newsletter.","Người đăng ký nhận bản tin hằng tháng."]],
+  col:["a subscription to","subscribe to (v)","subscriber (n)"],
+  note:"subscribe TO sth.",
+  cz:{s:"A one-year ___ to the magazine costs $40.",a:"subscription",o:["prescription","description","subscriber"],why:"Gói đăng ký tạp chí → subscription."}},
+ {id:"v203",w:"defective",pos:"tính từ",ipa:"/dɪˈfek.tɪv/",vi:"bị lỗi, hỏng",tags:["adv","work"],
+  ex:[["Customers may return *defective* products.","Khách có thể trả lại sản phẩm lỗi."],["We found a defect in the design.","Chúng tôi phát hiện một lỗi trong thiết kế."]],
+  col:["defective item","defect (n)"],
+  note:"Từ hay gặp trong email khiếu nại.",
+  cz:{s:"Customers may return ___ products for a full refund.",a:"defective",o:["effective","defensive","detective"],why:"Sản phẩm lỗi → defective."}},
+ {id:"v204",w:"replacement",pos:"danh từ",ipa:"/rɪˈpleɪs.mənt/",vi:"vật/người thay thế",tags:["adv","work"],
+  ex:[["We will send you a *replacement* free of charge.","Chúng tôi sẽ gửi miễn phí hàng thay thế."],["We need a replacement for Ms. Hoa while she is away.","Cần người thay chị Hoa khi chị ấy vắng."]],
+  col:["a replacement for","free replacement"],
+  note:"Sau a cần danh từ replacement.",
+  cz:{s:"We will send you a ___ free of charge.",a:"replacement",o:["replace","replaced","replaceable"],why:"Sau a cần danh từ → replacement."}},
+ {id:"v205",w:"courier",pos:"danh từ",ipa:"/ˈkʊr.i.ər/",vi:"dịch vụ chuyển phát",tags:["adv","work"],
+  ex:[["The documents will arrive by *courier* tomorrow.","Tài liệu sẽ đến bằng chuyển phát vào ngày mai."],["We use a local courier service.","Chúng tôi dùng một dịch vụ chuyển phát địa phương."]],
+  col:["by courier","courier service"],
+  note:"Đọc /ˈkʊr.i.ər/.",
+  cz:{s:"The contract will be delivered by ___ tomorrow morning.",a:"courier",o:["career","courtesy","cursor"],why:"Giao bằng chuyển phát → by courier."}},
+ {id:"v206",w:"courtesy",pos:"danh từ / tính từ",ipa:"/ˈkɜː.tə.si/",vi:"sự lịch sự; miễn phí (dịch vụ kèm)",tags:["adv","work"],
+  ex:[["The hotel provides a *courtesy* shuttle to the airport.","Khách sạn có xe đưa đón sân bay miễn phí."],["Please show courtesy to other passengers.","Hãy lịch sự với hành khách khác."]],
+  col:["courtesy shuttle/call","as a courtesy","courteous (adj)"],
+  note:"courtesy shuttle = xe đưa đón miễn phí (giống complimentary).",
+  cz:{s:"The hotel provides a ___ shuttle to and from the airport.",a:"courtesy",o:["courteous","courtship","curtsy"],why:"Xe đưa đón miễn phí → courtesy shuttle."}},
+ {id:"v207",w:"expenditure",pos:"danh từ",ipa:"/ɪkˈspen.dɪ.tʃər/",vi:"khoản chi tiêu",tags:["adv","work"],
+  ex:[["The company plans to cut its *expenditure* on advertising.","Công ty định cắt giảm chi tiêu quảng cáo."],["Capital expenditure rose last year.","Chi tiêu vốn tăng năm ngoái."]],
+  col:["expenditure on sth","reduce expenditure"],
+  note:"expenditure ON sth.",
+  cz:{s:"The company plans to reduce its ___ on advertising.",a:"expenditure",o:["expedition","expanse","experiment"],why:"Chi tiêu → expenditure."}},
+ {id:"v208",w:"profitable",pos:"tính từ",ipa:"/ˈprɒf.ɪ.tə.bəl/",vi:"có lãi",tags:["adv","work"],
+  ex:[["The new branch became *profitable* within a year.","Chi nhánh mới có lãi chỉ sau một năm."],["Profitability improved in the third quarter.","Khả năng sinh lời cải thiện trong quý ba."]],
+  col:["highly profitable","profitability (n)"],
+  note:"profit (n) → profitable (adj) → profitability (n).",
+  cz:{s:"The new branch became ___ within its first year.",a:"profitable",o:["profit","profitably","profitability"],why:"become + tính từ → profitable."}},
+ {id:"v209",w:"lucrative",pos:"tính từ",ipa:"/ˈluː.krə.tɪv/",vi:"sinh lời cao",tags:["adv"],
+  ex:[["Online advertising is a *lucrative* business.","Quảng cáo trực tuyến là ngành sinh lời cao."],["She turned down a lucrative job offer.","Cô ấy từ chối một lời mời làm việc lương cao."]],
+  col:["a lucrative contract/market"],
+  note:"Đồng nghĩa mạnh hơn profitable.",
+  cz:{s:"Online advertising has become a highly ___ business.",a:"lucrative",o:["lucid","ludicrous","literate"],why:"Sinh lời cao → lucrative."}},
+ {id:"v210",w:"stakeholder",pos:"danh từ",ipa:"/ˈsteɪkˌhəʊl.dər/",vi:"bên liên quan",tags:["adv","work"],
+  ex:[["The plan was discussed with all *stakeholders*.","Kế hoạch được thảo luận với tất cả các bên liên quan."],["Shareholders will vote on the merger.","Cổ đông sẽ bỏ phiếu về vụ sáp nhập."]],
+  col:["key stakeholders","shareholder (cổ đông)"],
+  note:"stakeholder rộng hơn shareholder (chỉ người giữ cổ phần).",
+  cz:{s:"The plan was discussed with all ___ before it was approved.",a:"stakeholders",o:["stakeouts","stockrooms","stairways"],why:"Các bên liên quan → stakeholders."}},
+ {id:"v211",w:"acquisition",pos:"danh từ",ipa:"/ˌæk.wɪˈzɪʃ.ən/",vi:"vụ mua lại, thâu tóm",tags:["adv","work"],
+  ex:[["The *acquisition* of the smaller firm was completed.","Vụ mua lại công ty nhỏ hơn đã hoàn tất."],["The company acquired two startups last year.","Năm ngoái công ty mua lại hai startup."]],
+  col:["mergers and acquisitions","acquire (v)"],
+  note:"acquire (v) = mua lại, đạt được.",
+  cz:{s:"The ___ of the smaller firm was completed last month.",a:"acquisition",o:["acquaintance","requisition","accusation"],why:"Vụ mua lại → acquisition."}},
+ {id:"v212",w:"delegate",pos:"động từ / danh từ",ipa:"/ˈdel.ɪ.ɡeɪt/",vi:"giao việc; đại biểu",tags:["adv","work"],
+  ex:[["A good manager knows how to *delegate* tasks.","Quản lý giỏi biết cách giao việc."],["Over 300 delegates attended the conference.","Hơn 300 đại biểu dự hội nghị."]],
+  col:["delegate tasks to sb","delegation (n)"],
+  note:"Động từ đọc /-geɪt/, danh từ đọc /-gət/.",
+  cz:{s:"A good manager knows how to ___ tasks to team members.",a:"delegate",o:["relegate","dedicate","delicate"],why:"Giao việc → delegate."}},
+ {id:"v213",w:"oversee",pos:"động từ",ipa:"/ˌəʊ.vəˈsiː/",vi:"giám sát",tags:["adv","work","conf"],
+  ex:[["Ms. Tran will *oversee* the new project.","Chị Trân sẽ giám sát dự án mới."],["Don't overlook the details.","Đừng bỏ sót chi tiết."]],
+  col:["oversee a project","= supervise"],
+  note:"oversee = giám sát; overlook = bỏ sót / nhìn ra (cảnh). Cặp bẫy hay gặp.",
+  cz:{s:"Ms. Tran will ___ the construction of the new factory.",a:"oversee",o:["overlook","oversea","overcome"],why:"Giám sát → oversee."}},
+ {id:"v214",w:"evaluate",pos:"động từ",ipa:"/ɪˈvæl.ju.eɪt/",vi:"đánh giá",tags:["adv","work"],
+  ex:[["Employee performance is *evaluated* twice a year.","Hiệu suất nhân viên được đánh giá hai lần mỗi năm."],["We need to evaluate the results.","Cần đánh giá kết quả."]],
+  col:["evaluate performance","evaluation (n)"],
+  note:"Danh từ: evaluation.",
+  cz:{s:"Employee performance is ___ twice a year.",a:"evaluated",o:["evaluation","evaluating","evacuated"],why:"is + V3 (bị động) → evaluated."}},
+ {id:"v215",w:"feasible",pos:"tính từ",ipa:"/ˈfiː.zə.bəl/",vi:"khả thi",tags:["adv","work"],
+  ex:[["The engineers said the plan was not *feasible*.","Kỹ sư nói kế hoạch không khả thi."],["A feasibility study is under way.","Đang tiến hành nghiên cứu khả thi."]],
+  col:["feasibility study","economically feasible"],
+  note:"Danh từ: feasibility.",
+  cz:{s:"The engineers concluded that the plan was not ___.",a:"feasible",o:["feasibility","feasibly","festive"],why:"Sau be cần tính từ → feasible."}},
+ {id:"v216",w:"incentive",pos:"danh từ",ipa:"/ɪnˈsen.tɪv/",vi:"ưu đãi, động lực khuyến khích",tags:["adv","work"],
+  ex:[["Bonuses are offered as an *incentive*.","Tiền thưởng được dùng làm động lực."],["Tax incentives attract investors.","Ưu đãi thuế thu hút nhà đầu tư."]],
+  col:["an incentive to do","financial incentive"],
+  note:"Đừng nhầm incident (sự cố).",
+  cz:{s:"The company offers bonuses as an ___ for high performance.",a:"incentive",o:["incident","intensive","insensitive"],why:"Động lực khuyến khích → incentive."}},
+ {id:"v217",w:"retain",pos:"động từ",ipa:"/rɪˈteɪn/",vi:"giữ lại (nhân viên, khách hàng)",tags:["adv","work"],
+  ex:[["Good benefits help us *retain* talented staff.","Phúc lợi tốt giúp giữ chân nhân tài."],["Please retain your receipt.","Vui lòng giữ lại hóa đơn."]],
+  col:["retain staff/customers","retention (n)"],
+  note:"Danh từ: retention (customer retention).",
+  cz:{s:"Good benefits help companies ___ talented employees.",a:"retain",o:["remain","retail","retire"],why:"Giữ chân nhân viên → retain."}},
+ {id:"v218",w:"turnover",pos:"danh từ",ipa:"/ˈtɜːnˌəʊ.vər/",vi:"tỷ lệ nghỉ việc; doanh thu",tags:["adv","work"],
+  ex:[["High staff *turnover* is costly.","Tỷ lệ nghỉ việc cao gây tốn kém."],["Annual turnover reached $5 million.","Doanh thu năm đạt 5 triệu đô."]],
+  col:["staff turnover","annual turnover"],
+  note:"Hai nghĩa tùy ngữ cảnh. turnout = số người tham dự.",
+  cz:{s:"High staff ___ is costing the company a lot of money.",a:"turnover",o:["turnout","turndown","turnaround"],why:"Tỷ lệ nhân viên nghỉ việc → staff turnover."}},
+ {id:"v219",w:"probation",pos:"danh từ",ipa:"/prəˈbeɪ.ʃən/",vi:"thời gian thử việc",tags:["adv","work"],
+  ex:[["New employees are on *probation* for three months.","Nhân viên mới thử việc ba tháng."],["She passed her probationary period.","Cô ấy đã qua thời gian thử việc."]],
+  col:["on probation","probationary period"],
+  note:"Cụm cố định: on probation.",
+  cz:{s:"New employees are on ___ for the first three months.",a:"probation",o:["probability","provocation","procession"],why:"Thử việc → on probation."}},
+ {id:"v220",w:"reference",pos:"danh từ",ipa:"/ˈref.ər.əns/",vi:"người/thư giới thiệu; sự tham khảo",tags:["adv","work"],
+  ex:[["Please include two professional *references*.","Vui lòng ghi tên hai người tham chiếu."],["Keep this guide for future reference.","Giữ hướng dẫn này để tham khảo sau."]],
+  col:["provide references","for future reference","with reference to"],
+  note:"for future reference = để tham khảo về sau.",
+  cz:{s:"Please include the names of two professional ___ with your application.",a:"references",o:["preferences","reverences","inferences"],why:"Người tham chiếu → references."}},
+ {id:"v221",w:"proficiency",pos:"danh từ",ipa:"/prəˈfɪʃ.ən.si/",vi:"sự thành thạo",tags:["adv","work"],
+  ex:[["Applicants must show *proficiency* in English.","Ứng viên phải thành thạo tiếng Anh."],["She is proficient in three languages.","Cô ấy thành thạo ba ngôn ngữ."]],
+  col:["proficiency in","proficient (adj)"],
+  note:"proficiency IN sth.",
+  cz:{s:"Applicants must demonstrate ___ in English and Korean.",a:"proficiency",o:["proficient","proficiently","profession"],why:"Sau demonstrate cần danh từ → proficiency."}},
+ {id:"v222",w:"expertise",pos:"danh từ",ipa:"/ˌek.spɜːˈtiːz/",vi:"chuyên môn",tags:["adv","work"],
+  ex:[["We need someone with *expertise* in digital marketing.","Cần người có chuyên môn về marketing số."],["Her technical expertise was very helpful.","Chuyên môn kỹ thuật của cô ấy rất hữu ích."]],
+  col:["expertise in","technical expertise"],
+  note:"expertise (n, không đếm được) khác expert (người).",
+  cz:{s:"We are looking for someone with ___ in digital marketing.",a:"expertise",o:["expert","expertly","expire"],why:"Sau with cần danh từ chỉ chuyên môn → expertise."}},
+ {id:"v223",w:"collaborate",pos:"động từ",ipa:"/kəˈlæb.ə.reɪt/",vi:"hợp tác",tags:["adv","work"],
+  ex:[["The two teams will *collaborate* on the project.","Hai đội sẽ hợp tác trong dự án."],["The book was written in collaboration with experts.","Cuốn sách được viết cùng các chuyên gia."]],
+  col:["collaborate on/with","in collaboration with"],
+  note:"collaborate WITH sb ON sth.",
+  cz:{s:"The two departments will ___ on the new marketing campaign.",a:"collaborate",o:["collaboration","collaborative","corroborate"],why:"Sau will cần động từ → collaborate."}},
+ {id:"v224",w:"consensus",pos:"danh từ",ipa:"/kənˈsen.səs/",vi:"sự đồng thuận",tags:["adv","work"],
+  ex:[["The board finally reached a *consensus*.","Hội đồng cuối cùng đã đạt đồng thuận."],["There is a consensus that prices must change.","Mọi người đồng ý rằng giá phải thay đổi."]],
+  col:["reach a consensus","a general consensus"],
+  note:"Collocation: reach a consensus.",
+  cz:{s:"The board finally reached a ___ on the budget.",a:"consensus",o:["census","consent","consensual"],why:"Đạt đồng thuận → reach a consensus."}},
+ {id:"v225",w:"promptly",pos:"trạng từ",ipa:"/ˈprɒmpt.li/",vi:"ngay, kịp thời; đúng giờ",tags:["adv","work"],
+  ex:[["Please respond *promptly* to customer inquiries.","Vui lòng trả lời câu hỏi của khách kịp thời."],["The meeting will start promptly at 9.","Cuộc họp bắt đầu đúng 9 giờ."]],
+  col:["respond promptly","promptly at + giờ","prompt (adj)"],
+  note:"promptly at 9 = đúng 9 giờ.",
+  cz:{s:"Please respond ___ to all customer inquiries.",a:"promptly",o:["prompt","prompted","promptness"],why:"Bổ nghĩa cho động từ respond → trạng từ."}},
+ {id:"v226",w:"accordingly",pos:"trạng từ",ipa:"/əˈkɔː.dɪŋ.li/",vi:"theo đó, cho phù hợp",tags:["adv","conf"],
+  ex:[["Prices have risen, so we adjusted our budget *accordingly*.","Giá tăng nên chúng tôi điều chỉnh ngân sách cho phù hợp."],["Read the instructions and act accordingly.","Đọc hướng dẫn và làm theo."]],
+  col:["adjust accordingly","act accordingly"],
+  note:"Đứng cuối câu, khác according to (+ N).",
+  cz:{s:"Fuel costs have risen, and we have adjusted our prices ___.",a:"accordingly",o:["according","accordance","accord"],why:"Đứng cuối câu bổ nghĩa động từ → accordingly."}},
+ {id:"v227",w:"thoroughly",pos:"trạng từ",ipa:"/ˈθʌr.ə.li/",vi:"kỹ lưỡng",tags:["adv"],
+  ex:[["Please read the contract *thoroughly* before signing.","Đọc kỹ hợp đồng trước khi ký."],["The room was thoroughly cleaned.","Căn phòng được dọn dẹp kỹ lưỡng."]],
+  col:["thoroughly check/read","thorough (adj)"],
+  note:"Đừng nhầm through (xuyên qua) hay throughout (suốt).",
+  cz:{s:"Please read the contract ___ before signing it.",a:"thoroughly",o:["thorough","through","throughout"],why:"Bổ nghĩa cho động từ read → thoroughly."}},
+ {id:"v228",w:"occupancy",pos:"danh từ",ipa:"/ˈɒk.jə.pən.si/",vi:"tỷ lệ lấp đầy, sự sử dụng (phòng)",tags:["adv","work"],
+  ex:[["The hotel's *occupancy* rate reached 95%.","Tỷ lệ lấp đầy của khách sạn đạt 95%."],["Maximum occupancy: 40 people.","Sức chứa tối đa: 40 người."]],
+  col:["occupancy rate","maximum occupancy","occupant (người ở)"],
+  note:"occupancy rate = tỷ lệ phòng có khách.",
+  cz:{s:"The hotel's ___ rate reached 95 percent in July.",a:"occupancy",o:["occupant","occupation","occupied"],why:"Cụm danh từ: occupancy rate."}}
 ];
 
-const TOPICS = { wf:"Từ loại", art:"Mạo từ", tense:"Thì", cj:"Liên từ", prep:"Giới từ", count:"Đếm được / lượng từ", cmp:"So sánh", pron:"Đại từ", modal:"Động từ khiếm khuyết", cond:"Câu điều kiện", rel:"Mệnh đề quan hệ", pass:"Bị động", ving:"V-ing / to V" };
+const TOPICS = { hard:"Câu khó 800+", wf:"Từ loại", art:"Mạo từ", tense:"Thì", cj:"Liên từ", prep:"Giới từ", count:"Đếm được / lượng từ", cmp:"So sánh", pron:"Đại từ", modal:"Động từ khiếm khuyết", cond:"Câu điều kiện", rel:"Mệnh đề quan hệ", pass:"Bị động", ving:"V-ing / to V" };
 
 const GRAMMAR = [
  {id:"g1",t:"wf",s:"The new software is ___ easy to use.",a:"remarkably",o:["remarkable","remark","remarked"],why:"Bổ nghĩa cho tính từ easy → dùng trạng từ (đuôi -ly)."},
@@ -1185,7 +1543,27 @@ const GRAMMAR = [
  {id:"g75",t:"ving",s:"The manager made everyone ___ late to finish the project.",a:"stay",o:["to stay","staying","stayed"],why:"make + sb + V nguyên mẫu (không to). Tương tự: let sb do."},
  {id:"g76",t:"rel",s:"The documents ___ by Mr. Tran have been approved.",a:"submitted",o:["submitting","submit","were submitted"],why:"Rút gọn mệnh đề quan hệ bị động: which were submitted → submitted."},
  {id:"g77",t:"rel",s:"Anyone ___ to join the trip should sign up by Friday.",a:"wishing",o:["wishes","wished","wish"],why:"Rút gọn mệnh đề quan hệ chủ động: who wishes → wishing."},
- {id:"g78",t:"cj",s:"Not only ___ the deadline, but we also stayed under budget.",a:"did we meet",o:["we met","we did meet","met we"],why:"Not only đứng đầu câu → đảo ngữ: Not only + trợ động từ + S + V."}
+ {id:"g78",t:"cj",s:"Not only ___ the deadline, but we also stayed under budget.",a:"did we meet",o:["we met","we did meet","met we"],why:"Not only đứng đầu câu → đảo ngữ: Not only + trợ động từ + S + V."},
+ {id:"g79",t:"hard",s:"The manager requested that every employee ___ the form by Friday.",a:"submit",o:["submits","submitted","will submit"],why:"Câu giả định: request/require/suggest/recommend that + S + V nguyên mẫu (không chia)."},
+ {id:"g80",t:"hard",s:"It is essential that the report ___ reviewed before publication.",a:"be",o:["is","was","being"],why:"It is essential/important/necessary that + S + V nguyên mẫu → be reviewed."},
+ {id:"g81",t:"hard",s:"Had I known about the delay, I ___ a later flight.",a:"would have booked",o:["will book","had booked","would book"],why:"Đảo ngữ điều kiện loại 3: Had + S + V3 = If S had V3 → would have V3."},
+ {id:"g82",t:"hard",s:"___ you have any questions, please contact our support team.",a:"Should",o:["Had","Were","Did"],why:"Đảo ngữ điều kiện loại 1: Should + S + V = If S V. Rất hay gặp trong email TOEIC."},
+ {id:"g83",t:"hard",s:"Rarely ___ such a strong increase in sales.",a:"have we seen",o:["we have seen","we saw","seen we"],why:"Trạng từ phủ định (Rarely, Seldom, Never) đứng đầu câu → đảo trợ động từ lên trước chủ ngữ."},
+ {id:"g84",t:"hard",s:"Only after the contract was signed ___ the project begin.",a:"did",o:["does","was","has"],why:"Only after … đứng đầu → đảo ngữ ở mệnh đề chính: did + S + V."},
+ {id:"g85",t:"hard",s:"The number of applicants ___ increased this year.",a:"has",o:["have","are","were"],why:"The number of + N số nhiều → động từ số ít (chủ ngữ là 'the number')."},
+ {id:"g86",t:"hard",s:"A number of employees ___ asked for flexible working hours.",a:"have",o:["has","is","was"],why:"A number of + N số nhiều (= many) → động từ số nhiều."},
+ {id:"g87",t:"hard",s:"The CEO, along with her assistants, ___ attending the conference.",a:"is",o:["are","were","have"],why:"along with / as well as / together with không làm chủ ngữ thành số nhiều → chia theo The CEO."},
+ {id:"g88",t:"hard",s:"___ the project on time, the team worked overtime all week.",a:"To complete",o:["Complete","Completed","Completion"],why:"To + V đầu câu chỉ mục đích (= In order to complete)."},
+ {id:"g89",t:"hard",s:"___ in 1990, the company now has offices in 20 countries.",a:"Founded",o:["Founding","To found","Found"],why:"Rút gọn mệnh đề bị động: (The company was) founded in 1990 → Founded."},
+ {id:"g90",t:"hard",s:"___ the report, Ms. Kim noticed several errors.",a:"While reviewing",o:["While reviewed","During reviewing","Reviewed"],why:"Rút gọn chủ động: While she was reviewing → While reviewing. During + danh từ, không + V-ing."},
+ {id:"g91",t:"hard",s:"The new system is ___ more efficient than the old one.",a:"far",o:["very","too","so"],why:"Nhấn mạnh so sánh hơn: far / much / significantly / considerably + more. Không dùng very."},
+ {id:"g92",t:"hard",s:"Of the two proposals, Mr. Ho's is clearly the ___.",a:"better",o:["best","good","well"],why:"So sánh giữa HAI thứ → the better (không dùng the best)."},
+ {id:"g93",t:"hard",s:"The workshop was so popular ___ many people had to stand.",a:"that",o:["which","as","than"],why:"so + adj + that + mệnh đề kết quả."},
+ {id:"g94",t:"hard",s:"The proposal, ___ was submitted last week, has been approved.",a:"which",o:["that","what","who"],why:"Mệnh đề quan hệ không xác định (có dấu phẩy) không dùng that → which."},
+ {id:"g95",t:"hard",s:"Whoever ___ the contest will receive a free trip to Jeju.",a:"wins",o:["win","winning","to win"],why:"Whoever làm chủ ngữ số ít của mệnh đề → wins."},
+ {id:"g96",t:"hard",s:"The director insisted ___ checking the figures again.",a:"on",o:["in","at","for"],why:"insist on + V-ing."},
+ {id:"g97",t:"hard",s:"Neither of the candidates ___ the required experience.",a:"has",o:["have","are having","having"],why:"Neither of + N số nhiều → động từ số ít trong văn trang trọng (TOEIC chọn số ít)."},
+ {id:"g98",t:"hard",s:"Ms. Nguyen will be out of the office ___ the end of the month.",a:"until",o:["by","since","during"],why:"until = kéo dài đến (trạng thái vắng mặt liên tục). by = hạn chót cho một hành động."}
 ];
 
 const ORDER = [
@@ -1239,7 +1617,13 @@ const PART2 = [
  {id:"p21",q:"Which printer is working?",opts:["The one by the window.","He's working late.","Yes, it prints in color."],a:0,why:"Which hỏi cái nào → The one…"},
  {id:"p22",q:"You've met Ms. Chen before, haven't you?",opts:["Yes, at last year's conference.","The meeting is at ten.","She's a new client."],a:0,why:"Câu hỏi đuôi trả lời như Yes/No thường: Yes, (tôi đã gặp)…"},
  {id:"p23",q:"How much does the shipping cost?",opts:["It's free for orders over fifty dollars.","It ships tomorrow.","About two kilograms."],a:0,why:"How much hỏi giá. C trả lời khối lượng."},
- {id:"p24",q:"Could you send me a copy of the contract?",opts:["Sure, I'll email it right away.","It's a two-year contract.","Coffee, please."],a:0,why:"Lời nhờ → đồng ý. C là bẫy âm giống (copy / coffee)."}
+ {id:"p24",q:"Could you send me a copy of the contract?",opts:["Sure, I'll email it right away.","It's a two-year contract.","Coffee, please."],a:0,why:"Lời nhờ → đồng ý. C là bẫy âm giống (copy / coffee)."},
+ {id:"p25",q:"When is the budget report due?",opts:["Didn't you get Tom's email?","It's within the budget.","Yes, it's due soon."],a:0,why:"Trả lời gián tiếp (mức 800+): hỏi ngược lại vì email đã nói hạn. B lặp từ 'budget'; C trả lời Yes cho câu hỏi When."},
+ {id:"p26",q:"Who's going to lead the training session?",opts:["It hasn't been decided yet.","In the training room.","He's a strong leader."],a:0,why:"'Chưa quyết định' là đáp án gián tiếp rất hay đúng. B trả lời nơi chốn; C lặp lead/leader."},
+ {id:"p27",q:"Should I print the handouts now or later?",opts:["The meeting has been postponed.","Yes, please print it.","About twenty copies."],a:0,why:"Gián tiếp: họp đã hoãn nên chưa cần in. Câu hỏi lựa chọn không trả lời Yes."},
+ {id:"p28",q:"Where did you put the client's file?",opts:["Isn't it on your desk?","I filed a complaint.","Last Tuesday."],a:0,why:"Trả lời bằng câu hỏi ngược. B là bẫy file/filed."},
+ {id:"p29",q:"Why is the office so quiet today?",opts:["Most people are at the trade show.","Please be quiet.","It's on the third floor."],a:0,why:"Lý do không cần Because: 'Mọi người đi hội chợ' vẫn trả lời câu Why."},
+ {id:"p30",q:"Are you coming to the team dinner tonight?",opts:["I have to finish this report first.","The dinner was great.","At the Italian restaurant."],a:0,why:"Gián tiếp: phải làm xong báo cáo (có thể đến muộn hoặc không). B sai thì; C trả lời Where."}
 ];
 
 /* ============================================================
@@ -1250,7 +1634,7 @@ const INT = [0,1,3,7,14,30,60,120,240];
 const NEW_PER_DAY = 10;
 const LS_KEY = "ttc-state-v1", PREF_KEY = "ttc-prefs-v1";
 
-function blankState(){ return {v:1, updated:0, srs:{}, q:{}, wrong:{}, days:{}, newDay:{date:"",n:0}, custom:[], writes:[]}; }
+function blankState(){ return {v:1, updated:0, srs:{}, q:{}, wrong:{}, days:{}, newDay:{date:"",n:0}, custom:[], writes:[], plan:{}}; }
 function normalize(o){
   const b = blankState();
   if(!o || typeof o !== "object") return b;
@@ -1262,7 +1646,8 @@ function normalize(o){
   return b;
 }
 let S = blankState();
-let P = {cardMode:"recall", quizSrc:"mix", quizType:"type", dcLen:"all", p2exam:false, ttsSrc:"claude", claudeVoice:"buttery", voiceURI:"", rate:1, randomVoice:false, remindTime:"20:00"};
+let P = {cardMode:"recall", quizSrc:"mix", quizType:"type", dcLen:"all", p2exam:false, ttsSrc:"claude", claudeVoice:"buttery", voiceURI:"", rate:1, randomVoice:false, remindTime:"20:00", newPerDay:10};
+function npd(){ const n = Number(P.newPerDay); return [10,15,20,30].includes(n) ? n : 10; }
 
 function loadLocal(){ try{ const raw = localStorage.getItem(LS_KEY); if(raw) S = normalize(JSON.parse(raw)); }catch(e){} }
 function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
@@ -1722,7 +2107,7 @@ function counts(){
     if(s){ started++; if(s.d <= now) due++; if(s.b >= 4) known++; }
   }
   const intro = S.newDay.date === today() ? S.newDay.n : 0;
-  const newAvail = Math.min(Math.max(0, NEW_PER_DAY - intro), all.length - started);
+  const newAvail = Math.min(Math.max(0, npd() - intro), all.length - started);
   return {due, newAvail, known, learning:started - known, total:all.length};
 }
 function renderStats(){
@@ -1750,9 +2135,9 @@ function buildQueue(){
   const items = allVocab().filter(v => fc.tag === "all" || v.tags.includes(fc.tag));
   const due = items.filter(v => S.srs[v.id] && S.srs[v.id].d <= now).sort((a, b) => S.srs[a.id].d - S.srs[b.id].d);
   const intro = S.newDay.date === today() ? S.newDay.n : 0;
-  const lim = Math.max(0, NEW_PER_DAY + fc.extraNew - intro);
+  const lim = Math.max(0, npd() + fc.extraNew - intro);
   const fresh = items.filter(v => !S.srs[v.id]).slice(0, lim);
-  fc.queue = due.concat(fresh); fc.flipped = false; fc.hint = false; fc.typed = ""; fc.res = null;
+  fc.queue = due.concat(fresh); fc.flipped = false; fc.hint = false; fc.typed = ""; fc.res = null; fc.showText = false;
 }
 function schedule(old, g){
   const now = Date.now();
@@ -1790,7 +2175,7 @@ function rate(g){
   else toast("“" + card.w + "”: bước " + Math.min(ns.b, 4) + "/4 tới “đã thuộc”. Ôn lại sau " + fmtIv(ns.d - Date.now()) + "." + (g === "hard" ? " Bấm “Nhắc học” để đặt lịch nhắc." : ""));
   if(wasNew){ if(S.newDay.date !== today()) S.newDay = {date:today(), n:0}; S.newDay.n++; }
   if(g === "again") fc.queue.splice(Math.min(3, fc.queue.length), 0, card);
-  fc.flipped = false; fc.hint = false; fc.typed = ""; fc.res = null;
+  fc.flipped = false; fc.hint = false; fc.typed = ""; fc.res = null; fc.showText = false;
   bump(); save(); renderCards();
   focusSoon("#fc-ans");
 }
@@ -1814,7 +2199,10 @@ function renderCards(){
   const tags = [["all","Tất cả"]].concat(Object.keys(TAGS).filter(t => t !== "mine" || S.custom.length).map(t => [t, TAGS[t]]));
   const bar = h("div", {class:"toolbar"},
     chips(tags, fc.tag, t => { fc.tag = t; fc.queue = null; renderCards(); }),
-    seg([["recall","Nhớ từ"],["recog","Hiểu nghĩa"]], P.cardMode, m => { P.cardMode = m; savePrefs(); fc.flipped = false; renderCards(); }, "Kiểu thẻ"));
+    h("div", {class:"actions"},
+      seg([["recall","Nhớ từ"],["listen","Nghe & gõ"],["recog","Hiểu nghĩa"]], P.cardMode, m => { P.cardMode = m; savePrefs(); fc.flipped = false; fc.showText = false; renderCards(); }, "Kiểu thẻ"),
+      h("select", {id:"new-per-day", "aria-label":"Số từ mới mỗi ngày", onchange:e => { P.newPerDay = Number(e.target.value); savePrefs(); fc.queue = null; renderCards(); renderStats(); }},
+        [10,15,20,30].map(n => h("option", {value:String(n), selected:npd() === n}, n + " từ mới/ngày")))));
   const card = fc.queue[0];
   root.replaceChildren(
     head("Thẻ ghi nhớ", "Mỗi thẻ là một câu thật. Thẻ bạn nhớ sẽ được hẹn ôn thưa dần (1, 3, 7, 14 ngày). Một từ được tính là “đã thuộc” sau khoảng 4 lần ôn nhớ được; trước đó nó nằm ở “đang học”."),
@@ -1823,14 +2211,37 @@ function renderCards(){
 function cardSheet(v){
   const s = S.srs[v.id];
   const ex0 = v.ex[0];
-  const mode = P.cardMode === "recall" && hasMark(ex0[0]) ? "recall" : "recog";
+  let mode = ["recall","listen","recog"].includes(P.cardMode) ? P.cardMode : "recall";
+  if(mode !== "recog" && !hasMark(ex0[0])) mode = "recog";
+  if(mode === "listen" && engine() === "none") mode = "recall";
   const top = h("div", {class:"sheet-top"},
     h("span", {class:"pill " + (s ? "pill-rev" : "pill-new")}, s ? "Ôn lại" : "Từ mới"),
     v.tags.filter(t => TAGS[t]).map(t => h("span", {class:"tag"}, TAGS[t])),
     h("span", {class:"count"}, "Còn " + fc.queue.length + " thẻ"));
   const sheet = h("article", {class:"sheet"}, top);
   if(!fc.flipped){
-    if(mode === "recall"){
+    if(mode === "listen"){
+      const ans = answerOf(v);
+      const inp = blankInput("fc-ans", ans, fc.typed, checkCard, val => { fc.typed = val; });
+      sheet.append(
+        h("p", {class:"label"}, "Nghe câu rồi gõ phần bị ẩn"),
+        h("div", {class:"actions"},
+          h("button", {class:"btn primary play", type:"button", onclick:() => { speak(plain(ex0[0]), false); focusSoon("#fc-ans"); }}, icon("play"), "Nghe câu"),
+          h("button", {class:"btn play", type:"button", onclick:() => { speak(plain(ex0[0]), true); focusSoon("#fc-ans"); }}, "Nghe chậm")),
+        fc.showText
+          ? h("p", {class:"sent"}, rich(ex0[0], {input:inp}))
+          : h("p", {class:"sent"}, h("span", {class:"hidden-q", "aria-hidden":"true"}, "• • • "), inp, h("span", {class:"hidden-q", "aria-hidden":"true"}, " • • •")),
+        fc.showText ? h("p", {class:"vi"}, ex0[1]) : null,
+        h("div", {class:"actions"},
+          v.pos ? h("span", {class:"posx"}, v.pos) : null,
+          !fc.showText ? h("button", {class:"btn ghost sm", type:"button", onclick:() => { fc.showText = true; renderCards(); focusSoon("#fc-ans"); }}, "Xem câu") : null,
+          fc.hint ? h("span", {class:"hint"}, hintOf(ans)) : h("button", {class:"btn ghost sm", type:"button", onclick:() => { fc.hint = true; renderCards(); focusSoon("#fc-ans"); }}, "Gợi ý chữ cái đầu")),
+        h("div", {class:"actions"},
+          h("button", {class:"btn primary", type:"button", onclick:checkCard}, "Kiểm tra", h("kbd", {class:"kb"}, "Enter")),
+          h("button", {class:"btn ghost", type:"button", onclick:() => { fc.res = null; flip(); }}, "Không nghe ra, lật thẻ")),
+        h("p", {class:"small muted", style:"margin:0"}, "Luyện cùng lúc tai nghe và chính tả. Nghe vài lần trước khi bấm Xem câu."));
+      focusSoon("#fc-ans");
+    }else if(mode === "recall"){
       const ans = answerOf(v);
       const inp = blankInput("fc-ans", ans, fc.typed, checkCard, val => { fc.typed = val; });
       sheet.append(
@@ -2429,9 +2840,87 @@ function renderLibList(list){
 /* ============================================================
    ĐIỀU HƯỚNG
    ============================================================ */
+/* ============================================================
+   8. LỘ TRÌNH 900 — cách học, chiến thuật từng Part, việc mỗi ngày
+   ============================================================ */
+const PLAN_TASKS = [
+  ["Ôn hết thẻ đến hạn trước khi học từ mới", "#on-the", "Thẻ ghi nhớ"],
+  ["Học từ mới theo mục tiêu, gõ đáp án thay vì chỉ nhìn", "#on-the", "Thẻ ghi nhớ"],
+  ["1 vòng Trắc nghiệm 10 câu, đọc kỹ giải thích câu sai", "#trac-nghiem", "Trắc nghiệm"],
+  ["15 phút nghe: Nghe chép hoặc Hỏi – Đáp, rồi shadowing 3 câu", "#nghe-chep", "Nghe chép"],
+  ["Tự đặt 3 câu thật về công việc của bạn với từ vừa học", "#dat-cau", "Đặt câu"],
+  ["Đọc 1 bài Part 7 bấm giờ, thêm từ lạ vào Kho từ", "#kho-tu", "Kho từ"]
+];
+const PHASES = [
+  {t:"Chặng 1 · 550 → 700", time:"khoảng 2–3 tháng", items:[
+    "Ngữ pháp nền: thì, từ loại, giới từ, liên từ, mệnh đề quan hệ. Làm Trắc nghiệm từng nhóm đến khi đúng trên 85%.",
+    "Từ vựng: các nhóm Công sở, Collocation, Dễ nhầm, Phrasal verb. Đặt 15–20 từ mới mỗi ngày.",
+    "Nghe: Part 1–2 mỗi ngày. Học kỹ âm cuối, nối âm, âm đọc lướt. Dùng Nghe chép với câu ngắn."]},
+  {t:"Chặng 2 · 700 → 800", time:"khoảng 2–3 tháng", items:[
+    "Part 5–6: tập làm mỗi câu dưới 20 giây. Nhìn chỗ trống, xác định loại từ trước khi đọc nghĩa.",
+    "Part 3–4: đọc trước 3 câu hỏi khi đang nghe hướng dẫn. Đáp án thường là cách nói khác (paraphrase) của câu trong bài.",
+    "Mỗi tuần 1 đề đầy đủ 200 câu, bấm giờ thật. Ghi mọi câu sai vào sổ lỗi và làm lại sau 1 ngày."]},
+  {t:"Chặng 3 · 800 → 900+", time:"khoảng 2–3 tháng", items:[
+    "Từ vựng nhóm Nâng cao 800+ và từ bạn tự thêm từ đề thi. Ở mức 900 cần khoảng 3.000–4.000 từ, nên hãy thêm từ lạ vào Kho từ mỗi ngày.",
+    "Ngữ pháp khó: đảo ngữ, câu giả định, rút gọn mệnh đề, hòa hợp chủ ngữ – động từ (nhóm Câu khó 800+).",
+    "Part 7: đọc lướt lấy ý, dò tìm chi tiết, câu hỏi suy luận và NOT true. Giữ đủ 55 phút cho Part 7.",
+    "2 đề mỗi tuần. Phân loại từng câu sai: thiếu từ, sai ngữ pháp, hết giờ hay nghe sót, rồi luyện đúng chỗ yếu."]}
+];
+const PRINCIPLES = [
+  ["Tự nhớ ra thay vì nhìn lại", "Não nhớ lâu nhất khi phải cố gợi lại. Đọc lại ghi chú cho cảm giác đã hiểu nhưng quên rất nhanh.", "Gõ đáp án ở Thẻ ghi nhớ và Trắc nghiệm (chế độ Tự gõ)."],
+  ["Ôn đúng hạn, không bỏ ngày", "Ôn ngay trước lúc sắp quên giúp trí nhớ kéo dài gấp nhiều lần. Bỏ 3–4 ngày là thẻ dồn lại rất nhiều.", "Ôn thẻ đến hạn trước, đặt Nhắc học mỗi ngày."],
+  ["Học cả cụm, cả câu", "Đề TOEIC hỏi từ trong ngữ cảnh và collocation, không hỏi nghĩa đơn lẻ.", "Mỗi thẻ là một câu thật kèm cụm hay đi cùng."],
+  ["Gắn với bản thân", "Câu nói về chính công việc của bạn nhớ lâu hơn hẳn câu mẫu.", "Đặt câu: viết 3 câu thật mỗi ngày."],
+  ["Dùng nhiều giác quan", "Vừa nghe, vừa gõ, vừa nói to tạo nhiều đường dẫn tới cùng một từ.", "Kiểu thẻ Nghe & gõ, shadowing ở Nghe chép."],
+  ["Trộn nhiều dạng bài", "Làm lẫn các chủ đề giống đề thật buộc bạn phải nhận ra dạng câu, thay vì làm theo quán tính.", "Trắc nghiệm nguồn Trộn từ vựng + ngữ pháp."],
+  ["Sổ lỗi sai", "Câu đã từng sai là câu dễ sai lại nhất. Làm lại sau 1 ngày và sau 1 tuần.", "Trắc nghiệm nguồn Câu tôi hay sai."],
+  ["Ngủ đủ, ôn trước khi ngủ", "Não củng cố trí nhớ trong lúc ngủ. 10 phút ôn thẻ buổi tối rất đáng giá.", "Đặt Nhắc học mỗi ngày lúc 21:00–22:00."]
+];
+const PARTS = [
+  ["Part 1 · Tả tranh", "Chú ý động từ: is being + V3 chỉ đúng khi có người đang làm việc đó. Loại đáp án nhắc tới vật không có trong tranh."],
+  ["Part 2 · Hỏi – Đáp", "Nghe thật kỹ từ để hỏi ở đầu câu. Cảnh giác đáp án lặp từ hoặc có âm giống. Ở mức 800+, đáp án gián tiếp (hỏi ngược, 'chưa quyết định') thường là đáp án đúng."],
+  ["Part 3–4 · Hội thoại, bài nói", "Đọc trước 3 câu hỏi. Nghe theo thứ tự câu hỏi, đáp án thường là cách nói khác của bài. Để ý câu hỏi về ý định (What does the man mean…)."],
+  ["Part 5 · Điền câu", "Xem chỗ trống cần từ loại gì trước. Câu từ loại làm trong 5–10 giây để dành thời gian cho câu nghĩa. Mục tiêu khoảng 10 phút cho 30 câu."],
+  ["Part 6 · Điền đoạn", "Đọc câu trước và sau chỗ trống. Câu chèn cần nối logic với cả hai câu. Mục tiêu khoảng 8 phút."],
+  ["Part 7 · Đọc hiểu", "Đọc câu hỏi trước, tìm từ khóa trong bài. Với bài kép và bài ba, thông tin thường nằm ở hai văn bản khác nhau. Giữ khoảng 55 phút."]
+];
+function renderGuide(){
+  const root = $("#v-guide");
+  const t = today();
+  const done = Array.isArray(S.plan[t]) ? S.plan[t] : [];
+  const n = PLAN_TASKS.filter((_, i) => done[i]).length;
+  const c = counts();
+  const plan = h("article", {class:"sheet"},
+    h("div", {class:"row"}, h("div", {class:"grow"}, h("p", {class:"label"}, "Việc cần làm hôm nay"), h("p", {class:"score", style:"font-size:2.2rem"}, n + "/" + PLAN_TASKS.length)),
+      h("select", {id:"guide-npd", "aria-label":"Số từ mới mỗi ngày", onchange:e => { P.newPerDay = Number(e.target.value); savePrefs(); fc.queue = null; renderStats(); renderGuide(); }},
+        [10,15,20,30].map(k => h("option", {value:String(k), selected:npd() === k}, k + " từ mới/ngày")))),
+    h("ul", {class:"plan"}, PLAN_TASKS.map(([label, href, tab], i) => {
+      const cb = h("input", {type:"checkbox", id:"plan-" + i, onchange:e => {
+        const arr = Array.isArray(S.plan[t]) ? S.plan[t].slice() : [];
+        arr[i] = e.target.checked; S.plan[t] = arr;
+        const keys = Object.keys(S.plan).sort(); while(keys.length > 40) delete S.plan[keys.shift()];
+        if(e.target.checked) bump();
+        save(); renderGuide();
+      }});
+      cb.checked = !!done[i];
+      const extra = i === 0 ? " (còn " + c.due + " thẻ)" : i === 1 ? " (" + npd() + " từ)" : "";
+      return h("li", {class:done[i] ? "done" : ""}, h("label", {class:"check", for:"plan-" + i}, cb, h("span", {}, label + extra)), h("a", {class:"btn ghost sm", href}, tab));
+    })),
+    h("p", {class:"small muted", style:"margin:0"}, "Cuối tuần: làm 1 đề đầy đủ bấm giờ (ở chặng 3 là 2 đề), chấm điểm, rồi ghi câu sai vào sổ. Mục tiêu 900 cần học đều 1–2 giờ mỗi ngày trong khoảng 6–9 tháng."));
+  const phases = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Lộ trình từ 550 lên 900"),
+    PHASES.map(p => h("div", {class:"phase"}, h("h3", {}, p.t, h("span", {class:"small muted"}, " · " + p.time)), h("ul", {}, p.items.map(x => h("li", {}, x))))));
+  const princ = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "8 nguyên tắc để nhớ lâu"),
+    h("ol", {class:"princ"}, PRINCIPLES.map(([a, b, c2]) => h("li", {}, h("b", {}, a), h("p", {}, b), h("p", {class:"use"}, "Trong trang: " + c2)))));
+  const parts = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Chiến thuật từng Part"),
+    h("dl", {class:"parts"}, PARTS.map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])),
+    h("p", {class:"small muted", style:"margin:0"}, "Reading có 75 phút: khoảng 10 phút Part 5, 8 phút Part 6, 55 phút Part 7, còn 2 phút để tô lại câu bỏ trống. Không bao giờ để trống, sai không bị trừ điểm."));
+  root.replaceChildren(head("Lộ trình 900", "Cách học để nhớ lâu, chiến thuật từng Part và việc cần làm mỗi ngày. Mục tiêu 900 cần đều đặn hơn là học dồn."),
+    h("div", {class:"stack"}, plan, phases, princ, parts));
+}
 const VIEWS = {
   "on-the":["cards", renderCards], "trac-nghiem":["quiz", renderQuiz], "ghep-cau":["order", renderOrder],
-  "nghe-chep":["dict", renderDict], "hoi-dap":["part2", renderP2], "dat-cau":["write", renderWrite], "kho-tu":["lib", renderLib]
+  "nghe-chep":["dict", renderDict], "hoi-dap":["part2", renderP2], "dat-cau":["write", renderWrite], "kho-tu":["lib", renderLib],
+  "lo-trinh":["guide", renderGuide]
 };
 let cur = "on-the";
 function route(){
