@@ -255,6 +255,68 @@ kbd{font:500 .68rem var(--f-body);border:1px solid currentColor;border-radius:4p
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .hbtns{display:flex;gap:6px;align-self:center;flex-wrap:wrap}
 .stack{display:flex;flex-direction:column;gap:16px}
+.banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.banner .grow{flex:1;min-width:200px}
+.timer{font:700 1.05rem var(--f-display);font-variant-numeric:tabular-nums}
+.timer.over{color:var(--red)}
+.opt.chosen{border-color:var(--violet);background:var(--violet-soft)}
+.opt.chosen .k{background:var(--violet);border-color:var(--violet);color:var(--on-violet)}
+.qgrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.qn{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:.3rem 0;font-size:.8rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.qn.done{background:var(--violet-soft);border-color:transparent}
+.qn.cur{outline:2px solid var(--violet)}
+@media (max-width:540px){.qgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.docs{display:flex;flex-direction:column;gap:12px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.doc p:not(.label){margin:0 0 10px;font:1.02rem/1.65 var(--f-read)}
+.doc p:last-child{margin-bottom:0}
+.doc-title{font-family:var(--f-display);font-weight:700;font-size:1.15rem;margin:4px 0 10px}
+mark.ev{background:var(--hl);color:inherit;padding:0 .1em;border-radius:3px;scroll-margin:80px}
+mark.ev sup{font:700 .65rem var(--f-body);color:var(--violet);margin-right:3px}
+.rq{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:18px}
+.rq-q{font-weight:600;margin:0 0 8px}
+.rq .fb{margin-top:8px}
+.script{display:flex;flex-direction:column;gap:8px}
+.script p{margin:0;font-family:var(--f-read);font-size:1.02rem}
+.who{font-family:var(--f-body);font-size:.85rem}
+.who-W{color:var(--red)}
+.who-M{color:var(--violet)}
+.who-M2{color:var(--green)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.mt{padding:.6rem .7rem;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);text-align:left;cursor:pointer;font-size:.92rem;min-height:50px;overflow-wrap:anywhere}
+.mt.en{font-family:var(--f-read);font-size:1.02rem}
+.mt:hover:not(:disabled){border-color:var(--violet)}
+.mt.sel{border-color:var(--violet);background:var(--violet-soft)}
+.mt.done{border-color:var(--green);background:var(--green-soft);opacity:.55;cursor:default}
+.mt.bad{border-color:var(--red);background:var(--red-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.mt.bad{animation:none}}
+.tile.letter{min-width:2.5rem;text-align:center;font-size:1.25rem}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:540px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile-stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column}
+.tile-stat b{font-family:var(--f-display);font-weight:800;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.tile-stat span{font-size:.8rem;color:var(--muted)}
+.weak{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.weak li{display:flex;flex-direction:column;gap:5px}
+.weak li .btn{align-self:flex-start}
+.weak-top{display:flex;gap:8px;align-items:baseline}
+.wbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.wbar i{display:block;height:100%}
+.wbar i.lo{background:var(--red)}
+.wbar i.mid{background:var(--amber)}
+.wbar i.hi{background:var(--green)}
+.act{display:flex;align-items:flex-end;gap:3px;height:90px;border-bottom:1px solid var(--line)}
+.act-col{flex:1;height:100%;display:flex;align-items:flex-end}
+.act-col i{display:block;width:100%;background:var(--violet);border-radius:3px 3px 0 0;opacity:.75}
+.act-col i.zero{background:var(--line);opacity:1}
+.act-col i.today{opacity:1;background:var(--violet)}
+.act-axis{display:flex;justify-content:space-between}
+textarea.code{font:.8rem/1.4 ui-monospace,Consolas,monospace;min-height:72px;word-break:break-all}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.steps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
 .plan{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .plan li{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
 .plan li .check{flex:1;min-width:0}
@@ -304,17 +366,21 @@ body:not(.speaking) .stop-tts{display:none}
     <nav class="tabs" aria-label="Chế độ luyện tập">
       <a href="#on-the">Thẻ ghi nhớ</a>
       <a href="#trac-nghiem">Trắc nghiệm</a>
-      <a href="#ghep-cau">Ghép câu</a>
+      <a href="#doc-hieu">Đọc hiểu</a>
+      <a href="#hoi-dap">Nghe hiểu</a>
       <a href="#nghe-chep">Nghe chép</a>
-      <a href="#hoi-dap">Hỏi – Đáp</a>
+      <a href="#ghep-cau">Ghép câu</a>
+      <a href="#tro-choi">Trò chơi</a>
       <a href="#dat-cau">Đặt câu</a>
       <a href="#kho-tu">Kho từ</a>
+      <a href="#tien-do">Tiến độ</a>
       <a href="#lo-trinh">Lộ trình 900</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
+  <div id="install-banner" class="notice banner" hidden></div>
   <div id="voice-panel" hidden></div>
   <div id="remind-panel" hidden></div>
   <section id="v-cards"></section>
@@ -325,6 +391,9 @@ body:not(.speaking) .stop-tts{display:none}
   <section id="v-write" hidden></section>
   <section id="v-lib" hidden></section>
   <section id="v-guide" hidden></section>
+  <section id="v-read" hidden></section>
+  <section id="v-game" hidden></section>
+  <section id="v-stats" hidden></section>
 </main>
 <button id="stop-tts" class="btn stop-tts" type="button">Dừng đọc</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
@@ -334,7 +403,8 @@ body:not(.speaking) .stop-tts{display:none}
    DỮ LIỆU — mỗi từ đi kèm câu ví dụ, cụm hay đi cùng, lưu ý và một câu trắc nghiệm.
    Trong câu ví dụ đầu tiên, phần cần học được bọc trong *dấu sao*.
    ============================================================ */
-const TAGS = { adv:"Nâng cao 800+", work:"Công sở · TOEIC", col:"Collocation", conf:"Dễ nhầm", phr:"Phrasal verb", p1:"Tả tranh (Part 1)", daily:"Hằng ngày", mine:"Từ của tôi" };
+const TAGS = { adv:"Nâng cao 800+", work:"Công sở · TOEIC", col:"Collocation", conf:"Dễ nhầm", phr:"Phrasal verb", p1:"Tả tranh (Part 1)", daily:"Hằng ngày",
+  phrase:"Mẫu câu giao tiếp", idiom:"Thành ngữ", travel:"Du lịch", food:"Ăn uống", health:"Sức khỏe", tech:"Công nghệ", feel:"Cảm xúc & tính cách", mine:"Từ của tôi" };
 
 const VOCAB = [
  {id:"v1",w:"make a decision",pos:"cụm động từ",ipa:"/meɪk ə dɪˈsɪʒ.ən/",vi:"đưa ra quyết định",tags:["col","work"],
@@ -1643,6 +1713,1075 @@ const PART2 = [
  {id:"p30",q:"Are you coming to the team dinner tonight?",opts:["I have to finish this report first.","The dinner was great.","At the Italian restaurant."],a:0,why:"Gián tiếp: phải làm xong báo cáo (có thể đến muộn hoặc không). B sai thì; C trả lời Where."}
 ];
 
+/* Part 7: bài đọc. ev = câu trong bài chứa đáp án (được tô vàng sau khi nộp). */
+const READING = [
+  {
+    id: "r1",
+    type: "Email",
+    level: "700",
+    title: "Your reservation at the Harborview Hotel",
+    docs: [
+      {
+        label: "Email",
+        paras: [
+          "Dear Ms. Pham,",
+          "Thank you for choosing the Harborview Hotel for your upcoming stay. This e-mail confirms your reservation for a deluxe room from March 12 to March 15. Your confirmation number is HV-4471.",
+          "Please note that check-in begins at 3:00 P.M. If you expect to arrive earlier, our front desk staff will be happy to store your luggage until your room is ready. All guests also receive free access to our fitness center and a complimentary breakfast buffet, served daily from 6:30 to 10:00 A.M.",
+          "Should you need to change or cancel your reservation, please contact us at least 48 hours before your arrival date to avoid a one-night charge. We look forward to welcoming you.",
+          "Sincerely, Daniel Ross, Guest Services Manager"
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What is the purpose of the e-mail?",
+        o: ["To advertise a new hotel location", "To confirm the details of a hotel booking", "To request payment for a cancellation", "To announce a change in check-in time"],
+        a: 1,
+        ev: "This e-mail confirms your reservation for a deluxe room from March 12 to March 15.",
+        why: "Câu \"This e-mail confirms your reservation\" cho thấy mục đích là xác nhận đặt phòng; đáp án dùng \"booking\" để paraphrase cho \"reservation\". Giờ check-in chỉ được nhắc lại chứ không hề thay đổi."
+      },
+      {
+        q: "What does the hotel offer guests who arrive early?",
+        o: ["A free room upgrade", "A discount on breakfast", "A place to keep their bags", "Early access to the fitness center"],
+        a: 2,
+        ev: "our front desk staff will be happy to store your luggage until your room is ready",
+        why: "Khách đến sớm được lễ tân giữ hành lý giúp: \"store your luggage\" được diễn đạt lại thành \"a place to keep their bags\". Phòng gym và bữa sáng là dịch vụ cho mọi khách, không riêng khách đến sớm."
+      },
+      {
+        q: "What is indicated about cancellations?",
+        o: ["Guests may have to pay a fee if they cancel late.", "They must be made in person at the front desk.", "They are not allowed for deluxe rooms.", "They are processed within 48 hours."],
+        a: 0,
+        ev: "please contact us at least 48 hours before your arrival date to avoid a one-night charge",
+        why: "Nếu không báo trước ít nhất 48 giờ thì khách bị tính phí một đêm, tức là hủy muộn sẽ mất phí. Đáp án D gài bẫy con số 48 giờ nhưng sai ý nghĩa."
+      }
+    ]
+  },
+  {
+    id: "r2",
+    type: "Notice",
+    level: "700",
+    title: "Notice to All Tenants: Scheduled Water Shutoff",
+    docs: [
+      {
+        label: "Notice",
+        paras: [
+          "The management office of Lakeside Tower would like to inform all tenants that the water supply to the building will be shut off on Saturday, June 8, from 8:00 A.M. to 2:00 P.M. During this time, workers will replace the main pipes on the ground floor.",
+          "Restrooms on all floors will be unavailable while the work is in progress. Portable restrooms will be placed in the parking area behind the building. The building itself will remain open, and the elevators will operate as usual.",
+          "We apologize for any inconvenience this may cause. Tenants with questions should contact the management office at extension 210 before Friday, June 7."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "Why will the water be shut off?",
+        o: ["To clean the parking area", "To install new elevators", "To replace some plumbing", "To inspect the restrooms"],
+        a: 2,
+        ev: "During this time, workers will replace the main pipes on the ground floor.",
+        why: "Công nhân sẽ thay đường ống chính (\"replace the main pipes\"), được paraphrase thành \"replace some plumbing\" (hệ thống ống nước). Thang máy vẫn hoạt động bình thường nên B sai."
+      },
+      {
+        q: "What is NOT indicated in the notice?",
+        o: ["The building will be closed on June 8.", "Temporary restrooms will be provided.", "The elevators will continue to work.", "The work will last about six hours."],
+        a: 0,
+        ev: "The building itself will remain open, and the elevators will operate as usual.",
+        why: "Thông báo nói tòa nhà vẫn mở cửa (\"will remain open\"), nên A không đúng. B (portable restrooms), C (elevators as usual) và D (8 giờ sáng đến 2 giờ chiều = 6 tiếng) đều có trong bài."
+      },
+      {
+        q: "What are tenants with questions asked to do?",
+        o: ["Visit the parking area", "Call the management office in advance", "Send an e-mail on Saturday", "Speak with the workers on site"],
+        a: 1,
+        ev: "Tenants with questions should contact the management office at extension 210 before Friday, June 7.",
+        why: "Người thuê có thắc mắc cần liên hệ văn phòng quản lý qua số máy lẻ 210 trước thứ Sáu, tức là gọi trước ngày thi công (\"in advance\")."
+      }
+    ]
+  },
+  {
+    id: "r3",
+    type: "Advertisement",
+    level: "700",
+    title: "Green Spoon Catering: Lunch Meetings Made Easy",
+    docs: [
+      {
+        label: "Advertisement",
+        paras: [
+          "Planning a lunch meeting for your team? Let Green Spoon Catering take care of the food so you can focus on business. We prepare fresh sandwiches, salads, and hot dishes using ingredients from local farms.",
+          "Orders for groups of 10 to 100 people can be placed online or by phone. We deliver anywhere in the downtown area at no extra cost, and our staff will set up the food at your office.",
+          "For a limited time, first-time customers will receive 15 percent off any order over $200. Simply enter the code NEWLUNCH when you order through our Web site. This offer ends on September 30."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What is being advertised?",
+        o: ["A cooking class for office workers", "A store that sells farm products", "A food service for business events", "A restaurant that recently opened downtown"],
+        a: 2,
+        ev: "Planning a lunch meeting for your team? Let Green Spoon Catering take care of the food",
+        why: "Quảng cáo dành cho dịch vụ cung cấp đồ ăn (catering) cho các buổi họp của công ty, nên C đúng. \"Local farms\" và \"downtown\" chỉ là chi tiết gây nhiễu cho B và D."
+      },
+      {
+        q: "The word \"focus\" in paragraph 1, line 2, is closest in meaning to",
+        o: ["concentrate", "depend", "agree", "report"],
+        a: 0,
+        ev: "Let Green Spoon Catering take care of the food so you can focus on business.",
+        why: "\"Focus on business\" nghĩa là tập trung vào công việc, nên \"concentrate\" là từ đồng nghĩa phù hợp nhất."
+      },
+      {
+        q: "How can a customer receive a discount?",
+        o: ["By ordering food for more than 100 people", "By entering a code when ordering online for the first time", "By picking up the order downtown", "By placing an order before September 1"],
+        a: 1,
+        ev: "Simply enter the code NEWLUNCH when you order through our Web site.",
+        why: "Khách hàng lần đầu nhập mã NEWLUNCH khi đặt qua trang web sẽ được giảm 15%. Ưu đãi kết thúc ngày 30/9 chứ không phải phải đặt trước ngày 1/9, và nhóm tối đa là 100 người nên A sai."
+      }
+    ]
+  },
+  {
+    id: "r4",
+    type: "Memo",
+    level: "700",
+    title: "Office Relocation Schedule",
+    docs: [
+      {
+        label: "Memo",
+        paras: [
+          "To: All Staff | From: Karen Liu, Facilities Manager | Date: April 3 | Subject: Office Relocation Schedule",
+          "As many of you know, our company will move to its new offices at 450 Bridge Street at the end of this month. The move will take place over the weekend of April 26 so that our work is not interrupted.",
+          "Before you leave on Friday, April 25, please pack all personal items and documents in the boxes provided by the moving company. Label each box with your name and department. Computers and phones will be moved by the IT team, so do not pack them yourself.",
+          "Additional boxes are available in the supply room on the second floor. Thank you for your cooperation."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "Why was the memo sent?",
+        o: ["To announce the opening of a new branch", "To request volunteers for the IT team", "To introduce a new facilities manager", "To give instructions for an upcoming move"],
+        a: 3,
+        ev: "Before you leave on Friday, April 25, please pack all personal items and documents in the boxes provided by the moving company.",
+        why: "Bản ghi nhớ hướng dẫn nhân viên đóng gói, dán nhãn thùng trước khi chuyển văn phòng, nên mục đích là đưa ra chỉ dẫn cho việc chuyển văn phòng sắp tới. Công ty chuyển chỗ chứ không mở chi nhánh mới."
+      },
+      {
+        q: "What are employees asked NOT to do?",
+        o: ["Label their boxes", "Pack their computers", "Take boxes from the supply room", "Leave work on Friday"],
+        a: 1,
+        ev: "Computers and phones will be moved by the IT team, so do not pack them yourself.",
+        why: "Máy tính và điện thoại do bộ phận IT chuyển, nhân viên không được tự đóng gói. Các việc còn lại (dán nhãn, lấy thêm thùng ở phòng vật tư) đều được khuyến khích."
+      },
+      {
+        q: "What is suggested about the move?",
+        o: ["It will take place on a weekend to avoid disrupting work.", "It has been postponed until next month.", "It will be handled entirely by employees.", "It requires staff to work on Saturday."],
+        a: 0,
+        ev: "The move will take place over the weekend of April 26 so that our work is not interrupted.",
+        why: "Việc chuyển văn phòng diễn ra vào cuối tuần để công việc không bị gián đoạn; \"not interrupted\" được paraphrase thành \"avoid disrupting work\". Công ty chuyển hàng và bộ phận IT cũng tham gia nên C sai."
+      }
+    ]
+  },
+  {
+    id: "r5",
+    type: "Text-message chain",
+    level: "800",
+    title: "Brochure delivery for the trade show",
+    docs: [
+      {
+        label: "Text-message chain",
+        paras: [
+          "Minh Hoang [9:14 A.M.]: Hi Sarah, the brochures for the trade show still haven't arrived. The printer promised they would be here by 9.",
+          "Sarah Collins [9:16 A.M.]: I just called the delivery company. Their truck broke down, so the boxes were taken back to their warehouse. They can't redeliver them until 3 P.M.",
+          "Minh Hoang [9:17 A.M.]: That's too late. Our booth opens at noon, and we still need to set up the display.",
+          "Sarah Collins [9:19 A.M.]: I can pick up the boxes from the warehouse myself. It's only ten minutes from the convention center.",
+          "Minh Hoang [9:20 A.M.]: Would you? That would be a huge help.",
+          "Sarah Collins [9:21 A.M.]: Sure thing. In the meantime, could you start putting up the banners?",
+          "Minh Hoang [9:22 A.M.]: Will do. I'll also let the rest of the team know what's happening."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "Why was the delivery delayed?",
+        o: ["The printer made an error.", "The delivery address was incorrect.", "A vehicle had a mechanical problem.", "The warehouse was closed."],
+        a: 2,
+        ev: "Their truck broke down, so the boxes were taken back to their warehouse.",
+        why: "Xe tải bị hỏng (\"truck broke down\") được paraphrase thành \"a vehicle had a mechanical problem\". Nhà in chỉ được nhắc đến về thời gian hứa giao, không có lỗi gì."
+      },
+      {
+        q: "At 9:17 A.M., what does Mr. Hoang mean when he writes, \"That's too late\"?",
+        o: ["The brochures would not arrive before the booth opens.", "The delivery company has already closed.", "He missed a call from the printer.", "The trade show has been canceled."],
+        a: 0,
+        ev: "Our booth opens at noon, and we still need to set up the display.",
+        why: "Hàng chỉ giao lại lúc 3 giờ chiều trong khi gian hàng mở lúc 12 giờ trưa, nên anh Hoang muốn nói tài liệu sẽ đến sau giờ mở gian hàng."
+      },
+      {
+        q: "What will Ms. Collins most likely do next?",
+        o: ["Contact the printer", "Put up some banners", "Call the rest of the team", "Go to a warehouse"],
+        a: 3,
+        ev: "I can pick up the boxes from the warehouse myself.",
+        why: "Chị Collins đề nghị tự đến kho lấy thùng hàng và anh Hoang đồng ý. Treo băng rôn và báo cho cả nhóm là việc của anh Hoang, không phải của chị Collins."
+      }
+    ]
+  },
+  {
+    id: "r6",
+    type: "Article",
+    level: "800",
+    title: "Riverside Bakery to Open Fourth Location",
+    docs: [
+      {
+        label: "Article",
+        paras: [
+          "BRENTFORD (May 14) - Riverside Bakery, a family-owned business known for its whole-grain breads, announced yesterday that it will open its fourth store in the Westgate Shopping Center this August. The new location will be the company's largest, with seating for 60 customers and an open kitchen where visitors can watch the bakers at work.",
+          "Owner Elena Marsh started the business twelve years ago with a single shop on Canal Road. \"Our customers kept asking us to come closer to where they live,\" Ms. Marsh said. \"Westgate was an obvious choice because so many families have moved into the area recently.\"",
+          "The company plans to hire about 25 full-time and part-time workers for the new store. Applications are being accepted on its Web site until June 30. Experience in food service is preferred but not required, as all new staff will complete a two-week training program."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What is the article mainly about?",
+        o: ["A bakery's plan to expand", "The history of a shopping center", "A new training program for bakers", "A change in a bakery's ownership"],
+        a: 0,
+        ev: "announced yesterday that it will open its fourth store in the Westgate Shopping Center this August",
+        why: "Bài báo chủ yếu nói về việc tiệm bánh mở cửa hàng thứ tư, tức là kế hoạch mở rộng kinh doanh (\"expand\"). Chương trình đào tạo chỉ là chi tiết phụ ở cuối bài."
+      },
+      {
+        q: "Why did Ms. Marsh choose the Westgate location?",
+        o: ["The rent there is lower than on Canal Road.", "The number of residents in the area has grown.", "It is close to the company's first shop.", "A kitchen had already been installed there."],
+        a: 1,
+        ev: "Westgate was an obvious choice because so many families have moved into the area recently.",
+        why: "Nhiều gia đình mới chuyển đến khu vực này, nghĩa là dân số khu vực tăng lên. Bài không nhắc đến giá thuê, và cửa hàng đầu tiên ở Canal Road không liên quan đến lý do chọn địa điểm."
+      },
+      {
+        q: "What is indicated about job applicants?",
+        o: ["They must apply in person.", "They must have worked in a restaurant before.", "They can apply until the end of August.", "They will receive training after being hired."],
+        a: 3,
+        ev: "Experience in food service is preferred but not required, as all new staff will complete a two-week training program.",
+        why: "Tất cả nhân viên mới đều qua chương trình đào tạo hai tuần. Kinh nghiệm chỉ là ưu tiên, không bắt buộc nên B sai; hạn nộp hồ sơ là 30/6 và nộp qua website nên A, C sai."
+      }
+    ]
+  },
+  {
+    id: "r7",
+    type: "Web page",
+    level: "800",
+    title: "FreshBox Meal Kits: Frequently Asked Questions",
+    docs: [
+      {
+        label: "Web page",
+        paras: [
+          "How do I skip a delivery? Log in to your account and select \"Manage Deliveries.\" You can skip any week as long as you do so by 11:59 P.M. on the Wednesday before your scheduled delivery. You will not be charged for skipped weeks.",
+          "Can I change my plan? Yes. You may switch between the two-person and four-person plans at any time. Changes take effect starting with the following billing cycle.",
+          "What if an item is missing or damaged? Please report the problem within 72 hours of delivery through the \"Help\" section of our Web site. We will credit your account for the full value of the item. Photos are helpful but not required.",
+          "How do I cancel? Subscriptions can be canceled online at any time with no cancellation fee. However, orders that have already been prepared for shipment cannot be stopped."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What is indicated about skipping a delivery?",
+        o: ["It costs a small fee.", "It must be requested by phone.", "It must be done before a weekly deadline.", "It is limited to once per month."],
+        a: 2,
+        ev: "You can skip any week as long as you do so by 11:59 P.M. on the Wednesday before your scheduled delivery.",
+        why: "Khách phải bỏ qua đơn trước 11:59 tối thứ Tư hằng tuần, tức là có hạn chót mỗi tuần. Tuần bỏ qua không bị tính tiền nên A sai."
+      },
+      {
+        q: "What is suggested about a customer who changes plans in the middle of a billing cycle?",
+        o: ["The customer will have to pay a fee.", "The new plan will not apply until the next cycle.", "The customer must contact the Help section.", "The next delivery will be skipped automatically."],
+        a: 1,
+        ev: "Changes take effect starting with the following billing cycle.",
+        why: "Thay đổi gói chỉ có hiệu lực từ kỳ thanh toán tiếp theo, nên nếu đổi giữa kỳ thì gói mới chưa áp dụng ngay. \"Following billing cycle\" được paraphrase thành \"next cycle\"."
+      },
+      {
+        q: "According to the Web page, what happens when a customer reports a missing item?",
+        o: ["The item is sent again the next day.", "The customer must send a photo.", "The subscription is paused.", "The customer's account receives a credit."],
+        a: 3,
+        ev: "We will credit your account for the full value of the item.",
+        why: "Công ty sẽ hoàn lại toàn bộ giá trị món hàng vào tài khoản của khách. Ảnh chụp chỉ là \"helpful but not required\" (có thì tốt nhưng không bắt buộc) nên B sai."
+      }
+    ]
+  },
+  {
+    id: "r8",
+    type: "Form/Invoice",
+    level: "800",
+    title: "Invoice #20817: Brightline Printing Services",
+    docs: [
+      {
+        label: "Invoice",
+        paras: [
+          "Brightline Printing Services | 82 Mercer Avenue, Dayton | Invoice #20817 | Date: October 2",
+          "Bill to: Ortiz & Kemp Architects, Attn: Ms. Janet Ortiz",
+          "Item 1: Business cards (500 per box), 4 boxes: $120.00",
+          "Item 2: Full-color project brochures, 300 copies: $450.00",
+          "Item 3: Large-format posters for design review, 2 copies: $80.00",
+          "Subtotal: $650.00 | Rush service (completed in 2 business days): $65.00 | Total due: $715.00",
+          "Payment is due within 30 days. A 2 percent discount applies to invoices paid within 10 days. Note: The brochures were printed on recycled paper at the customer's request. Questions about this invoice should be directed to our billing department at 555-0148."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "Why was an additional charge added to the invoice?",
+        o: ["The order was completed quickly.", "The posters were larger than usual.", "The brochures were printed in color.", "The order was delivered to another city."],
+        a: 0,
+        ev: "Rush service (completed in 2 business days): $65.00",
+        why: "Khoản phí thêm 65 đô là phí dịch vụ làm gấp (\"rush service\") hoàn thành trong 2 ngày làm việc, tức là đơn hàng được làm nhanh. Giá in màu và áp phích khổ lớn đã nằm trong giá từng mặt hàng."
+      },
+      {
+        q: "What is indicated about the brochures?",
+        o: ["They were printed in black and white.", "They were made using recycled materials.", "They were designed by Brightline.", "They cost less than the business cards."],
+        a: 1,
+        ev: "The brochures were printed on recycled paper at the customer's request.",
+        why: "Tờ rơi được in trên giấy tái chế theo yêu cầu của khách; \"recycled paper\" được paraphrase thành \"recycled materials\". Tờ rơi là \"full-color\" và đắt hơn danh thiếp (450 so với 120 đô)."
+      },
+      {
+        q: "How can Ms. Ortiz reduce the amount she has to pay?",
+        o: ["By returning unused business cards", "By canceling the rush service", "By paying the invoice within 10 days", "By ordering more than 300 brochures"],
+        a: 2,
+        ev: "A 2 percent discount applies to invoices paid within 10 days.",
+        why: "Hóa đơn thanh toán trong vòng 10 ngày được giảm 2%. Dịch vụ làm gấp đã hoàn thành nên không thể hủy, B là bẫy."
+      }
+    ]
+  },
+  {
+    id: "r9",
+    type: "Letter",
+    level: "900",
+    title: "Offer of Employment",
+    docs: [
+      {
+        label: "Letter",
+        paras: [
+          "Dear Mr. Abara,",
+          "On behalf of Corvell Logistics, I am pleased to offer you the position of regional operations coordinator at our Fairmont distribution center. The hiring committee was particularly impressed by your experience redesigning delivery routes at your current company, and we believe this expertise will be invaluable as we expand into three new markets next year.",
+          "Your starting annual salary will be $58,000, and you will be eligible for a performance review after six months rather than the usual twelve. In addition to our standard benefits package, Corvell will reimburse up to $3,000 in relocation expenses, provided that receipts are submitted within 60 days of your start date.",
+          "We would like you to begin on Monday, February 3. However, we understand that you may need to give notice to your current employer, so we can postpone this date by up to two weeks if necessary. Please sign and return the enclosed agreement by January 10 to accept this offer.",
+          "Sincerely, Priya Raman, Director of Human Resources"
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What is suggested about Mr. Abara?",
+        o: ["He has previously worked at Corvell Logistics.", "He has experience making deliveries more efficient.", "He will be responsible for opening three new distribution centers.", "He asked for a higher salary during his interview."],
+        a: 1,
+        ev: "The hiring committee was particularly impressed by your experience redesigning delivery routes at your current company",
+        why: "Ông Abara có kinh nghiệm thiết kế lại tuyến giao hàng, ngụ ý giúp việc giao hàng hiệu quả hơn. Ông đang làm ở công ty khác (\"your current company\"), và công ty mở rộng sang ba thị trường mới chứ không phải ba trung tâm phân phối."
+      },
+      {
+        q: "The word \"provided\" in paragraph 2, line 4, is closest in meaning to",
+        o: ["given", "offered", "delivered", "as long as"],
+        a: 3,
+        ev: "provided that receipts are submitted within 60 days of your start date",
+        why: "\"Provided that\" là liên từ chỉ điều kiện, nghĩa là \"với điều kiện là\", tương đương \"as long as\". \"Given\" hay \"offered\" là nghĩa thông thường của động từ \"provide\", là bẫy ở câu này."
+      },
+      {
+        q: "What is the latest date on which Mr. Abara could most likely begin working?",
+        o: ["January 10", "February 3", "February 17", "March 3"],
+        a: 2,
+        ev: "so we can postpone this date by up to two weeks if necessary",
+        why: "Ngày bắt đầu dự kiến là 3/2 và công ty có thể lùi tối đa hai tuần, nên ngày muộn nhất là 17/2. Ngày 10/1 là hạn gửi lại hợp đồng, không phải ngày bắt đầu làm việc."
+      }
+    ]
+  },
+  {
+    id: "r10",
+    type: "Review",
+    level: "900",
+    title: "Review: Copperfield Conference Center",
+    docs: [
+      {
+        label: "Review",
+        paras: [
+          "Rating: 3 out of 5 stars | Posted by T. Alvarez, event planner",
+          "Last month I organized a two-day sales conference for about 150 attendees at the Copperfield Conference Center. The venue itself is impressive. The main hall is bright and spacious, the audiovisual equipment worked flawlessly, and the on-site technician fixed a microphone problem within minutes.",
+          "The catering, however, was a different story. Although I had confirmed our menu three weeks in advance, several vegetarian meals were missing on the first day, and lunch was served nearly 30 minutes late. To its credit, the management responded to my complaint promptly and took 10 percent off our final bill.",
+          "Parking is another drawback. The center's lot holds only 80 cars, so many of our guests had to use a public garage two blocks away. Planners expecting large groups should arrange shuttle service or encourage carpooling. I would consider booking Copperfield again for a smaller event, but only if I could bring in an outside caterer."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What did the reviewer like about the conference center?",
+        o: ["Its affordable catering packages", "Its convenient parking facilities", "Its location near public transportation", "Its reliable technical equipment and support"],
+        a: 3,
+        ev: "the audiovisual equipment worked flawlessly, and the on-site technician fixed a microphone problem within minutes",
+        why: "Người viết khen thiết bị nghe nhìn hoạt động hoàn hảo và kỹ thuật viên xử lý sự cố nhanh, tức là thiết bị và hỗ trợ kỹ thuật đáng tin cậy. Ăn uống và bãi đỗ xe đều bị chê."
+      },
+      {
+        q: "What is NOT mentioned as a problem the reviewer experienced?",
+        o: ["The main hall was too small for the group.", "A meal was served late.", "Some special meals were not available.", "The venue had too few parking spaces."],
+        a: 0,
+        ev: "The main hall is bright and spacious",
+        why: "Hội trường chính được khen là sáng sủa và rộng rãi, nên A không phải là vấn đề. B (bữa trưa trễ 30 phút), C (thiếu suất ăn chay) và D (bãi xe chỉ có 80 chỗ) đều được nhắc đến."
+      },
+      {
+        q: "What can be inferred about the reviewer's future plans?",
+        o: ["The reviewer will never use the center again.", "The reviewer plans to request a larger discount.", "The reviewer may return if allowed to use a different food provider.", "The reviewer intends to run a shuttle service for the center."],
+        a: 2,
+        ev: "but only if I could bring in an outside caterer",
+        why: "Người viết sẽ cân nhắc quay lại với sự kiện nhỏ hơn, nhưng chỉ khi được thuê đơn vị phục vụ ăn uống bên ngoài; \"outside caterer\" được paraphrase thành \"a different food provider\". Xe đưa đón chỉ là lời khuyên cho người tổ chức khác."
+      }
+    ]
+  },
+  {
+    id: "r11",
+    type: "Double passage",
+    level: "900",
+    title: "Pacific Retail Innovation Summit: Registration",
+    docs: [
+      {
+        label: "Web page",
+        paras: [
+          "The Pacific Retail Innovation Summit will be held at the Marlow Convention Hall from November 6 to 8. Registration includes access to all keynote speeches, panel discussions, and the product exhibition.",
+          "Early registration (by September 15): $420 | Standard registration (September 16 to October 20): $510 | Late registration (after October 20): $580",
+          "Groups of five or more people from the same organization receive an additional 10 percent discount on each registration. Workshop sessions on November 8 require a separate fee of $60 per person. Rooms at the nearby Bayline Hotel are available to attendees at a reduced rate until October 1."
+        ]
+      },
+      {
+        label: "Email",
+        paras: [
+          "To: Summit Registration Office | From: Rachel Kim, Dunmore Home Goods | Date: September 28 | Subject: Registration question",
+          "Hello, I would like to register six members of our marketing team for this year's summit. All six plan to attend the full program, and four of them would also like to join the workshop on November 8.",
+          "Before I submit our payment, could you confirm the total amount? I also wanted to ask whether the special hotel rate is still available, since our travel budget was only approved yesterday. If possible, please reply by Friday so that I can process the payment next week."
+        ]
+      }
+    ],
+    qs: [
+      {
+        q: "What is the purpose of the e-mail?",
+        o: ["To cancel a group booking", "To propose a topic for a workshop", "To complain about a hotel", "To ask about the costs of attending an event"],
+        a: 3,
+        ev: "Before I submit our payment, could you confirm the total amount?",
+        why: "Chị Kim muốn xác nhận tổng chi phí trước khi thanh toán và hỏi về giá khách sạn ưu đãi, tức là hỏi về chi phí tham dự sự kiện. Chị không hủy đặt chỗ hay phàn nàn gì."
+      },
+      {
+        q: "Which registration rate, before any discount, will most likely apply to Ms. Kim's group?",
+        o: ["$380", "$420", "$510", "$580"],
+        a: 2,
+        ev: "Standard registration (September 16 to October 20): $510",
+        why: "Email được gửi ngày 28/9 (văn bản 2), nằm trong khoảng đăng ký tiêu chuẩn từ 16/9 đến 20/10 (văn bản 1), nên áp dụng mức 510 đô. Hạn đăng ký sớm 420 đô đã qua."
+      },
+      {
+        q: "What is indicated about Ms. Kim's team?",
+        o: ["They qualify for a group discount.", "They will all attend the workshop.", "They will arrive on November 8.", "They work in the sales department."],
+        a: 0,
+        ev: "I would like to register six members of our marketing team for this year's summit.",
+        why: "Nhóm của chị Kim có 6 người cùng công ty, mà trang web nói nhóm từ 5 người trở lên được giảm thêm 10%, nên họ đủ điều kiện giảm giá nhóm. Chỉ 4 người dự hội thảo và họ thuộc bộ phận marketing, không phải sales."
+      },
+      {
+        q: "How much will Ms. Kim's company most likely pay in workshop fees?",
+        o: ["$60", "$240", "$300", "$360"],
+        a: 1,
+        ev: "four of them would also like to join the workshop on November 8",
+        why: "Phí hội thảo là 60 đô mỗi người (trang web) và có 4 người tham gia (email), nên tổng là 4 x 60 = 240 đô. Đáp án D (360 đô) là bẫy nếu tính cho cả 6 người."
+      },
+      {
+        q: "What is suggested about the hotel rate Ms. Kim asks about?",
+        o: ["It has already expired.", "It is offered only to groups.", "It is included in the registration fee.", "It is still available for a few more days."],
+        a: 3,
+        ev: "Rooms at the nearby Bayline Hotel are available to attendees at a reduced rate until October 1.",
+        why: "Giá phòng ưu đãi có hiệu lực đến 1/10, trong khi email được gửi ngày 28/9, nên ưu đãi vẫn còn vài ngày nữa. Chị Kim cần đặt phòng sớm trước khi hết hạn."
+      }
+    ]
+  }
+];
+/* Part 3–4: hội thoại và bài nói. s = người nói (M nam, W nữ, M2 nam thứ hai). */
+const TALKS = [
+  {
+    id: "c1", kind: "conv", title: "Đặt mua văn phòng phẩm",
+    lines: [
+      {s: "W", t: "Hi Daniel, I'm putting together this month's office supply order. Is there anything your team needs?"},
+      {s: "M", t: "Actually, yes. We're almost out of printer toner, and a few people asked for larger notepads."},
+      {s: "W", t: "OK, I'll add those to the list. Our supplier, Brightline, gives us a discount if we order before Thursday."},
+      {s: "M", t: "Great. Could you also order some extra folders? We're preparing binders for the training session next week."},
+      {s: "W", t: "Sure, but folders aren't in our usual catalog. I'll need to get approval from Ms. Okafor in accounting first."},
+      {s: "M", t: "That makes sense. I can send you the exact number we need by this afternoon."},
+      {s: "W", t: "Perfect. Just email it to me, and I'll include it in the request."}
+    ],
+    qs: [
+      {q: "What are the speakers mainly discussing?", o: ["Preparing a training session", "Placing an order for office items", "Choosing a new supplier", "Repairing a printer"], a: 1,
+        why: "Người phụ nữ nói \"I'm putting together this month's office supply order\", tức là đang lên đơn đặt đồ dùng văn phòng. Các lựa chọn khác lặp lại từ trong bài (training, supplier, printer) nhưng không phải chủ đề chính."},
+      {q: "Why does the woman need to contact Ms. Okafor?", o: ["To ask for a supplier's phone number", "To schedule a training session", "To report a billing mistake", "To obtain permission for a purchase"], a: 3,
+        why: "Bìa hồ sơ không có trong danh mục thường dùng nên cô ấy \"need to get approval from Ms. Okafor\". \"Get approval\" được diễn đạt lại thành \"obtain permission\"."},
+      {q: "What does the man say he will do this afternoon?", o: ["Send the required quantity", "Pick up some notepads", "Call the supplier", "Put together some binders"], a: 0,
+        why: "Người đàn ông nói \"I can send you the exact number we need by this afternoon\". \"Exact number we need\" = \"required quantity\"."}
+    ]
+  },
+  {
+    id: "c2", kind: "conv", title: "Dời lịch họp với khách hàng (3 người)",
+    lines: [
+      {s: "M", t: "Linda, Kenji, the client from Harlow Foods just called. They can't make our meeting on Tuesday morning."},
+      {s: "W", t: "Oh, that's a problem. We were planning to show them the new packaging designs that day."},
+      {s: "M2", t: "Could we move it to Wednesday? I'm free all day."},
+      {s: "W", t: "Wednesday doesn't work for me, unfortunately. I'm visiting the factory in Riverton until Thursday."},
+      {s: "M", t: "Hmm. What about Friday afternoon? That still gives us time before their product launch."},
+      {s: "M2", t: "Friday's fine. But the large conference room is being repainted that week."},
+      {s: "W", t: "Then let's hold it by video call. I'll send everyone a link once the client confirms."}
+    ],
+    qs: [
+      {q: "Where most likely do the speakers work?", o: ["At a paint store", "At a factory in Riverton", "At a design firm", "At a grocery store"], a: 2,
+        why: "Họ định \"show them the new packaging designs\" cho khách hàng nên nhiều khả năng làm ở công ty thiết kế. \"Factory\", \"repainted\", \"Foods\" chỉ là từ bẫy."},
+      {q: "Why is the woman unavailable on Wednesday?", o: ["She is meeting another client", "She will be visiting a production facility", "She is preparing for a product launch", "She is having her office repainted"], a: 1,
+        why: "Cô ấy nói \"I'm visiting the factory in Riverton until Thursday\". \"Factory\" được diễn đạt lại thành \"production facility\"."},
+      {q: "What does the woman say she will do?", o: ["Book the large conference room", "Call the client back", "Print the packaging designs", "Send an online meeting link"], a: 3,
+        why: "Cô ấy nói \"let's hold it by video call. I'll send everyone a link\", tức là gửi đường link họp trực tuyến."}
+    ]
+  },
+  {
+    id: "c3", kind: "conv", title: "Sự cố khi nhận phòng khách sạn",
+    lines: [
+      {s: "W", t: "Good evening, welcome to the Marbury Hotel. May I have your name, please?"},
+      {s: "M", t: "Yes, it's Peter Lindqvist. I booked a room with two beds for three nights."},
+      {s: "W", t: "Let me check. I'm sorry, Mr. Lindqvist, but our system shows a single room with one bed."},
+      {s: "M", t: "That can't be right. I've got the confirmation email right here on my phone."},
+      {s: "W", t: "I see it, and I apologize. Unfortunately, all of our double rooms are booked tonight."},
+      {s: "M", t: "Well, my colleague is arriving at midnight, and we've got a presentation in the morning."},
+      {s: "W", t: "I can upgrade you to a suite with a sofa bed at no extra charge. And breakfast will be on us."},
+      {s: "M", t: "All right, that works. Thanks for sorting it out."}
+    ],
+    qs: [
+      {q: "Who most likely is the woman?", o: ["A hotel receptionist", "A travel agent", "A conference organizer", "The man's colleague"], a: 0,
+        why: "Cô ấy chào \"welcome to the Marbury Hotel. May I have your name\" và kiểm tra đặt phòng trên hệ thống, nên là nhân viên lễ tân khách sạn."},
+      {q: "What does the man imply when he says, \"my colleague is arriving at midnight\"?", o: ["He wants to cancel his reservation", "He needs a room for two people tonight", "He would like an early breakfast", "He needs a room for his presentation"], a: 1,
+        why: "Anh ấy nhắc đồng nghiệp sẽ đến lúc nửa đêm và sáng mai còn thuyết trình, ngụ ý phòng một giường không đủ: cần chỗ ngủ cho hai người ngay tối nay."},
+      {q: "What does the woman offer the man?", o: ["A refund for one night", "A free airport shuttle", "A larger room at no additional cost", "A discount on a meeting room"], a: 2,
+        why: "Cô ấy nói \"upgrade you to a suite ... at no extra charge\". \"Suite\" = phòng lớn hơn, \"no extra charge\" = \"no additional cost\"."}
+    ]
+  },
+  {
+    id: "c4", kind: "conv", title: "Sắp xếp lịch phỏng vấn xin việc",
+    lines: [
+      {s: "M", t: "Hello, this is Ravi Mehta from Corwell Engineering. I'm calling about your application for the project coordinator position."},
+      {s: "W", t: "Oh, hi! Thanks for getting back to me so quickly."},
+      {s: "M", t: "We'd like to invite you in for an interview. Would next Monday at ten work for you?"},
+      {s: "W", t: "I'm afraid I have a class on Monday mornings. Is there anything later in the day?"},
+      {s: "M", t: "Let me see. We could do two thirty on Monday, or nine o'clock on Tuesday."},
+      {s: "W", t: "Two thirty on Monday would be great."},
+      {s: "M", t: "Perfect. Please bring a copy of your portfolio, and check in at the security desk on the ground floor."},
+      {s: "W", t: "Will do. Should I ask for you when I arrive?"},
+      {s: "M", t: "Actually, ask for Ms. Duarte. She'll be leading the interview."}
+    ],
+    qs: [
+      {q: "Why is the man calling?", o: ["To offer the woman a job", "To arrange a job interview", "To ask about a class schedule", "To explain a security procedure"], a: 1,
+        why: "Người đàn ông nói \"We'd like to invite you in for an interview\", tức là sắp xếp buổi phỏng vấn. \"Offer the woman a job\" là bẫy vì chưa nhận cô ấy vào làm."},
+      {q: "When will the interview take place?", o: ["Monday at 10:00 A.M.", "Tuesday at 9:00 A.M.", "Tuesday at 2:30 P.M.", "Monday at 2:30 P.M."], a: 3,
+        why: "Mười giờ sáng thứ Hai bị loại vì cô ấy có lớp học; cô ấy chọn \"Two thirty on Monday\". \"Nine o'clock on Tuesday\" chỉ là phương án được đưa ra."},
+      {q: "What is the woman asked to bring?", o: ["Samples of her previous work", "A photo ID for the security desk", "Her class schedule", "A letter of recommendation"], a: 0,
+        why: "Anh ấy dặn \"bring a copy of your portfolio\". Portfolio là hồ sơ tập hợp sản phẩm đã làm, được diễn đạt lại thành \"samples of her previous work\". \"Security desk\" là từ bẫy."}
+    ]
+  },
+  {
+    id: "c5", kind: "conv", title: "Laptop không vào được mạng (3 người)",
+    lines: [
+      {s: "W", t: "Marcus, my laptop won't connect to the office network, and I've got a sales presentation at eleven."},
+      {s: "M", t: "Hmm, did you restart it? Sometimes that fixes the connection."},
+      {s: "W", t: "Twice already. I also tried the wireless network on the third floor, and nothing worked."},
+      {s: "M", t: "Let's ask Tomás. He's with the IT department. Tomás, have you got a minute?"},
+      {s: "M2", t: "Sure. We updated the network security settings last night, so some older laptops need a new certificate."},
+      {s: "W", t: "Can you install it now? My presentation file is saved on the shared drive."},
+      {s: "M2", t: "It takes about forty minutes. In the meantime, you can borrow one of the spare laptops from our office."}
+    ],
+    qs: [
+      {q: "What problem does the woman mention?", o: ["Her presentation file was deleted", "Her computer cannot get online at work", "The third floor is closed", "Her laptop's battery is not charging"], a: 1,
+        why: "Cô ấy nói \"my laptop won't connect to the office network\", được diễn đạt lại thành máy tính không vào mạng ở công ty."},
+      {q: "Who most likely is Tomás?", o: ["A sales manager", "A new employee", "A technical support worker", "A client"], a: 2,
+        why: "Marcus giới thiệu \"He's with the IT department\" và Tomás giải thích việc cập nhật \"network security settings\", nên anh ấy là nhân viên hỗ trợ kỹ thuật."},
+      {q: "What does Tomás suggest the woman do?", o: ["Restart her laptop again", "Save her file to the shared drive", "Postpone her presentation", "Use a different computer for now"], a: 3,
+        why: "Tomás nói \"In the meantime, you can borrow one of the spare laptops\", tức là tạm thời dùng máy khác. \"Restart\" và \"shared drive\" là từ bẫy."}
+    ]
+  },
+  {
+    id: "c6", kind: "conv", title: "Đặt tiệc cho sự kiện công ty",
+    lines: [
+      {s: "M", t: "Hi, I'm calling from Westbrook Consulting. We're holding a retirement party next Friday, and I'd like to order catering for about forty people."},
+      {s: "W", t: "Certainly. We have two lunch packages. The standard one is eighteen dollars per person, and the deluxe is twenty-five."},
+      {s: "M", t: "What's the difference between them?"},
+      {s: "W", t: "The deluxe includes dessert and a coffee station. Both come with sandwiches, salads, and drinks."},
+      {s: "M", t: "We'll go with the deluxe, then. Oh, and a few of our guests don't eat meat."},
+      {s: "W", t: "No problem, I'll make sure a third of the sandwiches are vegetarian. Could you send me the exact headcount by Wednesday?"},
+      {s: "M", t: "Sure. I'll confirm with our office manager and email you tomorrow."}
+    ],
+    qs: [
+      {q: "What event is the man planning?", o: ["A farewell celebration for an employee", "A product launch", "A client lunch meeting", "A cooking class"], a: 0,
+        why: "Anh ấy nói \"We're holding a retirement party\". Tiệc nghỉ hưu được diễn đạt lại thành \"a farewell celebration for an employee\"."},
+      {q: "How much will the man's company most likely pay per person?", o: ["$18", "$20", "$25", "$40"], a: 2,
+        why: "Gói deluxe giá \"twenty-five\" và anh ấy chọn \"We'll go with the deluxe\", nên là $25. $18 là gói standard, còn 40 là số khách."},
+      {q: "What does the woman ask the man to do?", o: ["Choose a dessert", "Visit the restaurant", "Pay a deposit", "Provide a final number of guests"], a: 3,
+        why: "Cô ấy hỏi \"Could you send me the exact headcount by Wednesday?\". \"Headcount\" là số người tham dự, tức \"a final number of guests\"."}
+    ]
+  },
+  {
+    id: "c7", kind: "conv", title: "Hàng giao bị chậm",
+    lines: [
+      {s: "M", t: "Hi, this is Gareth from Pinewood Café. We were supposed to receive twelve cases of coffee beans this morning, but nothing's arrived."},
+      {s: "W", t: "I'm sorry about that, Gareth. It looks like the truck was delayed by a snowstorm in the mountains."},
+      {s: "M", t: "That's bad timing. We're almost out, and the weekend is our busiest time."},
+      {s: "W", t: "I understand. The shipment should reach you by Saturday afternoon."},
+      {s: "M", t: "Hmm, that's too late. Is there any way to get some beans sooner?"},
+      {s: "W", t: "Our downtown warehouse has a few cases in stock. If you can pick them up today, I'll waive the delivery fee on your next order."},
+      {s: "M", t: "OK, I'll send one of my staff over there right after lunch."}
+    ],
+    qs: [
+      {q: "Where most likely does the man work?", o: ["At a coffee shop", "At a warehouse", "At a trucking company", "At a ski resort"], a: 0,
+        why: "Anh ấy giới thiệu \"Gareth from Pinewood Café\" và đặt hạt cà phê, nên làm ở quán cà phê. \"Warehouse\", \"truck\" là từ bẫy."},
+      {q: "What caused the delay?", o: ["Bad weather", "A truck broke down", "An order was entered incorrectly", "A warehouse ran out of stock"], a: 0,
+        why: "Người phụ nữ nói \"the truck was delayed by a snowstorm\". Bão tuyết được diễn đạt lại thành \"bad weather\"; xe tải không hề bị hỏng."},
+      {q: "What will the man most likely do next?", o: ["Cancel his order", "Pay a delivery fee", "Wait until Saturday", "Have an employee collect some items"], a: 3,
+        why: "Anh ấy nói \"I'll send one of my staff over there\" để lấy hàng ở kho, tức là cử nhân viên đi lấy hàng."}
+    ]
+  },
+  {
+    id: "c8", kind: "conv", title: "Thuê xe ô tô",
+    lines: [
+      {s: "M", t: "Welcome to Swiftway Car Rental. How can I help you?"},
+      {s: "W", t: "Hi, I reserved a compact car online for three days. The name's Hana Petrova."},
+      {s: "M", t: "Thanks, Ms. Petrova. Before I print your contract, would you like to add our insurance package for fifteen dollars a day?"},
+      {s: "W", t: "Actually, my credit card already covers rental cars."},
+      {s: "M", t: "All right. Just so you know, the car needs to be returned with a full tank, or there's a refueling charge."},
+      {s: "W", t: "Got it. Is there a gas station near the airport return lot?"},
+      {s: "M", t: "There's one right at the entrance. Here's a map with the location marked."}
+    ],
+    qs: [
+      {q: "Who most likely is the man?", o: ["A gas station attendant", "A rental car agent", "An insurance salesperson", "An airport security officer"], a: 1,
+        why: "Anh ấy chào \"Welcome to Swiftway Car Rental\" và chuẩn bị hợp đồng thuê xe, nên là nhân viên cho thuê xe. \"Insurance\", \"gas station\" là từ bẫy."},
+      {q: "What does the woman imply when she says, \"my credit card already covers rental cars\"?", o: ["She wants to pay by credit card", "She has already paid online", "She will return the car early", "She does not need the extra insurance"], a: 3,
+        why: "Câu này trả lời lời mời mua gói bảo hiểm: thẻ tín dụng của cô ấy đã bảo hiểm xe thuê, nên ngụ ý từ chối, không cần mua thêm bảo hiểm."},
+      {q: "What does the man give the woman?", o: ["A copy of her contract", "A fuel receipt", "Directions to a gas station", "A discount coupon"], a: 2,
+        why: "Anh ấy nói \"Here's a map with the location marked\", tức bản đồ đánh dấu vị trí trạm xăng, được diễn đạt lại thành chỉ đường đến trạm xăng."}
+    ]
+  },
+  {
+    id: "c9", kind: "talk", title: "Tin nhắn thoại từ phòng tập gym",
+    lines: [
+      {s: "W", t: "Hello, this message is for Mr. Adebayo. This is Clara from Summit Fitness Center, returning your call about your membership."},
+      {s: "W", t: "You asked whether you could pause your membership while you're working overseas next month."},
+      {s: "W", t: "The good news is that members can freeze their accounts for up to ninety days for a small fee of ten dollars."},
+      {s: "W", t: "To do that, you'll need to fill out a short form at our front desk and show your membership card."},
+      {s: "W", t: "Our front desk is open from six A.M. to ten P.M. every day. Please call me back at 555-0172 if you have any questions."}
+    ],
+    qs: [
+      {q: "What is the purpose of the message?", o: ["To promote a new fitness class", "To respond to a customer's inquiry", "To confirm a payment", "To schedule a training session"], a: 1,
+        why: "Người nói cho biết \"returning your call about your membership\" và trả lời câu hỏi \"You asked whether...\", tức là phản hồi thắc mắc của khách."},
+      {q: "According to the speaker, what is the listener allowed to do?", o: ["Temporarily suspend his membership", "Transfer his membership overseas", "Get a full refund", "Use the gym for free for ninety days"], a: 0,
+        why: "\"Members can freeze their accounts for up to ninety days\": \"freeze\" được diễn đạt lại thành \"temporarily suspend\". \"Overseas\", \"ninety days\" là từ bẫy."},
+      {q: "What must the listener do to use the service?", o: ["Call back before ten P.M.", "Email a form to the speaker", "Complete paperwork at the fitness center", "Renew his membership card online"], a: 2,
+        why: "Anh ấy cần \"fill out a short form at our front desk\", tức điền giấy tờ trực tiếp tại phòng tập."}
+    ]
+  },
+  {
+    id: "c10", kind: "talk", title: "Thông báo tại sân bay",
+    lines: [
+      {s: "M", t: "Attention, passengers on Northstar Airlines Flight 208 to Vancouver."},
+      {s: "M", t: "Due to a mechanical issue with the aircraft, this flight will now depart from Gate 31 instead of Gate 14."},
+      {s: "M", t: "The new departure time is four fifteen, about an hour later than scheduled."},
+      {s: "M", t: "We apologize for the inconvenience. To thank you for your patience, each passenger will receive a twelve-dollar voucher for any restaurant in the terminal."},
+      {s: "M", t: "Please show your boarding pass at the service counter next to Gate 31 to collect your voucher. Boarding will begin thirty minutes before departure."}
+    ],
+    qs: [
+      {q: "Where most likely is the announcement being made?", o: ["On an airplane", "At a train station", "At a restaurant", "In an airport"], a: 3,
+        why: "Thông báo nhắc đến \"Gate 31\", \"boarding pass\" và \"restaurant in the terminal\", nên được phát tại sân bay, không phải trên máy bay."},
+      {q: "What has caused the delay?", o: ["A problem with the plane", "A change of gate", "Bad weather", "A crew shortage"], a: 0,
+        why: "\"Due to a mechanical issue with the aircraft\": lỗi kỹ thuật của máy bay = \"a problem with the plane\". Đổi cổng là hệ quả, không phải nguyên nhân."},
+      {q: "What are passengers asked to do to receive a voucher?", o: ["Go to a restaurant", "Fill out a survey", "Present a travel document at a counter", "Wait at Gate 14"], a: 2,
+        why: "\"Show your boarding pass at the service counter\": thẻ lên máy bay là giấy tờ đi lại, nên đáp án là xuất trình giấy tờ tại quầy."}
+    ]
+  },
+  {
+    id: "c11", kind: "talk", title: "Quảng cáo trên radio",
+    lines: [
+      {s: "W", t: "Is your kitchen looking a little tired? At Greenleaf Home Renovations, we can give it a whole new look in just five days."},
+      {s: "W", t: "Our designers will visit your home for a free consultation and create a plan that fits your style and budget."},
+      {s: "W", t: "And this month only, customers who book a kitchen project will get new cabinet handles at no charge."},
+      {s: "W", t: "Don't take our word for it. Over two thousand families in the Millbrook area have already trusted us with their homes."},
+      {s: "W", t: "Call 555-0148 or visit our website to book your consultation today."}
+    ],
+    qs: [
+      {q: "What type of business is being advertised?", o: ["A furniture store", "A cooking school", "A home improvement company", "A real estate agency"], a: 2,
+        why: "Tên công ty là \"Greenleaf Home Renovations\" và họ làm mới nhà bếp, nên là công ty cải tạo nhà. \"Kitchen\" dễ khiến chọn nhầm \"cooking school\"."},
+      {q: "What is being offered this month only?", o: ["A free consultation", "Discounted cabinets", "Delivery within five days", "Free hardware for kitchen projects"], a: 3,
+        why: "\"This month only... new cabinet handles at no charge\": tay nắm tủ miễn phí = \"free hardware\". Tư vấn miễn phí là ưu đãi thường xuyên, không chỉ tháng này."},
+      {q: "What does the speaker imply when she says, \"Don't take our word for it\"?", o: ["Listeners should read the contract carefully", "Many past customers can confirm the company's quality", "The company does not offer guarantees", "Listeners should call before visiting"], a: 1,
+        why: "Ngay sau câu đó cô ấy nói \"Over two thousand families... have already trusted us\", ngụ ý: đừng chỉ nghe chúng tôi nói, rất nhiều khách hàng đã chứng minh chất lượng."}
+    ]
+  },
+  {
+    id: "c12", kind: "talk", title: "Buổi định hướng nhân viên mới",
+    lines: [
+      {s: "M", t: "Good morning, everyone, and welcome to your first day at Halvorsen Logistics. I'm Owen Burke, and I manage the human resources team."},
+      {s: "M", t: "This morning, we'll go over company policies and then take a short tour of the warehouse."},
+      {s: "M", t: "After lunch, which will be served in the cafeteria on the second floor, you'll meet your department supervisors."},
+      {s: "M", t: "Before we begin, please make sure you've picked up your employee badge from the table by the door."},
+      {s: "M", t: "You'll need it to enter the building and the parking garage starting tomorrow."}
+    ],
+    qs: [
+      {q: "Who most likely are the listeners?", o: ["Warehouse visitors", "Newly hired employees", "Department supervisors", "Cafeteria staff"], a: 1,
+        why: "Người nói chào \"welcome to your first day at Halvorsen Logistics\", nên người nghe là nhân viên mới được tuyển."},
+      {q: "What will the listeners do after lunch?", o: ["Tour the warehouse", "Review company policies", "Meet their managers", "Park in the garage"], a: 2,
+        why: "\"After lunch... you'll meet your department supervisors\": \"supervisors\" = \"managers\". Tham quan kho và xem chính sách diễn ra buổi sáng."},
+      {q: "What does the speaker ask the listeners to do?", o: ["Collect an identification card", "Sign a policy form", "Move their cars", "Go to the second floor"], a: 0,
+        why: "\"Make sure you've picked up your employee badge\": thẻ nhân viên là thẻ nhận dạng, \"pick up\" = \"collect\"."}
+    ]
+  }
+];
+/* Bộ thẻ đời sống: du lịch, ăn uống, sức khỏe, công nghệ, cảm xúc, thành ngữ, mẫu câu giao tiếp. */
+const VOCAB_EXTRA = [
+// ===== TRAVEL =====
+{id:"v301",w:"check in",pos:"cụm động từ",ipa:"/tʃek ˈɪn/",vi:"làm thủ tục nhận phòng / lên máy bay",tags:["travel","daily"],
+  ex:[["We can *check in* at the hotel after 2 p.m.","Chúng ta có thể nhận phòng khách sạn sau 2 giờ chiều."],["Please check in online 24 hours before your flight.","Vui lòng làm thủ tục trực tuyến 24 giờ trước chuyến bay."]],
+  col:["check in at the hotel","check in online","check-in desk","check out"],
+  note:"Động từ viết tách 'check in', danh từ có gạch nối 'check-in' ('the check-in desk'). Trả phòng là 'check out'.",
+  cz:{s:"We need to ___ at least two hours before an international flight.",a:"check in",o:["check out","check up","check on"],why:"check in = làm thủ tục ở sân bay; check out = trả phòng; check up/check on = kiểm tra."}},
+{id:"v302",w:"layover",pos:"danh từ",ipa:"/ˈleɪəʊvə/",vi:"chặng dừng nối chuyến (quá cảnh)",tags:["travel"],
+  ex:[["We have a three-hour *layover* in Singapore.","Chúng tôi có ba tiếng quá cảnh ở Singapore."],["I always try to avoid long layovers.","Tôi luôn cố tránh những chặng quá cảnh dài."]],
+  col:["a long/short layover","a layover in + city","direct flight","stopover"],
+  note:"'layover' phổ biến trong tiếng Mỹ; người Anh hay nói 'stopover' (thường dừng lâu hơn, có khi qua đêm).",
+  cz:{s:"It's not a direct flight – there's a two-hour ___ in Doha.",a:"layover",o:["takeoff","landing","boarding"],why:"Khoảng dừng giữa hai chuyến bay để nối chuyến = layover."}},
+{id:"v303",w:"jet lag",pos:"danh từ",ipa:"/ˈdʒet læɡ/",vi:"mệt mỏi do lệch múi giờ",tags:["travel","health"],
+  ex:[["I'm still suffering from *jet lag* after the flight from London.","Tôi vẫn còn mệt vì lệch múi giờ sau chuyến bay từ London."],["Try to sleep on the plane to avoid jet lag.","Hãy cố ngủ trên máy bay để tránh bị lệch múi giờ."]],
+  col:["have/get jet lag","suffer from jet lag","be jet-lagged","get over jet lag"],
+  note:"Danh từ không đếm được: nói 'I have jet lag', không nói 'a jet lag'. Tính từ là 'jet-lagged'.",
+  cz:{s:"I can't sleep at night because of ___ – my body still thinks it's daytime.",a:"jet lag",o:["a jet lag","jet-lagged","the jet lags"],why:"Sau 'because of' cần danh từ; 'jet lag' không đếm được nên không có 'a' hay số nhiều."}},
+{id:"v304",w:"souvenir",pos:"danh từ",ipa:"/ˌsuːvəˈnɪə/",vi:"quà lưu niệm",tags:["travel","shopping"],
+  ex:[["I bought this mug as a *souvenir* of Paris.","Tôi mua cái cốc này làm quà lưu niệm từ Paris."],["The souvenir shops near the beach are quite expensive.","Mấy cửa hàng lưu niệm gần bãi biển khá đắt."]],
+  col:["a souvenir of + place","souvenir shop","buy souvenirs","bring back souvenirs"],
+  note:"'souvenir' là đồ mua để nhớ về chuyến đi. Quà tặng nói chung (sinh nhật, lễ) là 'gift' hoặc 'present'.",
+  cz:{s:"Don't forget to bring me back a ___ from Japan!",a:"souvenir",o:["memory","memorial","reminding"],why:"Đồ mua về làm kỷ niệm chuyến đi = souvenir; memory là ký ức, memorial là đài tưởng niệm."}},
+{id:"v305",w:"sightseeing",pos:"danh từ",ipa:"/ˈsaɪtsiːɪŋ/",vi:"tham quan, ngắm cảnh",tags:["travel"],
+  ex:[["We spent the whole day *sightseeing* in Rome.","Chúng tôi dành cả ngày đi tham quan Rome."],["Let's do some sightseeing before dinner.","Mình đi ngắm cảnh một chút trước bữa tối nhé."]],
+  col:["go sightseeing","do some sightseeing","a sightseeing tour"],
+  note:"Nói 'go sightseeing' (không có 'to'), giống 'go shopping', 'go swimming'.",
+  cz:{s:"Tomorrow we're going ___ around the old town.",a:"sightseeing",o:["to sightseeing","sightsee","sightseen"],why:"go + V-ing chỉ hoạt động giải trí: go sightseeing, go shopping."}},
+{id:"v306",w:"book a tour",pos:"cụm từ",ipa:"/bʊk ə tʊə/",vi:"đặt tour du lịch",tags:["travel"],
+  ex:[["We *booked a tour* of the Mekong Delta through the hotel.","Chúng tôi đặt tour miền Tây qua khách sạn."],["Is it cheaper to book a tour online?","Đặt tour trên mạng có rẻ hơn không?"]],
+  col:["book a tour of/to + place","go on a tour","a guided tour","book a room/table/flight"],
+  note:"'book' = đặt trước (phòng, vé, bàn, tour). Không nói 'order a tour'; 'order' dùng cho món ăn, hàng hóa.",
+  cz:{s:"I'd like to ___ a day tour to Ha Long Bay, please.",a:"book",o:["order","rent","borrow"],why:"Đặt tour/phòng/vé dùng 'book'; 'order' cho món ăn, 'rent' là thuê đồ, 'borrow' là mượn."}},
+{id:"v307",w:"carry-on",pos:"danh từ",ipa:"/ˈkæri ɒn/",vi:"hành lý xách tay",tags:["travel"],
+  ex:[["You can bring one *carry-on* and one personal item.","Bạn được mang một hành lý xách tay và một món đồ cá nhân."],["My carry-on bag was too heavy, so I had to check it.","Túi xách tay của tôi nặng quá nên tôi phải ký gửi."]],
+  col:["carry-on bag/luggage","checked baggage","hand luggage"],
+  note:"'carry-on' phổ biến trong tiếng Mỹ; người Anh hay nói 'hand luggage'. 'luggage/baggage' không đếm được: không nói 'luggages'.",
+  cz:{s:"Liquids over 100 ml are not allowed in your ___ bag.",a:"carry-on",o:["carry-out","carry-off","take-on"],why:"Hành lý mang lên khoang máy bay = carry-on; giới hạn 100 ml áp dụng cho hành lý xách tay."}},
+{id:"v308",w:"round trip",pos:"danh từ",ipa:"/ˌraʊnd ˈtrɪp/",vi:"chuyến khứ hồi",tags:["travel"],
+  ex:[["A *round trip* to Da Nang costs about two million dong.","Một chuyến khứ hồi đi Đà Nẵng khoảng hai triệu đồng."],["Is this a one-way ticket or a round-trip ticket?","Đây là vé một chiều hay vé khứ hồi?"]],
+  col:["round-trip ticket","one-way ticket","return ticket (Anh)"],
+  note:"Tiếng Mỹ nói 'round-trip ticket', tiếng Anh-Anh hay nói 'return ticket'. Vé một chiều là 'one-way' (Mỹ) / 'single' (Anh).",
+  cz:{s:"I'm coming back on Sunday, so I need a ___ ticket.",a:"round-trip",o:["one-way","single","round-way"],why:"Đi và về = round-trip; one-way và single đều là vé một chiều; 'round-way' không tồn tại."}},
+{id:"v309",w:"get lost",pos:"cụm động từ",ipa:"/ɡet ˈlɒst/",vi:"bị lạc đường",tags:["travel","daily"],
+  ex:[["We *got lost* in the old quarter without a map.","Chúng tôi bị lạc trong phố cổ vì không có bản đồ."],["Call me if you get lost.","Nếu bị lạc thì gọi cho mình nhé."]],
+  col:["get lost in + place","be lost","Get lost! (thô: cút đi)"],
+  note:"Nói 'I got lost' / 'I'm lost', không nói 'I lost' (= tôi thua/làm mất). Cẩn thận: nói 'Get lost!' với ai đó là câu đuổi khá thô lỗ.",
+  cz:{s:"Sorry I'm late – I ___ on the way here.",a:"got lost",o:["lost","lose","was losing"],why:"'get lost' = bị lạc; 'I lost' đứng một mình nghĩa là 'tôi thua' hoặc 'tôi làm mất'."}},
+{id:"v310",w:"travel light",pos:"cụm từ",ipa:"/ˈtrævl laɪt/",vi:"đi gọn nhẹ, mang ít hành lý",tags:["travel"],
+  ex:[["I always *travel light* – just a backpack.","Tôi luôn đi gọn nhẹ, chỉ một cái ba lô."],["If you travel light, you don't have to wait for your luggage.","Nếu mang ít đồ, bạn không phải chờ lấy hành lý."]],
+  col:["travel light","pack light","overpack"],
+  note:"'light' ở đây là trạng từ (= ít đồ), không dùng 'lightly'. Thân mật, rất hay dùng khi nói về hành lý.",
+  cz:{s:"It's only a weekend trip, so I'm going to travel ___.",a:"light",o:["lightly","lighting","heavy"],why:"Cụm cố định 'travel light'; không dùng 'lightly'."}},
+// ===== FOOD =====
+{id:"v311",w:"takeaway",pos:"danh từ",ipa:"/ˈteɪkəweɪ/",vi:"đồ ăn mua mang về",tags:["food","daily"],
+  ex:[["Let's just get a *takeaway* tonight – I'm too tired to cook.","Tối nay mua đồ ăn mang về thôi, mình mệt quá không nấu nổi."],["Is this to eat in or take away?","Quý khách ăn tại đây hay mang đi ạ?"]],
+  col:["get/order a takeaway","eat in or take away?","takeout (Mỹ)","to go (Mỹ)"],
+  note:"'takeaway' là tiếng Anh-Anh; người Mỹ nói 'takeout', và nhân viên hỏi 'For here or to go?'.",
+  cz:{s:"We didn't feel like cooking, so we ordered a Chinese ___.",a:"takeaway",o:["takeoff","takeover","take-in"],why:"Đồ ăn mua mang về = takeaway; takeoff là cất cánh, takeover là thâu tóm."}},
+{id:"v312",w:"medium-rare",pos:"tính từ",ipa:"/ˌmiːdiəm ˈreə/",vi:"(bít tết) chín tái vừa",tags:["food"],
+  ex:[["I'd like my steak *medium-rare*, please.","Cho tôi bít tết chín tái vừa nhé."],["How would you like your steak? – Well done, please.","Quý khách muốn bít tết chín thế nào ạ? – Chín kỹ nhé."]],
+  col:["rare","medium-rare","medium","well done"],
+  note:"Mức chín từ ít đến nhiều: rare → medium-rare → medium → well done. Chủ yếu dùng cho bít tết/thịt bò.",
+  cz:{s:"I like my steak pink in the middle but not bloody, so I order it ___.",a:"medium-rare",o:["well done","raw","overcooked"],why:"Hồng ở giữa nhưng không còn máu = medium-rare; well done là chín kỹ, raw là sống."}},
+{id:"v313",w:"split the bill",pos:"cụm từ",ipa:"/splɪt ðə bɪl/",vi:"chia tiền hóa đơn",tags:["food","money"],
+  ex:[["Shall we *split the bill*?","Mình chia tiền nhé?"],["We split the bill four ways.","Bốn đứa chia đều hóa đơn."]],
+  col:["split the bill (50/50)","go Dutch","pay separately","It's on me"],
+  note:"'bill' là tiếng Anh-Anh; người Mỹ nói 'split the check'. 'go Dutch' cùng nghĩa nhưng ít dùng hơn.",
+  cz:{s:"There were five of us, so we ___ the bill.",a:"split",o:["cut","broke","separated"],why:"Cụm cố định 'split the bill'; quá khứ của split vẫn là split. 'cut the bill' lại là giảm hóa đơn."}},
+{id:"v314",w:"craving",pos:"danh từ",ipa:"/ˈkreɪvɪŋ/",vi:"cơn thèm (món gì đó)",tags:["food","feel"],
+  ex:[["I have a *craving* for something sweet.","Tôi đang thèm đồ ngọt."],["Pregnant women often have strange food cravings.","Phụ nữ mang thai thường thèm những món kỳ lạ."]],
+  col:["have a craving for + N","crave + N","satisfy a craving","sugar cravings"],
+  note:"Đi với 'for': 'a craving for pizza'. Văn nói thường ngày cũng hay dùng 'I really feel like pizza'.",
+  cz:{s:"I've got a real ___ for bánh mì right now.",a:"craving",o:["crave","hungry","craved"],why:"Sau 'a real' cần danh từ: craving; 'crave' là động từ, 'hungry' là tính từ."}},
+{id:"v315",w:"leftovers",pos:"danh từ",ipa:"/ˈleftəʊvəz/",vi:"đồ ăn còn thừa",tags:["food","daily"],
+  ex:[["We had *leftovers* from last night's party for lunch.","Trưa nay chúng tôi ăn đồ còn lại từ bữa tiệc tối qua."],["Put the leftovers in the fridge.","Cất đồ ăn thừa vào tủ lạnh đi."]],
+  col:["eat leftovers","heat up leftovers","leftover rice/pizza"],
+  note:"Thường dùng số nhiều 'leftovers'; khi đứng trước danh từ thì là 'leftover' (không s): 'leftover rice'. Không mang nghĩa xấu, chỉ là đồ ăn còn lại.",
+  cz:{s:"I'm going to heat up some ___ rice for lunch.",a:"leftover",o:["leftovers","left","remained"],why:"Đứng trước danh từ dùng tính từ 'leftover' (không s)."}},
+{id:"v316",w:"grab a bite",pos:"cụm từ",ipa:"/ɡræb ə baɪt/",vi:"ăn nhanh, ăn chút gì đó",tags:["food","daily"],
+  ex:[["Do you want to *grab a bite* before the movie?","Bạn có muốn ăn chút gì trước khi xem phim không?"],["I'll grab a bite on the way to work.","Mình sẽ ăn tạm gì đó trên đường đi làm."]],
+  col:["grab a bite (to eat)","grab a coffee","grab lunch"],
+  note:"Rất thân mật, ý là ăn nhanh, đơn giản. Không dùng cho bữa tiệc hay bữa ăn trang trọng.",
+  cz:{s:"Let's grab a ___ to eat after class.",a:"bite",o:["bit","byte","meal"],why:"Cụm cố định 'grab a bite (to eat)'; 'bit' là một chút, 'byte' là đơn vị dữ liệu."}},
+{id:"v317",w:"starving",pos:"tính từ",ipa:"/ˈstɑːvɪŋ/",vi:"đói lả, đói meo",tags:["food","feel"],
+  ex:[["I'm *starving* – what's for dinner?","Mình đói meo rồi, tối nay ăn gì vậy?"],["I skipped breakfast, so I was starving by noon.","Tôi bỏ bữa sáng nên đến trưa thì đói lả."]],
+  col:["I'm starving","absolutely starving","starve"],
+  note:"Văn nói dùng để phóng đại 'rất đói'. Vì nghĩa đã mạnh nên dùng 'absolutely starving', không nói 'very starving'.",
+  cz:{s:"I haven't eaten all day. I'm absolutely ___!",a:"starving",o:["starve","very hungry","hunger"],why:"Sau 'absolutely' dùng tính từ mạnh như 'starving'; 'starve' là động từ, 'hunger' là danh từ."}},
+{id:"v318",w:"it's on me",pos:"mẫu câu",ipa:"/ɪts ɒn miː/",vi:"để tôi trả / tôi mời",tags:["food","money"],
+  ex:[["Put your wallet away – *it's on me*.","Cất ví đi, để mình trả."],["Dinner's on me tonight to say thank you.","Tối nay mình mời bữa tối để cảm ơn nhé."]],
+  col:["It's on me","This one's on me","My treat","on the house"],
+  note:"Thân mật, dùng khi muốn trả tiền mời người khác. 'on the house' là quán/nhà hàng tặng miễn phí.",
+  cz:{s:"Don't worry about paying – this round is ___ me.",a:"on",o:["for","by","at"],why:"Cụm cố định 'be on me' = tôi trả tiền."}},
+{id:"v319",w:"bland",pos:"tính từ",ipa:"/blænd/",vi:"nhạt, vô vị (món ăn)",tags:["food"],
+  ex:[["The soup is a bit *bland* – it needs more salt.","Món súp hơi nhạt, cần thêm muối."],["Hospital food is usually pretty bland.","Đồ ăn bệnh viện thường khá nhạt nhẽo."]],
+  col:["bland food","taste bland","a bit bland"],
+  note:"Dùng cho món ăn thiếu gia vị. Đừng dùng 'light' hay 'pale' cho nghĩa này; 'nhạt' về màu sắc mới là 'pale'.",
+  cz:{s:"There's no flavour in this curry at all – it's really ___.",a:"bland",o:["spicy","salty","rich"],why:"Không có hương vị = bland; spicy là cay, salty là mặn, rich là đậm đà."}},
+{id:"v320",w:"help yourself",pos:"mẫu câu",ipa:"/help jɔːˈself/",vi:"cứ tự nhiên lấy dùng",tags:["food","daily"],
+  ex:[["There's plenty of food, so *help yourself*.","Đồ ăn còn nhiều, cứ tự nhiên nhé."],["Help yourselves to drinks – they're in the fridge.","Mọi người cứ tự lấy đồ uống, trong tủ lạnh ấy."]],
+  col:["help yourself (to + N)","help yourselves","Make yourself at home"],
+  note:"Nói với nhiều người dùng 'help yourselves'. Đi với 'to': 'help yourself to some cake'.",
+  cz:{s:"Please help yourself ___ some fruit.",a:"to",o:["with","for","of"],why:"Cấu trúc 'help yourself to + món' = tự lấy món đó."}},
+// ===== HEALTH =====
+{id:"v321",w:"sore throat",pos:"danh từ",ipa:"/ˌsɔː ˈθrəʊt/",vi:"đau họng",tags:["health"],
+  ex:[["I've got a *sore throat* and a runny nose.","Tôi bị đau họng và sổ mũi."],["Drink warm water with honey for a sore throat.","Uống nước ấm pha mật ong khi bị đau họng."]],
+  col:["have/get a sore throat","runny nose","cough","headache"],
+  note:"Đếm được, cần 'a': 'I have a sore throat'. Người Việt hay nói sai 'My throat is pain'.",
+  cz:{s:"I can't talk much today – I've got a ___ throat.",a:"sore",o:["pain","hurt","sick"],why:"Cụm cố định 'a sore throat'; 'pain' là danh từ, 'hurt' là động từ."}},
+{id:"v322",w:"prescription",pos:"danh từ",ipa:"/prɪˈskrɪpʃn/",vi:"đơn thuốc",tags:["health"],
+  ex:[["You need a *prescription* to buy antibiotics.","Bạn cần đơn thuốc để mua kháng sinh."],["The doctor wrote me a prescription for some painkillers.","Bác sĩ kê cho tôi đơn thuốc giảm đau."]],
+  col:["write a prescription","get a prescription","prescription drugs","prescribe"],
+  note:"Động từ là 'prescribe' (kê đơn). Đừng nhầm với 'description' (sự mô tả) hay 'subscription' (đăng ký dài hạn).",
+  cz:{s:"You can't buy this medicine without a ___ from your doctor.",a:"prescription",o:["description","receipt","subscription"],why:"Giấy bác sĩ kê thuốc = prescription; receipt là hóa đơn."}},
+{id:"v323",w:"work out",pos:"cụm động từ",ipa:"/wɜːk ˈaʊt/",vi:"tập thể dục, tập gym",tags:["health","daily"],
+  ex:[["I *work out* at the gym three times a week.","Tôi tập gym ba lần một tuần."],["She works out every morning before work.","Cô ấy tập thể dục mỗi sáng trước khi đi làm."]],
+  col:["work out at the gym","a workout","work out regularly"],
+  note:"Ngoài nghĩa tập luyện, 'work out' còn nghĩa là 'ổn thỏa' ('It'll work out'). Danh từ viết liền: 'a workout'.",
+  cz:{s:"He's in great shape because he ___ every day.",a:"works out",o:["works up","does out","trains out"],why:"Tập luyện thể chất = work out; các cụm còn lại sai hoặc khác nghĩa."}},
+{id:"v324",w:"get some rest",pos:"cụm từ",ipa:"/ɡet səm ˈrest/",vi:"nghỉ ngơi cho lại sức",tags:["health","daily"],
+  ex:[["You look exhausted – go home and *get some rest*.","Trông bạn kiệt sức rồi, về nhà nghỉ ngơi đi."],["The doctor told me to get some rest and drink lots of water.","Bác sĩ dặn tôi nghỉ ngơi và uống nhiều nước."]],
+  col:["get some rest","have a rest (Anh)","get some sleep"],
+  note:"'rest' là nghỉ để hồi sức; khác 'relax' (thư giãn, giải trí). Hay dùng khi khuyên người đang ốm hoặc mệt.",
+  cz:{s:"You've got a fever. Stay in bed and get some ___.",a:"rest",o:["relax","break","stay"],why:"Cụm 'get some rest'; 'relax' là động từ, không đứng sau 'get some'."}},
+{id:"v325",w:"allergic to",pos:"tính từ",ipa:"/əˈlɜːdʒɪk tə/",vi:"bị dị ứng với",tags:["health","food"],
+  ex:[["I'm *allergic to* peanuts.","Tôi bị dị ứng đậu phộng."],["Are you allergic to any medicine?","Bạn có dị ứng với loại thuốc nào không?"]],
+  col:["be allergic to + N","have an allergy to","allergic reaction"],
+  note:"Đi với 'to', không dùng 'with': 'allergic to seafood'. Danh từ là 'allergy' /ˈælədʒi/.",
+  cz:{s:"I can't eat shrimp – I'm allergic ___ seafood.",a:"to",o:["with","of","for"],why:"Cấu trúc cố định: allergic to + N."}},
+{id:"v326",w:"catch a cold",pos:"cụm từ",ipa:"/kætʃ ə ˈkəʊld/",vi:"bị cảm lạnh",tags:["health"],
+  ex:[["Wear a jacket or you'll *catch a cold*.","Mặc áo khoác vào kẻo bị cảm lạnh."],["I caught a cold after getting caught in the rain.","Tôi bị cảm sau khi dính mưa."]],
+  col:["catch a cold","have a cold","come down with a cold","the flu"],
+  note:"Cần mạo từ 'a': 'catch a cold', 'have a cold'. Nói 'I'm cold' chỉ có nghĩa 'tôi thấy lạnh', không phải bị cảm.",
+  cz:{s:"I think I've ___ a cold – I keep sneezing.",a:"caught",o:["catched","taken","got cold"],why:"Quá khứ phân từ của catch là caught (bất quy tắc)."}},
+{id:"v327",w:"dizzy",pos:"tính từ",ipa:"/ˈdɪzi/",vi:"chóng mặt",tags:["health"],
+  ex:[["I felt *dizzy* when I stood up too fast.","Tôi thấy chóng mặt khi đứng dậy quá nhanh."],["The heat made her feel dizzy.","Trời nóng làm cô ấy chóng mặt."]],
+  col:["feel dizzy","a dizzy spell","light-headed"],
+  note:"Dùng 'feel dizzy' hoặc 'I'm dizzy'. Diễn tả cảm giác quay cuồng, khác 'sleepy' (buồn ngủ).",
+  cz:{s:"I've been feeling ___ all morning; the room keeps spinning.",a:"dizzy",o:["dizziness","sleepy","dizzying"],why:"Sau 'feel' cần tính từ chỉ cảm giác của người: dizzy; 'dizziness' là danh từ."}},
+{id:"v328",w:"side effect",pos:"danh từ",ipa:"/ˈsaɪd ɪfekt/",vi:"tác dụng phụ",tags:["health"],
+  ex:[["This medicine may cause *side effects* such as drowsiness.","Thuốc này có thể gây tác dụng phụ như buồn ngủ."],["Are there any side effects?","Có tác dụng phụ nào không?"]],
+  col:["cause side effects","have side effects","a common side effect"],
+  note:"Thường dùng số nhiều. Đừng viết 'side affect': 'effect' là danh từ, 'affect' là động từ.",
+  cz:{s:"Feeling sleepy is a common ___ of this allergy medicine.",a:"side effect",o:["side affect","side effects","effect side"],why:"Sau 'a common' cần danh từ số ít: side effect; 'affect' là động từ."}},
+{id:"v329",w:"get over",pos:"cụm động từ",ipa:"/ɡet ˈəʊvə/",vi:"khỏi (bệnh), vượt qua (chuyện buồn)",tags:["health","feel"],
+  ex:[["It took me two weeks to *get over* the flu.","Tôi mất hai tuần mới khỏi cúm."],["She still hasn't got over the breakup.","Cô ấy vẫn chưa vượt qua được chuyện chia tay."]],
+  col:["get over an illness","get over the flu","get over someone"],
+  note:"Tân ngữ đặt sau: 'get over the flu', không nói 'get the flu over'. Dùng được cả cho bệnh lẫn chuyện buồn.",
+  cz:{s:"I'm finally ___ over my cold.",a:"getting",o:["going","taking","coming"],why:"Khỏi bệnh = get over; các động từ khác không tạo nghĩa này."}},
+{id:"v330",w:"painkiller",pos:"danh từ",ipa:"/ˈpeɪnkɪlə/",vi:"thuốc giảm đau",tags:["health"],
+  ex:[["I took a *painkiller* for my headache.","Tôi uống một viên giảm đau vì bị nhức đầu."],["Don't take painkillers on an empty stomach.","Đừng uống thuốc giảm đau khi bụng đói."]],
+  col:["take a painkiller","strong painkillers","pain relief"],
+  note:"Đếm được: 'a painkiller', 'two painkillers'. Uống thuốc viên dùng 'take', không dùng 'drink'.",
+  cz:{s:"My back hurts. Can I ___ a painkiller?",a:"take",o:["drink","eat","make"],why:"Uống thuốc trong tiếng Anh là 'take medicine/a pill'."}},
+// ===== TECH =====
+{id:"v331",w:"log in",pos:"cụm động từ",ipa:"/lɒɡ ˈɪn/",vi:"đăng nhập",tags:["tech"],
+  ex:[["I can't *log in* to my email account.","Tôi không đăng nhập được vào tài khoản email."],["You need to log in with your student ID.","Bạn cần đăng nhập bằng mã số sinh viên."]],
+  col:["log in to + N","log out","login page","sign in"],
+  note:"Động từ viết tách 'log in', danh từ/tính từ viết liền 'login' ('login page'). Đi với 'to' hoặc 'into'.",
+  cz:{s:"Enter your password to ___ to the system.",a:"log in",o:["log out","login","log up"],why:"Động từ là 'log in' (tách rời); 'login' là danh từ; 'log out' là đăng xuất."}},
+{id:"v332",w:"update",pos:"động từ",ipa:"/ʌpˈdeɪt/",vi:"cập nhật",tags:["tech"],
+  ex:[["You should *update* the app to fix the bug.","Bạn nên cập nhật ứng dụng để sửa lỗi."],["My phone updated overnight.","Điện thoại tôi đã tự cập nhật trong đêm."]],
+  col:["update the app/software","install an update","up to date"],
+  note:"Động từ nhấn âm 2 /ʌpˈdeɪt/, danh từ nhấn âm 1 /ˈʌpdeɪt/. 'up to date' = mới nhất, được cập nhật.",
+  cz:{s:"The app won't open until you ___ it to the latest version.",a:"update",o:["upload","download","date"],why:"Đưa lên phiên bản mới nhất = update; upload là tải lên, download là tải xuống."}},
+{id:"v333",w:"back up",pos:"cụm động từ",ipa:"/bæk ˈʌp/",vi:"sao lưu (dữ liệu)",tags:["tech"],
+  ex:[["Always *back up* your files before updating.","Luôn sao lưu tệp trước khi cập nhật."],["I back up my photos to the cloud every week.","Tuần nào tôi cũng sao lưu ảnh lên đám mây."]],
+  col:["back up files/data","a backup","back up to the cloud"],
+  note:"Động từ 'back up' (tách), danh từ 'backup' (liền). 'back up' còn nghĩa là ủng hộ ai đó hoặc lùi xe.",
+  cz:{s:"I lost everything because I forgot to ___ my laptop.",a:"back up",o:["back down","save up","back off"],why:"Sao lưu dữ liệu = back up; save up là để dành tiền, back down/back off là lùi bước."}},
+{id:"v334",w:"screenshot",pos:"danh từ",ipa:"/ˈskriːnʃɒt/",vi:"ảnh chụp màn hình",tags:["tech"],
+  ex:[["Can you send me a *screenshot* of the error message?","Bạn gửi mình ảnh chụp màn hình thông báo lỗi được không?"],["I took a screenshot of the conversation.","Tôi đã chụp màn hình cuộc trò chuyện."]],
+  col:["take a screenshot","send a screenshot","screen recording"],
+  note:"Dùng 'take a screenshot'. Văn nói còn dùng như động từ: 'Screenshot it and send it to me.'",
+  cz:{s:"If you see the error again, ___ a screenshot and send it to IT.",a:"take",o:["do","shoot","catch"],why:"Collocation đúng là 'take a screenshot', giống 'take a photo'."}},
+{id:"v335",w:"my battery is dying",pos:"mẫu câu",ipa:"/ˈbætri ɪz ˈdaɪɪŋ/",vi:"điện thoại sắp hết pin",tags:["tech","daily"],
+  ex:[["I have to go – *my battery is dying*.","Mình phải cúp máy đây, pin sắp hết rồi."],["Can I borrow your charger? My phone's almost dead.","Cho mình mượn sạc được không? Điện thoại mình sắp sập nguồn rồi."]],
+  col:["my battery is dying/low","my phone is dead","my battery's flat (Anh)","charge my phone"],
+  note:"'dying' = sắp hết pin; hết hẳn thì nói 'My phone is dead' hoặc 'My battery's flat' (Anh). Không nói 'My phone is no battery'.",
+  cz:{s:"Sorry, I can't talk long – my battery is ___.",a:"dying",o:["death","die","died off"],why:"is + V-ing: 'is dying' = đang sắp hết pin."}},
+{id:"v336",w:"sign up",pos:"cụm động từ",ipa:"/saɪn ˈʌp/",vi:"đăng ký (tài khoản, khóa học)",tags:["tech"],
+  ex:[["I *signed up* for a free trial.","Tôi đã đăng ký dùng thử miễn phí."],["Sign up with your email address.","Hãy đăng ký bằng địa chỉ email của bạn."]],
+  col:["sign up for + N","sign up with an email","sign-up form","sign in"],
+  note:"'sign up' = tạo tài khoản mới; 'sign in/log in' = đăng nhập tài khoản đã có. Người học hay nhầm hai cụm này.",
+  cz:{s:"I don't have an account yet. How do I ___?",a:"sign up",o:["sign in","log in","sign off"],why:"Chưa có tài khoản thì phải tạo mới = sign up; sign in/log in chỉ dùng khi đã có tài khoản."}},
+{id:"v337",w:"charge",pos:"động từ",ipa:"/tʃɑːdʒ/",vi:"sạc (pin)",tags:["tech"],
+  ex:[["I need to *charge* my phone.","Tôi cần sạc điện thoại."],["My laptop takes two hours to charge.","Laptop của tôi mất hai tiếng để sạc đầy."]],
+  col:["charge a phone","charger","fully charged","wireless charging"],
+  note:"'charge' còn nghĩa là 'tính tiền' ('They charged me $5'). Dụng cụ sạc là 'charger', không phải 'charge'.",
+  cz:{s:"Can I plug in my ___? My phone's almost dead.",a:"charger",o:["charge","charging","battery"],why:"Sau 'my' cần danh từ chỉ đồ vật: charger (cục sạc); 'charge' là động từ sạc."}},
+{id:"v338",w:"crash",pos:"động từ",ipa:"/kræʃ/",vi:"(máy, ứng dụng) bị sập, tự thoát",tags:["tech"],
+  ex:[["My computer *crashed* and I lost my work.","Máy tính tôi bị sập và tôi mất hết bài đang làm."],["The app keeps crashing when I open it.","Ứng dụng cứ bị văng ra mỗi khi tôi mở."]],
+  col:["the app crashes","the system crashed","freeze","restart"],
+  note:"'crash' = đột ngột tắt/thoát; 'freeze' = đứng hình, không phản hồi. Đừng nhầm với 'crush' (đè bẹp; người mình thích thầm).",
+  cz:{s:"The website ___ because too many people tried to buy tickets at once.",a:"crashed",o:["broke out","crushed","fell off"],why:"Website bị sập = crashed; 'crushed' là bị đè bẹp."}},
+{id:"v339",w:"turn off",pos:"cụm động từ",ipa:"/tɜːn ˈɒf/",vi:"tắt (thiết bị)",tags:["tech","daily"],
+  ex:[["Please *turn off* your phones during the film.","Vui lòng tắt điện thoại trong lúc chiếu phim."],["Have you tried turning it off and on again?","Bạn đã thử tắt đi bật lại chưa?"]],
+  col:["turn off / turn on","switch off","turn it off"],
+  note:"Với đại từ phải đặt ở giữa: 'turn it off', không nói 'turn off it'. 'switch off' cùng nghĩa.",
+  cz:{s:"The TV is too loud. Can you turn ___ off?",a:"it",o:["its","them","they"],why:"Đại từ tân ngữ số ít 'it' đặt giữa cụm: turn it off."}},
+{id:"v340",w:"attach",pos:"động từ",ipa:"/əˈtætʃ/",vi:"đính kèm (tệp)",tags:["tech","work"],
+  ex:[["I've *attached* the photos to this email.","Tôi đã đính kèm ảnh vào email này."],["Please attach your CV in PDF format.","Vui lòng đính kèm CV ở định dạng PDF."]],
+  col:["attach a file","attachment","the attached file","Please find attached..."],
+  note:"Danh từ là 'attachment'. Đi với 'to': 'attach a file to an email'. Đừng nhầm với 'attack' (tấn công).",
+  cz:{s:"Don't forget to ___ the document before you send the email.",a:"attach",o:["attack","stick","enclose to"],why:"Đính kèm tệp vào email = attach; attack là tấn công."}},
+// ===== FEEL =====
+{id:"v341",w:"overwhelmed",pos:"tính từ",ipa:"/ˌəʊvəˈwelmd/",vi:"quá tải, choáng ngợp",tags:["feel"],
+  ex:[["I feel *overwhelmed* with all this work.","Tôi thấy quá tải với đống việc này."],["She was overwhelmed by everyone's kindness.","Cô ấy xúc động trước lòng tốt của mọi người."]],
+  col:["feel overwhelmed","overwhelmed with/by","overwhelming"],
+  note:"Có thể tiêu cực (quá tải) hoặc tích cực (xúc động mạnh). 'overwhelmed' chỉ cảm xúc của người; 'overwhelming' mô tả sự việc gây ra cảm xúc đó.",
+  cz:{s:"Three deadlines in one day? I'm totally ___.",a:"overwhelmed",o:["overwhelming","overwhelm","overweight"],why:"Cảm xúc của người nói dùng tính từ -ed: overwhelmed."}},
+{id:"v342",w:"relieved",pos:"tính từ",ipa:"/rɪˈliːvd/",vi:"nhẹ nhõm",tags:["feel"],
+  ex:[["I was so *relieved* when I passed the exam.","Tôi nhẹ cả người khi thi đỗ."],["We're relieved that nobody was hurt.","Chúng tôi thấy nhẹ nhõm vì không ai bị thương."]],
+  col:["feel relieved","relieved to hear","a sense of relief","What a relief!"],
+  note:"Tính từ -ed chỉ cảm xúc của người: 'I'm relieved'. Danh từ là 'relief': 'What a relief!'.",
+  cz:{s:"The test was cancelled? What a ___!",a:"relief",o:["relieved","relieve","relieving"],why:"Sau 'What a' cần danh từ: relief."}},
+{id:"v343",w:"easygoing",pos:"tính từ",ipa:"/ˌiːziˈɡəʊɪŋ/",vi:"dễ tính, thoải mái",tags:["feel"],
+  ex:[["My boss is really *easygoing*, so the office is relaxed.","Sếp tôi rất dễ tính nên văn phòng thoải mái."],["He's easygoing and gets on with everyone.","Anh ấy dễ tính và hợp với mọi người."]],
+  col:["an easygoing person","laid-back","relaxed"],
+  note:"Mô tả tính cách, nghĩa tích cực; cũng viết 'easy-going'. Đừng dùng 'easy' để khen người: 'She's easy' có nghĩa xấu (dễ dãi).",
+  cz:{s:"Nothing ever stresses her out – she's very ___.",a:"easygoing",o:["easy","stressful","nervous"],why:"Không bao giờ căng thẳng = easygoing; 'easy' khi tả người mang nghĩa xấu."}},
+{id:"v344",w:"stubborn",pos:"tính từ",ipa:"/ˈstʌbən/",vi:"bướng bỉnh, cứng đầu",tags:["feel"],
+  ex:[["He's too *stubborn* to admit he's wrong.","Anh ta cứng đầu đến mức không chịu nhận sai."],["Don't be so stubborn – just listen for a minute.","Đừng bướng thế, nghe một phút thôi."]],
+  col:["as stubborn as a mule","a stubborn child","stubbornly refuse"],
+  note:"Thường mang nghĩa tiêu cực. Muốn khen sự kiên trì thì dùng 'determined' hoặc 'persistent'.",
+  cz:{s:"My grandfather is so ___ – he never changes his mind.",a:"stubborn",o:["flexible","open-minded","easygoing"],why:"Không bao giờ đổi ý = stubborn; các từ còn lại có nghĩa ngược lại."}},
+{id:"v345",w:"annoyed",pos:"tính từ",ipa:"/əˈnɔɪd/",vi:"bực mình, khó chịu",tags:["feel"],
+  ex:[["I get *annoyed* when people are late.","Tôi bực mình khi người khác đến muộn."],["She was annoyed with me for forgetting her birthday.","Cô ấy bực tôi vì quên sinh nhật cô ấy."]],
+  col:["annoyed with someone","annoyed about something","annoying"],
+  note:"'annoyed' = người cảm thấy bực; 'annoying' = thứ gây bực. Nói 'I'm annoying' nghĩa là 'tôi là người phiền phức'!",
+  cz:{s:"The noise from next door is really ___.",a:"annoying",o:["annoyed","annoy","annoyance"],why:"Tiếng ồn là thứ gây bực nên dùng tính từ -ing: annoying."}},
+{id:"v346",w:"embarrassed",pos:"tính từ",ipa:"/ɪmˈbærəst/",vi:"xấu hổ, ngượng",tags:["feel"],
+  ex:[["I was so *embarrassed* when I called my teacher 'Mum'.","Tôi ngượng chín người khi lỡ gọi cô giáo là 'mẹ'."],["Don't be embarrassed – everyone makes mistakes.","Đừng ngại, ai cũng mắc lỗi mà."]],
+  col:["feel embarrassed","embarrassed about","embarrassing"],
+  note:"Viết 2 r, 2 s. Khác 'ashamed' (hổ thẹn vì làm điều sai trái); ngượng vì tình huống thì dùng 'embarrassed'.",
+  cz:{s:"I tripped on stage in front of everyone. It was so ___!",a:"embarrassing",o:["embarrassed","ashamed","embarrass"],why:"Chủ ngữ 'It' là tình huống gây ngượng nên dùng tính từ -ing: embarrassing."}},
+{id:"v347",w:"frustrated",pos:"tính từ",ipa:"/frʌˈstreɪtɪd/",vi:"bực bội, nản (vì không làm được)",tags:["feel"],
+  ex:[["I get *frustrated* when my English doesn't come out right.","Tôi thấy bực khi nói tiếng Anh mãi không đúng."],["He was frustrated with the slow internet.","Anh ấy bực vì mạng chậm."]],
+  col:["feel frustrated","frustrated with/by","frustrating","frustration"],
+  note:"Cảm giác bực vì cố mà không đạt được, khác 'angry' (giận dữ). Rất hay dùng: 'It's so frustrating!'.",
+  cz:{s:"I've tried to fix this printer five times. It's so ___!",a:"frustrating",o:["frustrated","frustrate","frustration"],why:"'It' là sự việc gây bực nên dùng tính từ -ing: frustrating."}},
+{id:"v348",w:"nervous",pos:"tính từ",ipa:"/ˈnɜːvəs/",vi:"lo lắng, hồi hộp",tags:["feel"],
+  ex:[["I always get *nervous* before job interviews.","Tôi luôn hồi hộp trước các buổi phỏng vấn xin việc."],["Don't be nervous – you'll do great.","Đừng lo, bạn sẽ làm tốt thôi."]],
+  col:["feel/get nervous","nervous about","butterflies in my stomach"],
+  note:"'nervous' = hồi hộp, lo lắng trước một việc; không có nghĩa 'nóng tính' như nhiều người Việt nhầm. Nóng tính là 'short-tempered'.",
+  cz:{s:"She's ___ about giving a speech tomorrow.",a:"nervous",o:["nerve","nervously","worry"],why:"Sau 'is' cần tính từ: nervous about + V-ing/N."}},
+{id:"v349",w:"outgoing",pos:"tính từ",ipa:"/ˌaʊtˈɡəʊɪŋ/",vi:"hướng ngoại, cởi mở",tags:["feel"],
+  ex:[["She's very *outgoing* and loves meeting new people.","Cô ấy rất hướng ngoại và thích gặp gỡ người mới."],["I'm not very outgoing – I like small groups.","Tôi không hướng ngoại lắm, tôi thích nhóm nhỏ."]],
+  col:["an outgoing personality","sociable","shy / introverted"],
+  note:"Trong văn nói, 'outgoing' tự nhiên hơn 'extroverted'. Trái nghĩa thường dùng là 'shy'.",
+  cz:{s:"Tom talks to everyone at parties – he's really ___.",a:"outgoing",o:["shy","introverted","outdoor"],why:"Nói chuyện với mọi người = hướng ngoại: outgoing."}},
+{id:"v350",w:"moody",pos:"tính từ",ipa:"/ˈmuːdi/",vi:"tâm trạng thất thường, hay dỗi",tags:["feel"],
+  ex:[["Teenagers can be really *moody*.","Tuổi mới lớn có thể rất thất thường."],["He's been moody all week – I don't know why.","Cả tuần nay anh ấy cứ cáu kỉnh, tôi không biết vì sao."]],
+  col:["a moody teenager","in a good/bad mood","mood swings"],
+  note:"'moody' mang nghĩa tiêu cực (tính khí thất thường, hay cáu). Muốn nói vui hay buồn thì dùng 'in a good/bad mood'.",
+  cz:{s:"I'm in a bad ___ today, so please don't talk to me.",a:"mood",o:["moody","mode","feeling"],why:"Cụm cố định 'in a bad mood'; 'moody' là tính từ, 'mode' là chế độ."}},
+// ===== IDIOM =====
+{id:"v351",w:"a piece of cake",pos:"thành ngữ",ipa:"/ə piːs əv ˈkeɪk/",vi:"dễ như ăn kẹo",tags:["idiom"],
+  ex:[["The test was *a piece of cake*.","Bài kiểm tra dễ như ăn kẹo."],["Don't worry, setting up the router is a piece of cake.","Đừng lo, cài đặt router dễ ợt."]],
+  col:["a piece of cake","easy peasy","no sweat"],
+  note:"Thân mật, cần có 'a': 'It's a piece of cake'. Không dùng trong văn viết trang trọng.",
+  cz:{s:"Cooking rice? That's a piece of ___!",a:"cake",o:["bread","pie","candy"],why:"Thành ngữ cố định 'a piece of cake' (còn 'easy as pie' là một thành ngữ khác)."}},
+{id:"v352",w:"break the ice",pos:"thành ngữ",ipa:"/breɪk ði ˈaɪs/",vi:"phá tan không khí ngượng ngùng",tags:["idiom"],
+  ex:[["He told a joke to *break the ice*.","Anh ấy kể chuyện cười để phá tan sự ngượng ngùng."],["Games are a great way to break the ice at the start of a class.","Trò chơi là cách hay để làm quen đầu buổi học."]],
+  col:["break the ice","an icebreaker","icebreaker games"],
+  note:"Dùng khi mới gặp nhau, cần giảm ngại ngùng. Danh từ 'icebreaker' = hoạt động làm quen.",
+  cz:{s:"At the meeting, the manager asked everyone a fun question to break the ___.",a:"ice",o:["snow","glass","water"],why:"Thành ngữ cố định 'break the ice'."}},
+{id:"v353",w:"under the weather",pos:"thành ngữ",ipa:"/ˈʌndə ðə ˈweðə/",vi:"hơi mệt, không khỏe",tags:["idiom","health"],
+  ex:[["I'm feeling a bit *under the weather* today.","Hôm nay tôi thấy hơi mệt trong người."],["She stayed home because she was under the weather.","Cô ấy ở nhà vì không được khỏe."]],
+  col:["feel under the weather","a bit under the weather","feel unwell"],
+  note:"Chỉ dùng cho ốm nhẹ (cảm, mệt), không dùng cho bệnh nặng. Không liên quan đến thời tiết thật.",
+  cz:{s:"I won't come to the party – I'm feeling a bit under the ___.",a:"weather",o:["rain","climate","cloud"],why:"Thành ngữ cố định 'under the weather'."}},
+{id:"v354",w:"hit the sack",pos:"thành ngữ",ipa:"/hɪt ðə ˈsæk/",vi:"đi ngủ",tags:["idiom","daily"],
+  ex:[["I'm exhausted – I'm going to *hit the sack*.","Mình mệt rã rời, đi ngủ đây."],["We hit the sack early because we had a 5 a.m. flight.","Chúng tôi đi ngủ sớm vì có chuyến bay lúc 5 giờ sáng."]],
+  col:["hit the sack","hit the hay","go to bed"],
+  note:"Rất thân mật, chỉ dùng với bạn bè, người nhà. 'hit the hay' cùng nghĩa.",
+  cz:{s:"It's nearly midnight. Time to hit the ___.",a:"sack",o:["bed","bag","pillow"],why:"Thành ngữ cố định 'hit the sack' (hoặc 'hit the hay')."}},
+{id:"v355",w:"on the same page",pos:"thành ngữ",ipa:"/ɒn ðə seɪm ˈpeɪdʒ/",vi:"cùng quan điểm, hiểu giống nhau",tags:["idiom","work"],
+  ex:[["Let's check we're all *on the same page* before the meeting.","Trước cuộc họp, mình kiểm tra xem mọi người đã thống nhất chưa nhé."],["My partner and I aren't on the same page about money.","Tôi và người yêu không cùng quan điểm về chuyện tiền bạc."]],
+  col:["be on the same page","get everyone on the same page","see eye to eye"],
+  note:"Nghĩa là thống nhất, hiểu giống nhau về kế hoạch/vấn đề. Dùng được cả ở công sở lẫn đời thường.",
+  cz:{s:"Before we start, I want to check that we're all on the same ___.",a:"page",o:["line","book","paper"],why:"Thành ngữ cố định 'on the same page'."}},
+{id:"v356",w:"cost an arm and a leg",pos:"thành ngữ",ipa:"/kɒst ən ˈɑːm ənd ə ˈleɡ/",vi:"đắt cắt cổ",tags:["idiom","money"],
+  ex:[["That new phone *cost an arm and a leg*.","Cái điện thoại mới đó đắt kinh khủng."],["Eating out in London costs an arm and a leg.","Ăn ngoài ở London đắt cắt cổ."]],
+  col:["cost an arm and a leg","pay an arm and a leg","a rip-off"],
+  note:"Thân mật, mang tính phóng đại. Giữ nguyên 'an arm and a leg', không đổi thành 'a hand and a foot'.",
+  cz:{s:"Hotels near the beach cost an arm and a ___ in summer.",a:"leg",o:["foot","hand","head"],why:"Thành ngữ cố định 'an arm and a leg'."}},
+{id:"v357",w:"call it a day",pos:"thành ngữ",ipa:"/kɔːl ɪt ə ˈdeɪ/",vi:"dừng làm việc (hôm nay), nghỉ thôi",tags:["idiom","work"],
+  ex:[["It's 7 p.m. – let's *call it a day*.","7 giờ tối rồi, nghỉ thôi."],["After ten hours of painting, we finally called it a day.","Sau mười tiếng sơn nhà, cuối cùng chúng tôi cũng nghỉ."]],
+  col:["call it a day","call it a night","wrap up"],
+  note:"Dùng khi muốn kết thúc công việc trong ngày. Nếu đã khuya có thể nói 'call it a night'.",
+  cz:{s:"We're all tired. Let's call it a ___ and finish tomorrow.",a:"day",o:["time","stop","end"],why:"Thành ngữ cố định 'call it a day'."}},
+{id:"v358",w:"the ball is in your court",pos:"thành ngữ",ipa:"/ðə bɔːl ɪz ɪn jɔː ˈkɔːt/",vi:"đến lượt bạn quyết định/hành động",tags:["idiom","work"],
+  ex:[["I've made my offer, so *the ball is in your court*.","Tôi đã đưa ra đề nghị rồi, giờ bạn quyết định đi."],["They sent us the contract – the ball is in our court now.","Họ đã gửi hợp đồng, giờ đến lượt chúng ta."]],
+  col:["the ball is in your court","it's up to you","your call"],
+  note:"Nghĩa là mình đã làm xong phần mình, giờ người kia phải hành động. Có thể đổi đại từ: 'in his/their court'.",
+  cz:{s:"I've apologised. Now the ___ is in her court.",a:"ball",o:["game","shot","card"],why:"Thành ngữ cố định 'the ball is in someone's court'."}},
+{id:"v359",w:"once in a blue moon",pos:"thành ngữ",ipa:"/wʌns ɪn ə bluː ˈmuːn/",vi:"năm thì mười họa, rất hiếm khi",tags:["idiom"],
+  ex:[["I only eat fast food *once in a blue moon*.","Tôi hiếm lắm mới ăn đồ ăn nhanh."],["My brother calls me once in a blue moon.","Anh trai tôi năm thì mười họa mới gọi cho tôi."]],
+  col:["once in a blue moon","hardly ever","rarely"],
+  note:"Thân mật, thường đặt cuối câu. Nghĩa là 'rất hiếm', không phải 'chỉ một lần duy nhất'.",
+  cz:{s:"We see each other once in a blue ___ now that she lives abroad.",a:"moon",o:["sky","sun","star"],why:"Thành ngữ cố định 'once in a blue moon'."}},
+{id:"v360",w:"beat around the bush",pos:"thành ngữ",ipa:"/biːt əˈraʊnd ðə ˈbʊʃ/",vi:"nói vòng vo",tags:["idiom"],
+  ex:[["Stop *beating around the bush* and tell me what happened.","Đừng vòng vo nữa, kể cho tôi chuyện gì đã xảy ra."],["I won't beat around the bush – we need to cut costs.","Tôi nói thẳng luôn: chúng ta cần cắt giảm chi phí."]],
+  col:["beat around the bush","beat about the bush (Anh)","get to the point"],
+  note:"Tiếng Anh-Anh hay nói 'beat about the bush'. Thường dùng ở câu phủ định/mệnh lệnh: 'Don't beat around the bush'.",
+  cz:{s:"Don't beat around the ___. Just tell me the truth.",a:"bush",o:["tree","house","point"],why:"Thành ngữ cố định 'beat around the bush'."}},
+// ===== PHRASE =====
+{id:"v361",w:"Could you give me a hand?",pos:"mẫu câu",ipa:"/ɡɪv miː ə ˈhænd/",vi:"Bạn giúp tôi một tay được không?",tags:["phrase","daily"],
+  ex:[["*Could you give me a hand* with these boxes?","Bạn giúp mình một tay khiêng mấy cái thùng này được không?"],["Thanks for giving me a hand yesterday.","Cảm ơn bạn hôm qua đã giúp mình một tay."]],
+  col:["give someone a hand (with sth)","lend a hand","Need a hand?"],
+  note:"Thân mật, dùng cho việc giúp nhỏ (khiêng đồ, dọn dẹp). Đi với 'with': 'give me a hand with the dishes'.",
+  cz:{s:"Do you need a ___ carrying that suitcase?",a:"hand",o:["help","arm","finger"],why:"Cụm cố định 'need/give a hand' = cần/giúp một tay; không nói 'a help'."}},
+{id:"v362",w:"I'm just looking, thanks.",pos:"mẫu câu",ipa:"/dʒʌst ˈlʊkɪŋ/",vi:"Tôi chỉ xem thôi, cảm ơn.",tags:["phrase","shopping"],
+  ex:[["Can I help you? – No, *I'm just looking*, thanks.","Tôi giúp gì được ạ? – Không, tôi chỉ xem thôi, cảm ơn."],["I'm just browsing, thanks.","Tôi chỉ xem qua thôi, cảm ơn."]],
+  col:["I'm just looking/browsing","I'll let you know if I need anything"],
+  note:"Câu lịch sự để từ chối nhân viên bán hàng. Không nói 'I'm just seeing' hay 'I'm just watching'.",
+  cz:{s:"Are you looking for anything special? – No, I'm just ___, thanks.",a:"looking",o:["seeing","watching","finding"],why:"Câu cố định khi đi xem hàng: 'I'm just looking'."}},
+{id:"v363",w:"What do you do for fun?",pos:"mẫu câu",ipa:"/wɒt də jə duː fə ˈfʌn/",vi:"Bạn thường làm gì để giải trí?",tags:["phrase","daily"],
+  ex:[["So, *what do you do for fun*?","Thế bạn thường làm gì để giải trí?"],["For fun, I play badminton and watch movies.","Để giải trí, mình chơi cầu lông và xem phim."]],
+  col:["What do you do for fun?","What do you do in your free time?","What do you do? (= làm nghề gì)"],
+  note:"'What do you do?' là hỏi nghề nghiệp; thêm 'for fun' mới là hỏi sở thích. Tự nhiên hơn 'What is your hobby?'.",
+  cz:{s:"What do you do for ___ at the weekend?",a:"fun",o:["funny","happy","enjoy"],why:"Cụm 'for fun' = để giải trí; 'funny' là tính từ (buồn cười)."}},
+{id:"v364",w:"I'm afraid I can't make it.",pos:"mẫu câu",ipa:"/kɑːnt ˈmeɪk ɪt/",vi:"Rất tiếc tôi không đến được.",tags:["phrase","daily"],
+  ex:[["Thanks for the invite, but *I'm afraid I can't make it*.","Cảm ơn lời mời, nhưng rất tiếc mình không đến được."],["Can you make it to the meeting at 3?","Bạn đến họp lúc 3 giờ được không?"]],
+  col:["make it (to + event)","I'm afraid...","I can make it"],
+  note:"'I'm afraid' ở đây là cách nói lịch sự 'rất tiếc', không phải 'sợ'. 'make it' = đến/tham dự được.",
+  cz:{s:"Sorry, I'm busy on Saturday, so I can't ___ it to your party.",a:"make",o:["do","take","go"],why:"Cụm 'make it (to + sự kiện)' = đến được."}},
+{id:"v365",w:"That makes sense.",pos:"mẫu câu",ipa:"/ðæt meɪks ˈsens/",vi:"Hợp lý đấy / À, hiểu rồi.",tags:["phrase","daily"],
+  ex:[["Oh, *that makes sense* now. Thanks for explaining.","À, giờ thì hiểu rồi. Cảm ơn bạn đã giải thích."],["His plan doesn't make sense to me.","Tôi thấy kế hoạch của anh ấy không hợp lý."]],
+  col:["make sense","It makes sense to + V","make sense of sth"],
+  note:"Dùng 'make sense', không nói 'have sense' hay 'is sense'. Rất hay dùng để xác nhận mình đã hiểu.",
+  cz:{s:"Your explanation doesn't ___ sense – can you say it again?",a:"make",o:["have","do","give"],why:"Collocation cố định: make sense."}},
+{id:"v366",w:"Sorry, I didn't catch that.",pos:"mẫu câu",ipa:"/dɪdnt ˈkætʃ ðæt/",vi:"Xin lỗi, tôi nghe không rõ.",tags:["phrase","daily"],
+  ex:[["*Sorry, I didn't catch that*. Could you say it again?","Xin lỗi, tôi nghe chưa rõ. Bạn nói lại được không?"],["I didn't catch your name.","Tôi chưa nghe rõ tên bạn."]],
+  col:["I didn't catch that/your name","Could you repeat that?","Sorry?"],
+  note:"Lịch sự và tự nhiên hơn 'What?'. 'catch' ở đây là 'nghe kịp', không phải 'bắt'.",
+  cz:{s:"Sorry, I didn't ___ your name. Is it Lan or Lam?",a:"catch",o:["take","hear of","get on"],why:"'catch' = nghe kịp, nghe rõ; 'hear of' là nghe nói đến."}},
+{id:"v367",w:"Let me get back to you.",pos:"mẫu câu",ipa:"/ɡet ˈbæk tə juː/",vi:"Để tôi trả lời bạn sau.",tags:["phrase","work"],
+  ex:[["I'm not sure yet. *Let me get back to you* tomorrow.","Tôi chưa chắc. Để mai tôi trả lời bạn nhé."],["Sorry for not getting back to you sooner.","Xin lỗi vì không phản hồi bạn sớm hơn."]],
+  col:["get back to someone","get back to you on sth","I'll let you know"],
+  note:"Dùng khi chưa trả lời ngay được, cả công việc lẫn đời thường. Phải có 'to': 'get back to you'.",
+  cz:{s:"I need to check my schedule. Can I get back ___ you this afternoon?",a:"to",o:["with","for","at"],why:"Cấu trúc 'get back to + người' = phản hồi lại ai."}},
+{id:"v368",w:"How's it going?",pos:"mẫu câu",ipa:"/haʊz ɪt ˈɡəʊɪŋ/",vi:"Dạo này thế nào?",tags:["phrase","daily"],
+  ex:[["Hey Minh, *how's it going*?","Ê Minh, dạo này sao rồi?"],["Pretty good, thanks. How about you?","Khá ổn, cảm ơn. Còn bạn thì sao?"]],
+  col:["How's it going?","How are you doing?","What's up?","Not bad."],
+  note:"Câu chào thân mật; người hỏi thường không chờ câu trả lời dài. Đáp: 'Good, thanks' hoặc 'Not bad'.",
+  cz:{s:"Hi Anna! How's it ___? – Not bad, thanks.",a:"going",o:["go","doing","went"],why:"Câu chào cố định 'How's it going?' (is + V-ing)."}},
+{id:"v369",w:"No worries.",pos:"mẫu câu",ipa:"/nəʊ ˈwʌriz/",vi:"Không sao đâu / Không có gì.",tags:["phrase","daily"],
+  ex:[["Sorry I'm late! – *No worries*.","Xin lỗi mình đến muộn! – Không sao đâu."],["Thanks for your help! – No worries.","Cảm ơn bạn đã giúp! – Không có gì."]],
+  col:["No worries","No problem","Don't worry about it"],
+  note:"Thân mật, rất phổ biến ở Úc và Anh. Dùng đáp lại lời cảm ơn hoặc xin lỗi; tình huống trang trọng nên nói 'You're welcome'.",
+  cz:{s:"Thanks for lending me your umbrella! – No ___!",a:"worries",o:["worry","worried","worrying"],why:"Cụm cố định dùng danh từ số nhiều: No worries."}},
+{id:"v370",w:"I'd rather not.",pos:"mẫu câu",ipa:"/aɪd ˈrɑːðə nɒt/",vi:"Tôi không muốn thì hơn.",tags:["phrase","daily"],
+  ex:[["Do you want to sing karaoke? – *I'd rather not*.","Đi hát karaoke không? – Thôi, mình không muốn đâu."],["I'd rather stay home tonight.","Tối nay mình muốn ở nhà hơn."]],
+  col:["I'd rather + V","I'd rather not + V","would rather A than B"],
+  note:"Sau 'would rather' dùng động từ nguyên mẫu không 'to': 'I'd rather stay', không nói 'I'd rather to stay'. Cách từ chối nhẹ nhàng, lịch sự.",
+  cz:{s:"It's raining, so I'd rather ___ at home.",a:"stay",o:["to stay","staying","stayed"],why:"would rather + V nguyên mẫu không 'to'."}}
+];
+VOCAB.push(...VOCAB_EXTRA.filter(v => !["v340"].includes(v.id)));
+
 /* ============================================================
    TRẠNG THÁI & LƯU TRỮ
    ============================================================ */
@@ -1651,7 +2790,7 @@ const INT = [0,1,3,7,14,30,60,120,240];
 const NEW_PER_DAY = 10;
 const LS_KEY = "ttc-state-v1", PREF_KEY = "ttc-prefs-v1";
 
-function blankState(){ return {v:1, updated:0, srs:{}, q:{}, wrong:{}, days:{}, newDay:{date:"",n:0}, custom:[], writes:[], plan:{}}; }
+function blankState(){ return {v:1, updated:0, srs:{}, q:{}, wrong:{}, days:{}, newDay:{date:"",n:0}, custom:[], writes:[], plan:{}, mocks:[], read:{}, talk:{}, games:{}}; }
 function normalize(o){
   const b = blankState();
   if(!o || typeof o !== "object") return b;
@@ -2321,7 +3460,8 @@ function cardsDone(){
 const qz = {list:null, i:0, picked:null, score:0, wrongs:[], res:null, typed:"", hint:false};
 function resetQ(list){ Object.assign(qz, {list, i:0, picked:null, score:0, wrongs:[], res:null, typed:"", hint:false}); }
 function quizPool(src){
-  const vq = allVocab().filter(v => v.cz).map(v => ({id:v.id, kind:"v", label:"Từ vựng · " + v.w, s:v.cz.s, a:v.cz.a, o:v.cz.o, why:v.cz.why}));
+  const vq = allVocab().filter(v => v.cz).map(v => ({id:v.id, kind:"v", tags:v.tags, label:"Từ vựng · " + v.w, s:v.cz.s, a:v.cz.a, o:v.cz.o, why:v.cz.why}));
+  if(src.startsWith("tag:")) return vq.filter(q => q.tags.includes(src.slice(4)));
   const gq = GRAMMAR.map(g => ({id:g.id, kind:"g", label:"Ngữ pháp · " + TOPICS[g.t], t:g.t, s:g.s, a:g.a, o:g.o, why:g.why}));
   if(src === "vocab") return vq;
   if(src === "gram") return gq;
@@ -2363,12 +3503,14 @@ function choose(i){
 function nextQ(){ qz.i++; qz.picked = null; qz.res = null; qz.typed = ""; qz.hint = false; renderQuiz(); }
 function renderQuiz(){
   const root = $("#v-quiz");
+  if(mk.list){ renderMock(root); return; }
   if(!qz.list) newRound();
   const sel = h("select", {id:"quiz-src", "aria-label":"Nguồn câu hỏi", onchange:e => { P.quizSrc = e.target.value; savePrefs(); qz.list = null; renderQuiz(); }},
-    [["mix","Trộn từ vựng + ngữ pháp"],["vocab","Chỉ từ vựng"],["gram","Chỉ ngữ pháp"]].concat(Object.keys(TOPICS).map(k => ["gram:" + k, "Ngữ pháp: " + TOPICS[k]])).concat([["wrong","Câu tôi hay sai (" + Object.keys(S.wrong).length + ")"]])
+    [["mix","Trộn từ vựng + ngữ pháp"],["vocab","Chỉ từ vựng"],["gram","Chỉ ngữ pháp"]].concat(Object.keys(TOPICS).map(k => ["gram:" + k, "Ngữ pháp: " + TOPICS[k]])).concat(Object.keys(TAGS).filter(t => t !== "mine" || S.custom.length).map(t => ["tag:" + t, "Bộ thẻ: " + TAGS[t]])).concat([["wrong","Câu tôi hay sai (" + Object.keys(S.wrong).length + ")"]])
       .map(([v, l]) => h("option", {value:v, selected:v === P.quizSrc}, l)));
   const bar = h("div", {class:"toolbar"},
-    h("div", {class:"actions"}, sel, h("button", {class:"btn sm", type:"button", onclick:() => { qz.list = null; renderQuiz(); }}, "Vòng mới")),
+    h("div", {class:"actions"}, sel, h("button", {class:"btn sm", type:"button", onclick:() => { qz.list = null; renderQuiz(); }}, "Vòng mới"),
+      h("button", {class:"btn primary sm", type:"button", onclick:startMock}, "Thi thử Part 5 · 30 câu / 10 phút")),
     seg([["type","Tự gõ đáp án"],["choose","Chọn A–B–C–D"]], P.quizType, k => { P.quizType = k; savePrefs(); renderQuiz(); }, "Cách trả lời"));
   const hd = head("Trắc nghiệm", "Điền vào chỗ trống giống Part 5 TOEIC. Sau mỗi câu có giải thích vì sao đúng, vì sao sai. Câu bạn làm sai sẽ được hỏi lại nhiều hơn.");
   if(!qz.list.length){
@@ -2497,6 +3639,7 @@ function dictPool(){
   for(const v of allVocab()) for(const e of v.ex) out.push({en:plain(e[0]), vi:e[1]});
   for(const o of ORDER) out.push({en:o.en, vi:o.vi});
   for(const p of PART2) out.push({en:p.q, vi:""});
+  for(const c of TALKS) for(const l of c.lines) out.push({en:l.t, vi:""});
   return out.filter(x => {
     const n = x.en.split(/\s+/).length;
     return P.dcLen === "short" ? n <= 7 : P.dcLen === "long" ? n >= 9 : true;
@@ -2571,14 +3714,14 @@ function playP2(slow){
 }
 function renderP2(){
   const root = $("#v-part2");
-  const hd = head("Hỏi – Đáp", "Giống Part 2 TOEIC: nghe một câu hỏi hoặc câu nói, chọn câu đáp hợp lý nhất. Để ý các bẫy hay gặp: lặp lại từ, từ gần âm, trả lời sai loại câu hỏi.");
+  const hd = head("Nghe hiểu", "Part 2 TOEIC: nghe một câu hỏi hoặc câu nói, chọn câu đáp hợp lý nhất. Để ý các bẫy hay gặp: lặp lại từ, từ gần âm, trả lời sai loại câu hỏi.");
   if(engine() === "none"){
     root.replaceChildren(hd, h("p", {class:"notice"}, "Trình duyệt này chưa đọc được âm thanh. Hãy mở trang bằng Chrome hoặc Edge trên máy tính để dùng phần nghe."));
     return;
   }
   if(!pt.item) nextP2();
   const answered = pt.picked !== null, exam = P.p2exam && !answered;
-  const bar = h("div", {class:"toolbar"}, seg([["practice","Luyện tập: hiện đáp án"],["exam","Thi thật: chỉ nghe"]], P.p2exam ? "exam" : "practice", k => { P.p2exam = k === "exam"; savePrefs(); renderP2(); }, "Chế độ"));
+  const bar = h("div", {}, listenSwitch(), h("div", {class:"toolbar"}, seg([["practice","Luyện tập: hiện đáp án"],["exam","Thi thật: chỉ nghe"]], P.p2exam ? "exam" : "practice", k => { P.p2exam = k === "exam"; savePrefs(); renderP2(); }, "Chế độ")));
   const sheet = h("article", {class:"sheet"},
     h("p", {class:"label"}, exam ? "Nghe câu hỏi và 3 câu đáp A, B, C" : "Nghe câu hỏi"),
     h("div", {class:"actions"},
@@ -2858,15 +4001,527 @@ function renderLibList(list){
    ĐIỀU HƯỚNG
    ============================================================ */
 /* ============================================================
+   THI THỬ PART 5 — 30 câu, 10 phút, chấm khi nộp
+   ============================================================ */
+function mmss(sec){ sec = Math.max(0, Math.round(sec)); return pad(Math.floor(sec / 60)) + ":" + pad(sec % 60); }
+const MK_N = 30, MK_LIMIT = 600;
+const mk = {list:null, i:0, ans:[], start:0, done:false, sec:0, score:0, confirm:false};
+let mkTimer = null;
+function startMock(){
+  const gq = shuffle(GRAMMAR).slice(0, 20).map(g => ({id:g.id, label:TOPICS[g.t], s:g.s, a:g.a, o:g.o, why:g.why}));
+  const toeic = ["work","adv","col","conf","phr"];
+  const vq = shuffle(VOCAB.filter(v => v.cz && v.tags.some(t => toeic.includes(t)))).slice(0, MK_N - gq.length)
+    .map(v => ({id:v.id, label:"Từ vựng", s:v.cz.s, a:v.cz.a, o:v.cz.o, why:v.cz.why}));
+  Object.assign(mk, {list:shuffle(gq.concat(vq)).map(withOpts), i:0, ans:[], start:Date.now(), done:false, sec:0, score:0, confirm:false});
+  clearInterval(mkTimer); mkTimer = setInterval(mockTick, 1000);
+  renderQuiz(); window.scrollTo({top:0});
+}
+function mockTick(){
+  if(!mk.list || mk.done){ clearInterval(mkTimer); return; }
+  const left = MK_LIMIT - (Date.now() - mk.start) / 1000;
+  if(left <= 0){ finishMock(); toast("Hết giờ! Bài đã được nộp tự động."); return; }
+  const el = $("#mk-timer"); if(el){ el.textContent = mmss(left); el.classList.toggle("over", left < 60); }
+}
+function mkChoose(i){
+  if(!mk.list || mk.done || i >= 4) return;
+  mk.ans[mk.i] = i; mk.confirm = false;
+  if(mk.i < mk.list.length - 1) mk.i++;
+  renderQuiz();
+}
+function finishMock(){
+  if(!mk.list || mk.done) return;
+  clearInterval(mkTimer);
+  mk.done = true; mk.sec = Math.min(MK_LIMIT, Math.round((Date.now() - mk.start) / 1000));
+  let s = 0;
+  mk.list.forEach((q, k) => { const ok = mk.ans[k] != null && q.opts[mk.ans[k]] === q.a; if(ok) s++; record(q.id, ok); });
+  mk.score = s;
+  S.mocks.push({t:Date.now(), s, n:mk.list.length, sec:mk.sec});
+  if(S.mocks.length > 60) S.mocks = S.mocks.slice(-60);
+  bump(); save(); renderQuiz(); window.scrollTo({top:0});
+}
+function renderMock(root){
+  const hd = head("Thi thử Part 5", "30 câu trong 10 phút, chỉ chấm khi nộp bài, giống phòng thi. Ở mức 900, Part 5 thường cần đúng khoảng 27/30 câu và còn dư thời gian cho Part 7.");
+  if(!mk.done){
+    const q = mk.list[mk.i];
+    const answered = mk.ans.filter(a => a != null).length;
+    const left = MK_LIMIT - (Date.now() - mk.start) / 1000;
+    root.replaceChildren(hd, h("article", {class:"sheet"},
+      h("div", {class:"progress"}, h("span", {}, "Câu " + (mk.i + 1) + "/" + mk.list.length),
+        h("div", {class:"bar"}, h("i", {style:"width:" + (answered / mk.list.length * 100) + "%"})),
+        h("span", {class:"timer" + (left < 60 ? " over" : ""), id:"mk-timer"}, mmss(left))),
+      clozeEl(q.s, null),
+      h("div", {class:"opts"}, q.opts.map((o, i) => h("button", {class:"opt" + (mk.ans[mk.i] === i ? " chosen" : ""), type:"button", onclick:() => mkChoose(i)},
+        h("span", {class:"k"}, "ABCD"[i]), h("span", {class:"ot"}, dispOpt(o))))),
+      h("div", {class:"actions"},
+        h("button", {class:"btn sm", type:"button", disabled:mk.i === 0, onclick:() => { mk.i--; renderQuiz(); }}, "← Câu trước"),
+        h("button", {class:"btn sm", type:"button", disabled:mk.i === mk.list.length - 1, onclick:() => { mk.i++; renderQuiz(); }}, "Câu sau →"),
+        h("button", {class:"btn primary sm", type:"button", onclick:() => {
+          if(answered < mk.list.length && !mk.confirm){ mk.confirm = true; renderQuiz(); return; }
+          finishMock();
+        }}, "Nộp bài")),
+      mk.confirm && answered < mk.list.length ? h("p", {class:"notice"}, "Còn " + (mk.list.length - answered) + " câu chưa làm. Trong phòng thi đừng bỏ trống vì sai không bị trừ điểm. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.") : null,
+      h("div", {class:"qgrid", "aria-label":"Chuyển nhanh tới câu"}, mk.list.map((_, k) => h("button", {type:"button",
+        class:"qn" + (mk.ans[k] != null ? " done" : "") + (k === mk.i ? " cur" : ""), onclick:() => { mk.i = k; renderQuiz(); }}, String(k + 1))))));
+    return;
+  }
+  const n = mk.list.length, s = mk.score;
+  const verdict = s >= 27 ? "Rất tốt: đây là mức Part 5 của người đạt khoảng 900." : s >= 23 ? "Khá. Mục tiêu tiếp theo: 27/30 trong dưới 10 phút." : "Cần củng cố thêm. Xem nhóm sai nhiều bên dưới rồi luyện đúng nhóm đó.";
+  const wrongBy = {};
+  mk.list.forEach((q, k) => { if(!(mk.ans[k] != null && q.opts[mk.ans[k]] === q.a)) wrongBy[q.label] = (wrongBy[q.label] || 0) + 1; });
+  const wrongs = mk.list.map((q, k) => ({q, k})).filter(({q, k}) => !(mk.ans[k] != null && q.opts[mk.ans[k]] === q.a));
+  root.replaceChildren(hd, h("article", {class:"sheet"},
+    h("p", {class:"label"}, "Kết quả"),
+    h("p", {class:"score"}, s + "/" + n),
+    h("p", {class:"vi"}, "Thời gian: " + mmss(mk.sec) + " · " + Math.round(s / n * 100) + "% đúng. " + verdict),
+    Object.keys(wrongBy).length ? h("div", {class:"sub"}, h("h3", {}, "Sai theo nhóm"),
+      h("div", {class:"cols"}, Object.entries(wrongBy).sort((a, b) => b[1] - a[1]).map(([k, v]) => h("span", {class:"col"}, k + ": sai " + v)))) : null,
+    wrongs.length ? h("ul", {class:"review"}, wrongs.map(({q, k}) => h("li", {},
+      h("div", {class:"row"}, h("p", {class:"fb-s grow"}, fillCloze(q.s, q.a)), spk(fillCloze(q.s, q.a))),
+      h("p", {class:"small"}, mk.ans[k] != null ? ["Bạn chọn: ", h("span", {class:"w-del"}, dispOpt(q.opts[mk.ans[k]]))] : "Bạn bỏ trống câu này."),
+      h("p", {class:"vi"}, q.why)))) : null,
+    h("div", {class:"actions"},
+      h("button", {class:"btn primary", type:"button", onclick:startMock}, "Thi lại đề khác"),
+      h("button", {class:"btn", type:"button", onclick:() => { mk.list = null; renderQuiz(); }}, "Về luyện tập"),
+      h("a", {class:"btn ghost", href:"#tien-do"}, "Xem tiến độ"))));
+}
+
+/* ============================================================
+   ĐỌC HIỂU (Part 7)
+   ============================================================ */
+const rd = {id:null, ans:[], start:0, done:false, level:"all"};
+let rdTimer = null;
+function openReading(id){ Object.assign(rd, {id, ans:[], start:Date.now(), done:false}); renderRead(); window.scrollTo({top:0}); }
+function paraNodes(text, marks){
+  const ranges = [];
+  for(const m of marks){ const i = text.indexOf(m.ev); if(i >= 0) ranges.push([i, i + m.ev.length, m.k]); }
+  ranges.sort((a, b) => a[0] - b[0]);
+  const out = []; let pos = 0;
+  for(const [s, e, k] of ranges){
+    if(s < pos) continue;
+    if(s > pos) out.push(text.slice(pos, s));
+    out.push(h("mark", {class:"ev", id:"ev-" + k}, h("sup", {}, String(k + 1)), text.slice(s, e)));
+    pos = e;
+  }
+  if(pos < text.length) out.push(text.slice(pos));
+  return out;
+}
+function submitReading(){
+  const r = READING.find(x => x.id === rd.id); if(!r || rd.done) return;
+  rd.done = true; clearInterval(rdTimer);
+  let s = 0;
+  r.qs.forEach((q, k) => { const ok = rd.ans[k] === q.a; if(ok) s++; record(r.id + "-q" + k, ok); });
+  S.read[r.id] = {s, n:r.qs.length, sec:Math.round((Date.now() - rd.start) / 1000), t:Date.now()};
+  bump(); save(); renderRead();
+}
+function renderRead(){
+  const root = $("#v-read");
+  const hd = head("Đọc hiểu", "Bài đọc kiểu Part 7: email, thông báo, quảng cáo, tin nhắn, bài báo, bài kép. Có đồng hồ, mục tiêu khoảng 1 phút mỗi câu. Sau khi nộp, câu chứa đáp án trong bài được tô vàng.");
+  if(!READING.length){ root.replaceChildren(hd, h("p", {class:"notice"}, "Chưa có bài đọc.")); return; }
+  const r = rd.id && READING.find(x => x.id === rd.id);
+  if(!r){
+    clearInterval(rdTimer);
+    const list = READING.filter(x => rd.level === "all" || x.level === rd.level);
+    root.replaceChildren(hd,
+      h("div", {class:"toolbar"}, chips([["all","Tất cả"],["700","Mức 700"],["800","Mức 800"],["900","Mức 900"]], rd.level, k => { rd.level = k; renderRead(); }),
+        h("span", {class:"small muted"}, "Đã làm " + READING.filter(x => S.read[x.id]).length + "/" + READING.length + " bài")),
+      h("div", {class:"lib"}, list.map(x => {
+        const st = S.read[x.id];
+        return h("div", {class:"lrow"}, h("button", {class:"lhead", type:"button", onclick:() => openReading(x.id)},
+          h("span", {class:"lw"}, x.title), h("span", {class:"lvi"}, x.type + " · " + x.qs.length + " câu · mức " + x.level),
+          st ? h("span", {class:"st " + (st.s === st.n ? "st-known" : "st-learn")}, st.s + "/" + st.n + " · " + mmss(st.sec)) : h("span", {class:"st st-new"}, "Chưa làm")));
+      })));
+    return;
+  }
+  const suggest = r.qs.length * 60;
+  const marks = rd.done ? r.qs.map((q, k) => ({ev:q.ev, k})) : [];
+  const answered = r.qs.filter((_, k) => rd.ans[k] != null).length;
+  const elapsed = rd.done ? (S.read[r.id] ? S.read[r.id].sec : 0) : (Date.now() - rd.start) / 1000;
+  const idx = READING.indexOf(r);
+  const nextR = READING.slice(idx + 1).concat(READING.slice(0, idx)).find(x => !S.read[x.id]) || READING[(idx + 1) % READING.length];
+  root.replaceChildren(hd,
+    h("div", {class:"toolbar"},
+      h("button", {class:"btn ghost sm", type:"button", onclick:() => { rd.id = null; renderRead(); }}, "← Danh sách bài"),
+      h("span", {}, h("span", {class:"timer" + (elapsed > suggest ? " over" : ""), id:"rd-timer"}, mmss(elapsed)), h("span", {class:"small muted"}, " / nên xong trong " + Math.round(suggest / 60) + " phút"))),
+    h("div", {class:"docs"}, r.docs.map((d, di) => h("article", {class:"doc"},
+      h("p", {class:"label"}, d.label + (r.docs.length > 1 ? " · văn bản " + (di + 1) : "")),
+      di === 0 ? h("h3", {class:"doc-title"}, r.title) : null,
+      d.paras.map(p => h("p", {}, paraNodes(p, marks)))))),
+    h("article", {class:"sheet plain", style:"margin-top:16px"},
+      h("p", {class:"label"}, "Câu hỏi"),
+      h("ol", {class:"rq"}, r.qs.map((q, k) => {
+        const picked = rd.ans[k];
+        return h("li", {},
+          h("p", {class:"rq-q"}, q.q),
+          h("div", {class:"opts"}, q.o.map((o, i) => {
+            let cls = "opt";
+            if(rd.done){ if(i === q.a) cls += " right"; else if(i === picked) cls += " wrongpick"; else cls += " dim"; }
+            else if(i === picked) cls += " chosen";
+            return h("button", {class:cls, type:"button", disabled:rd.done, onclick:() => { rd.ans[k] = i; renderRead(); }}, h("span", {class:"k"}, "ABCD"[i]), h("span", {class:"ot"}, o));
+          })),
+          rd.done ? h("div", {class:"fb " + (picked === q.a ? "ok" : "bad")},
+            h("p", {class:"fb-t"}, picked === q.a ? "Đúng" : "Sai. Đáp án đúng là " + "ABCD"[q.a]),
+            h("p", {}, q.why),
+            h("div", {}, h("button", {class:"btn ghost sm", type:"button", onclick:() => { const m = $("#ev-" + k); if(m) m.scrollIntoView({block:"center", behavior:"smooth"}); }}, "Xem câu chứa đáp án trong bài"))) : null);
+      })),
+      rd.done
+        ? h("div", {class:"actions"}, h("p", {class:"meaning", style:"margin:0 8px 0 0"}, "Kết quả: " + S.read[r.id].s + "/" + r.qs.length + " trong " + mmss(S.read[r.id].sec)),
+            h("button", {class:"btn primary", type:"button", onclick:() => openReading(nextR.id)}, "Bài tiếp"),
+            h("button", {class:"btn ghost", type:"button", onclick:() => openReading(r.id)}, "Làm lại bài này"))
+        : h("div", {class:"actions"}, h("button", {class:"btn primary", type:"button", disabled:answered < r.qs.length, onclick:submitReading}, "Nộp bài (" + answered + "/" + r.qs.length + ")"),
+            h("span", {class:"small muted"}, "Mẹo: đọc câu hỏi trước, gạch từ khóa, rồi tìm trong bài."))));
+  clearInterval(rdTimer);
+  if(!rd.done) rdTimer = setInterval(() => {
+    const el = $("#rd-timer");
+    if(!el || rd.done){ clearInterval(rdTimer); return; }
+    const sec = (Date.now() - rd.start) / 1000;
+    el.textContent = mmss(sec); el.classList.toggle("over", sec > suggest);
+  }, 1000);
+}
+
+/* ============================================================
+   NGHE HIỂU: Part 3–4 (hội thoại nhiều giọng)
+   ============================================================ */
+const FEMALE_RE = /(female|zira|samantha|aria|jenny|susan|hazel|libby|sonia|karen|moira|tessa|victoria|allison|ava|emma|michelle|natasha|clara|serena|fiona|catherine)/i;
+const MALE_RE = /(\bmale\b|david|mark|guy|ryan|george|daniel|alex|fred|thomas|william|christopher|eric|brian|james|oliver|aaron|arthur|rishi|gordon)/i;
+function dialogVoices(){
+  const vs = enVoices();
+  const pref = P.voiceURI ? vs.filter(v => v.voiceURI === P.voiceURI) : [];
+  const fem = vs.filter(v => FEMALE_RE.test(v.name));
+  const mal = vs.filter(v => MALE_RE.test(v.name) && !FEMALE_RE.test(v.name));
+  const W = fem[0] || pref[0] || vs[0] || null;
+  const M = mal[0] || vs.find(v => v !== W) || W;
+  const M2 = mal[1] || vs.find(v => v !== W && v !== M) || M;
+  return {W, M, M2};
+}
+function speakDialog(lines, slow){
+  if(!lines.length) return;
+  const rate = Math.max(0.5, Math.min(1.6, (Number(P.rate) || 1) * (slow ? 0.75 : 1)));
+  const eng = engine();
+  if(eng === "claude"){
+    const VM = {M:"rounded", W:"airy", M2:"glassy"};
+    ttsApi.speak(lines.map(l => ({text:l.t, voice:VM[l.s] || "buttery"})), {language:"en", rate:Math.max(0.7, Math.min(1.5, rate))}).catch(ttsFail);
+    return;
+  }
+  if(eng === "browser"){
+    try{
+      const ss = window.speechSynthesis; ss.cancel();
+      const V = dialogVoices();
+      lines.forEach((l, i) => {
+        const u = new SpeechSynthesisUtterance(l.t);
+        const v = V[l.s] || V.M;
+        if(v){ u.voice = v; u.lang = v.lang; } else u.lang = "en-US";
+        u.rate = rate * 0.95;
+        u.pitch = l.s === "W" ? 1.12 : l.s === "M2" ? 0.8 : 0.92;
+        if(i === 0) u.onstart = () => document.body.classList.add("speaking");
+        if(i === lines.length - 1){ u.onend = u.onerror = () => document.body.classList.remove("speaking"); }
+        ss.speak(u);
+      });
+    }catch(e){}
+  }
+}
+const tk = {id:null, ans:[], done:false, plays:0};
+function speakerName(s){ return s === "W" ? "Nữ" : s === "M2" ? "Nam 2" : "Nam"; }
+function nextTalk(){
+  const left = TALKS.filter(x => !S.talk[x.id] && x.id !== tk.id);
+  const pool = left.length ? left : TALKS.filter(x => x.id !== tk.id);
+  const it = pool[Math.floor(Math.random() * pool.length)] || TALKS[0];
+  Object.assign(tk, {id:it.id, ans:[], done:false, plays:0});
+}
+function listenSwitch(){
+  return h("div", {class:"toolbar"}, seg([["p2","Part 2 · Hỏi – đáp"],["p34","Part 3–4 · Hội thoại, bài nói"]], P.listenMode === "p34" ? "p34" : "p2",
+    k => { P.listenMode = k; savePrefs(); stopSpeaking(); renderListen(); }, "Dạng bài nghe"));
+}
+function renderListen(){ if(P.listenMode === "p34") renderTalks(); else renderP2(); }
+function renderTalks(){
+  const root = $("#v-part2");
+  const hd = head("Nghe hiểu", "Part 3–4: hội thoại 2–3 người và bài nói ngắn, mỗi người một giọng. Đọc trước 3 câu hỏi rồi mới nghe, giống mẹo trong phòng thi. Đáp án đúng thường là cách nói khác của câu trong bài.");
+  if(engine() === "none"){ root.replaceChildren(hd, listenSwitch(), h("p", {class:"notice"}, "Trình duyệt này chưa đọc được âm thanh. Hãy mở trang bằng Chrome, Edge hoặc Safari.")); return; }
+  if(!TALKS.length){ root.replaceChildren(hd, listenSwitch(), h("p", {class:"notice"}, "Chưa có bài nghe.")); return; }
+  if(!tk.id) nextTalk();
+  const c = TALKS.find(x => x.id === tk.id) || TALKS[0];
+  const speakers = [...new Set(c.lines.map(l => l.s))];
+  const answered = c.qs.filter((_, k) => tk.ans[k] != null).length;
+  const play = slow => { tk.plays++; speakDialog(c.lines, slow); const el = $("#tk-plays"); if(el) el.textContent = "Đã nghe " + tk.plays + " lần" + (tk.plays > 1 ? " (thi thật chỉ được nghe 1 lần)" : ""); };
+  const sheet = h("article", {class:"sheet"},
+    h("div", {class:"sheet-top"}, h("span", {class:"tag"}, c.kind === "conv" ? "Part 3 · Hội thoại " + speakers.length + " người" : "Part 4 · Bài nói"),
+      h("span", {class:"count"}, "Đã làm " + TALKS.filter(x => S.talk[x.id]).length + "/" + TALKS.length)),
+    tk.done ? h("p", {class:"meaning", style:"margin:0"}, c.title) : h("p", {class:"small muted", style:"margin:0"}, "Bước 1: đọc nhanh 3 câu hỏi bên dưới. Bước 2: bấm Nghe. Bước 3: chọn đáp án ngay khi nghe thấy ý liên quan."),
+    h("div", {class:"actions"},
+      h("button", {class:"btn primary play", type:"button", onclick:() => play(false)}, icon("play"), "Nghe"),
+      h("button", {class:"btn play", type:"button", onclick:() => play(true)}, "Nghe chậm"),
+      h("span", {class:"small muted", id:"tk-plays"}, tk.plays ? "Đã nghe " + tk.plays + " lần" : "Chưa nghe")),
+    h("ol", {class:"rq"}, c.qs.map((q, k) => {
+      const picked = tk.ans[k];
+      return h("li", {},
+        h("p", {class:"rq-q"}, q.q),
+        h("div", {class:"opts"}, q.o.map((o, i) => {
+          let cls = "opt";
+          if(tk.done){ if(i === q.a) cls += " right"; else if(i === picked) cls += " wrongpick"; else cls += " dim"; }
+          else if(i === picked) cls += " chosen";
+          return h("button", {class:cls, type:"button", disabled:tk.done, onclick:() => { tk.ans[k] = i; renderTalks(); }}, h("span", {class:"k"}, "ABCD"[i]), h("span", {class:"ot"}, o));
+        })),
+        tk.done ? h("div", {class:"fb " + (picked === q.a ? "ok" : "bad")}, h("p", {class:"fb-t"}, picked === q.a ? "Đúng" : "Sai. Đáp án đúng là " + "ABCD"[q.a]), h("p", {}, q.why)) : null);
+    })));
+  if(!tk.done){
+    sheet.append(h("div", {class:"actions"}, h("button", {class:"btn primary", type:"button", disabled:answered < c.qs.length, onclick:() => {
+      tk.done = true; let s = 0;
+      c.qs.forEach((q, k) => { const ok = tk.ans[k] === q.a; if(ok) s++; record(c.id + "-q" + k, ok); });
+      S.talk[c.id] = {s, n:c.qs.length, t:Date.now()};
+      bump(); save(); renderTalks();
+    }}, "Nộp bài (" + answered + "/" + c.qs.length + ")")));
+  }else{
+    sheet.append(
+      h("div", {class:"sub"}, h("h3", {}, "Lời thoại"),
+        h("div", {class:"script"}, c.lines.map(l => h("div", {class:"row"}, spk(l.t), h("p", {class:"grow"}, h("b", {class:"who who-" + l.s}, speakerName(l.s) + ": "), l.t))))),
+      h("p", {class:"small muted", style:"margin:0"}, "Luyện thêm: nghe lại và nói đuổi theo từng câu (shadowing), chú ý những câu chứa đáp án."),
+      h("div", {class:"actions"}, h("button", {class:"btn primary", type:"button", onclick:() => { stopSpeaking(); nextTalk(); renderTalks(); window.scrollTo({top:0}); }}, "Bài tiếp")));
+  }
+  root.replaceChildren(hd, listenSwitch(), sheet);
+}
+
+/* ============================================================
+   TRÒ CHƠI: Ghép cặp và Xếp chữ
+   ============================================================ */
+const gm = {mode:"match", tag:"all", cards:null, left:[], right:[], selL:null, selR:null, matched:[], wrong:null, mistakes:0, start:0, end:0, sp:null, streak:0};
+let gmTimer = null;
+function gamePool(){ return allVocab().filter(v => (gm.tag === "all" || v.tags.includes(gm.tag)) && v.vi && v.vi.length <= 48); }
+function newMatch(){
+  const pool = shuffle(gamePool()).slice(0, 6);
+  Object.assign(gm, {cards:pool, left:shuffle(pool.map(v => v.id)), right:shuffle(pool.map(v => v.id)), selL:null, selR:null, matched:[], wrong:null, mistakes:0, start:Date.now(), end:0});
+  clearInterval(gmTimer);
+  gmTimer = setInterval(() => { const el = $("#gm-timer"); if(!el || gm.end){ return; } el.textContent = mmss((Date.now() - gm.start) / 1000); }, 1000);
+}
+function pickMatch(side, id){
+  if(gm.end || gm.wrong || gm.matched.includes(id)) return;
+  if(side === "L") gm.selL = gm.selL === id ? null : id; else gm.selR = gm.selR === id ? null : id;
+  if(gm.selL && gm.selR){
+    if(gm.selL === gm.selR){
+      gm.matched.push(gm.selL);
+      const v = gm.cards.find(x => x.id === gm.selL);
+      if(v && engine() !== "none") speak(v.w, false);
+      gm.selL = gm.selR = null;
+      if(gm.matched.length === gm.cards.length){
+        gm.end = Date.now(); clearInterval(gmTimer);
+        const sec = Math.round((gm.end - gm.start) / 1000), key = "match:" + gm.tag;
+        if(!S.games[key] || sec < S.games[key]) S.games[key] = sec;
+        bump(); save();
+      }
+    }else{
+      gm.mistakes++; gm.wrong = [gm.selL, gm.selR]; renderGame();
+      setTimeout(() => { gm.wrong = null; gm.selL = gm.selR = null; renderGame(); }, 650);
+      return;
+    }
+  }
+  renderGame();
+}
+function spellPool(){ return gamePool().filter(v => /^[a-z]{4,12}$/i.test(v.w)); }
+function newSpell(){
+  const pool = spellPool(); if(!pool.length){ gm.sp = null; return; }
+  let v;
+  do{ v = pool[Math.floor(Math.random() * pool.length)]; }while(pool.length > 1 && gm.sp && v.id === gm.sp.id);
+  const letters = v.w.toLowerCase().split("");
+  let bank;
+  do{ bank = shuffle(letters.map((c, i) => ({c, i}))); }while(bank.map(x => x.c).join("") === letters.join(""));
+  gm.sp = {id:v.id, w:v.w.toLowerCase(), bank, picked:[], state:null};
+}
+function checkSpell(){
+  const sp = gm.sp; if(!sp) return;
+  const ok = sp.picked.map(x => x.c).join("") === sp.w;
+  sp.state = ok ? "ok" : "bad";
+  if(ok){ gm.streak++; if(engine() !== "none") speak(sp.w, false); bump(); const key = "spell:" + gm.tag; if(gm.streak > (S.games[key] || 0)){ S.games[key] = gm.streak; } save(); }
+  else gm.streak = 0;
+  renderGame();
+}
+function renderGame(){
+  const root = $("#v-game");
+  const hd = head("Trò chơi", "Ôn từ nhẹ nhàng mà vẫn nhớ: ghép từ với nghĩa thật nhanh, hoặc xếp chữ cái thành từ đúng. Chọn bộ thẻ bạn muốn ôn.");
+  const tags = [["all","Tất cả"]].concat(Object.keys(TAGS).filter(t => t !== "mine" || S.custom.length).map(t => [t, TAGS[t]]));
+  const bar = h("div", {class:"toolbar"}, seg([["match","Ghép cặp"],["spell","Xếp chữ"]], gm.mode, k => { gm.mode = k; gm.cards = null; gm.sp = null; clearInterval(gmTimer); renderGame(); }, "Trò chơi"));
+  const chipRow = h("div", {style:"margin-bottom:14px"}, chips(tags, gm.tag, t => { gm.tag = t; gm.cards = null; gm.sp = null; gm.streak = 0; clearInterval(gmTimer); renderGame(); }));
+  let sheet;
+  if(gm.mode === "match"){
+    if(!gm.cards) newMatch();
+    if(gm.cards.length < 3){ root.replaceChildren(hd, bar, chipRow, h("p", {class:"notice"}, "Bộ thẻ này chưa đủ từ để chơi.")); return; }
+    const best = S.games["match:" + gm.tag];
+    const byId = id => gm.cards.find(x => x.id === id);
+    const cls = (id, side) => "mt" + (side === "L" ? " en" : "") + (gm.matched.includes(id) ? " done" : "") + ((side === "L" ? gm.selL : gm.selR) === id ? " sel" : "") + (gm.wrong && gm.wrong[side === "L" ? 0 : 1] === id ? " bad" : "");
+    sheet = h("article", {class:"sheet plain"},
+      h("div", {class:"progress"}, h("span", {}, "Ghép " + gm.matched.length + "/" + gm.cards.length), h("span", {}, "Sai " + gm.mistakes),
+        h("span", {class:"timer", id:"gm-timer", style:"margin-left:auto"}, mmss(((gm.end || Date.now()) - gm.start) / 1000)),
+        best ? h("span", {class:"small muted"}, "Kỷ lục " + mmss(best)) : null),
+      h("div", {class:"mgrid"},
+        h("div", {class:"mcol"}, gm.left.map(id => h("button", {class:cls(id, "L"), type:"button", disabled:gm.matched.includes(id), onclick:() => pickMatch("L", id)}, byId(id).w))),
+        h("div", {class:"mcol"}, gm.right.map(id => h("button", {class:cls(id, "R"), type:"button", disabled:gm.matched.includes(id), onclick:() => pickMatch("R", id)}, byId(id).vi)))),
+      gm.end ? h("div", {class:"fb ok"}, h("p", {class:"fb-t"}, "Xong trong " + mmss((gm.end - gm.start) / 1000) + ", sai " + gm.mistakes + " lần"),
+        S.games["match:" + gm.tag] === Math.round((gm.end - gm.start) / 1000) ? h("p", {}, "Kỷ lục mới cho bộ thẻ này!") : null) : null,
+      h("div", {class:"actions"}, h("button", {class:gm.end ? "btn primary" : "btn ghost", type:"button", onclick:() => { gm.cards = null; renderGame(); }}, "Ván mới")));
+  }else{
+    if(!gm.sp) newSpell();
+    if(!gm.sp){ root.replaceChildren(hd, bar, chipRow, h("p", {class:"notice"}, "Bộ thẻ này không có từ đơn nào để xếp chữ. Hãy chọn bộ khác.")); return; }
+    const sp = gm.sp, v = allVocab().find(x => x.id === sp.id), ex0 = v.ex[0];
+    const best = S.games["spell:" + gm.tag];
+    sheet = h("article", {class:"sheet"},
+      h("div", {class:"progress"}, h("span", {}, "Chuỗi đúng: " + gm.streak), best ? h("span", {class:"small muted"}, "Kỷ lục " + best) : null),
+      h("p", {class:"label"}, "Xếp các chữ cái thành từ có nghĩa"),
+      h("p", {class:"meaning"}, v.vi),
+      h("p", {class:"vi"}, rich(ex0[0], {blank:true})),
+      h("div", {class:"zone", "aria-label":"Từ của bạn"},
+        sp.picked.length ? sp.picked.map((t, k) => h("button", {class:"tile letter in", type:"button", disabled:sp.state === "ok", onclick:() => { sp.picked.splice(k, 1); sp.bank.push(t); sp.state = null; renderGame(); }}, t.c))
+          : h("span", {class:"ph"}, "Bấm các chữ cái bên dưới…")),
+      sp.state === "ok" ? null : h("div", {class:"bank"}, sp.bank.map((t, k) => h("button", {class:"tile letter", type:"button", onclick:() => {
+        sp.bank.splice(k, 1); sp.picked.push(t); sp.state = null;
+        if(!sp.bank.length) checkSpell(); else renderGame();
+      }}, t.c))),
+      sp.state ? h("div", {class:"fb " + (sp.state === "ok" ? "ok" : "bad")},
+        h("p", {class:"fb-t"}, sp.state === "ok" ? "Chính xác: " + v.w : "Chưa đúng. Thử đổi vị trí vài chữ."),
+        sp.state === "ok" ? h("div", {class:"row"}, h("p", {class:"fb-s grow"}, rich(ex0[0])), spk(ex0[0])) : null) : null,
+      h("div", {class:"actions"},
+        sp.state === "ok" ? h("button", {class:"btn primary", type:"button", onclick:() => { newSpell(); renderGame(); }}, "Từ tiếp")
+          : [h("button", {class:"btn ghost sm", type:"button", onclick:() => { sp.bank = sp.bank.concat(sp.picked); sp.picked = []; sp.state = null; renderGame(); }}, "Xếp lại"),
+             h("button", {class:"btn ghost sm", type:"button", onclick:() => { gm.streak = 0; sp.picked = sp.w.split("").map((c, i) => ({c, i})); sp.bank = []; sp.state = "ok"; renderGame(); }}, "Xem đáp án")]));
+  }
+  root.replaceChildren(hd, bar, chipRow, sheet);
+}
+
+/* ============================================================
+   TIẾN ĐỘ: điểm yếu, hoạt động, thi thử, sao lưu, cài đặt
+   ============================================================ */
+const pg = {code:"", restore:"", pending:null, err:""};
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; if(cur === "tien-do") renderStatsPage(); updateInstallBanner(); });
+function isStandalone(){ try{ return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; }catch(e){ return false; } }
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function updateInstallBanner(){
+  const b = $("#install-banner"); if(!b) return;
+  let coarse = false; try{ coarse = window.matchMedia("(pointer: coarse)").matches; }catch(e){}
+  const show = !IN_CLAUDE && coarse && !isStandalone() && !P.hideInstall;
+  b.hidden = !show;
+  if(!show) return;
+  b.replaceChildren(h("span", {class:"grow"}, "Thêm trang vào Màn hình chính để mở như ứng dụng và không bị trình duyệt xóa mất tiến độ."),
+    installEvt ? h("button", {class:"btn primary sm", type:"button", onclick:doInstall}, "Cài đặt") : h("a", {class:"btn sm", href:"#tien-do"}, "Cách làm"),
+    h("button", {class:"btn ghost sm", type:"button", onclick:() => { P.hideInstall = true; savePrefs(); updateInstallBanner(); }}, "Ẩn"));
+}
+async function doInstall(){
+  if(!installEvt) return;
+  try{ installEvt.prompt(); await installEvt.userChoice; }catch(e){}
+  installEvt = null; updateInstallBanner(); if(cur === "tien-do") renderStatsPage();
+}
+function exportCode(){ return "TTC1:" + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); }
+function importCode(code){
+  const raw = String(code).trim().replace(/^TTC1:/, "").replace(/\s+/g, "");
+  const obj = JSON.parse(decodeURIComponent(escape(atob(raw))));
+  if(!obj || typeof obj !== "object" || !obj.srs) throw new Error("bad");
+  return normalize(obj);
+}
+async function copyText(text, ta){
+  try{ await navigator.clipboard.writeText(text); toast("Đã sao chép mã sao lưu. Hãy dán vào ghi chú hoặc gửi cho chính mình."); }
+  catch(e){ if(ta){ ta.focus(); ta.select(); } toast("Không sao chép tự động được. Mã đã được chọn sẵn, hãy bấm Sao chép."); }
+}
+function downloadText(name, text){
+  try{
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], {type:"text/plain;charset=utf-8"})); a.download = name;
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }catch(e){ toast("Không tải được file trên trình duyệt này. Hãy dùng Sao chép mã."); }
+}
+function prepareRestore(){
+  try{ pg.pending = importCode(pg.restore); pg.err = ""; }
+  catch(e){ pg.pending = null; pg.err = "Mã không hợp lệ. Hãy dán đúng toàn bộ mã, bắt đầu bằng TTC1:"; }
+  renderStatsPage();
+}
+function topicRows(){
+  const sum = ids => ids.reduce((a, id) => { const st = S.q[id]; if(st){ a.r += st.r; a.w += st.w; } return a; }, {r:0, w:0});
+  const rows = [];
+  for(const t of Object.keys(TOPICS)) rows.push(Object.assign({label:"Ngữ pháp · " + TOPICS[t], go:() => { P.quizSrc = "gram:" + t; savePrefs(); qz.list = null; mk.list = null; location.hash = "#trac-nghiem"; }}, sum(GRAMMAR.filter(g => g.t === t).map(g => g.id))));
+  for(const t of Object.keys(TAGS)){ if(t === "mine") continue;
+    rows.push(Object.assign({label:"Từ vựng · " + TAGS[t], go:() => { P.quizSrc = "tag:" + t; savePrefs(); qz.list = null; mk.list = null; location.hash = "#trac-nghiem"; }}, sum(VOCAB.filter(v => v.tags.includes(t)).map(v => v.id)))); }
+  rows.push(Object.assign({label:"Nghe · Part 2", go:() => { P.listenMode = "p2"; savePrefs(); location.hash = "#hoi-dap"; }}, sum(PART2.map(p => p.id))));
+  rows.push(Object.assign({label:"Nghe · Part 3–4", go:() => { P.listenMode = "p34"; savePrefs(); location.hash = "#hoi-dap"; }}, sum(TALKS.flatMap(c => c.qs.map((_, k) => c.id + "-q" + k)))));
+  rows.push(Object.assign({label:"Đọc · Part 7", go:() => { location.hash = "#doc-hieu"; }}, sum(READING.flatMap(r => r.qs.map((_, k) => r.id + "-q" + k)))));
+  rows.forEach(r => { r.n = r.r + r.w; r.acc = r.n ? r.r / r.n : 0; });
+  return rows.filter(r => r.n >= 3).sort((a, b) => a.acc - b.acc);
+}
+function renderStatsPage(){
+  const root = $("#v-stats");
+  const c = counts();
+  let R = 0, W = 0; Object.values(S.q).forEach(st => { R += st.r || 0; W += st.w || 0; });
+  const tiles = h("div", {class:"tiles"},
+    [[c.learning + c.known, "thẻ đã học"], [c.known, "từ đã thuộc"], [streak(), "ngày liên tiếp"], [R + W ? Math.round(R / (R + W) * 100) + "%" : "–", "câu trả lời đúng"],
+     [Object.keys(S.read).length + "/" + READING.length, "bài đọc Part 7"], [Object.keys(S.talk).length + "/" + TALKS.length, "bài nghe Part 3–4"]]
+      .map(([n, l]) => h("div", {class:"tile-stat"}, h("b", {}, String(n)), h("span", {}, l))));
+  const rows = topicRows();
+  const weak = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Điểm yếu cần luyện"),
+    rows.length ? h("ul", {class:"weak"}, rows.slice(0, 8).map(r => h("li", {},
+      h("div", {class:"weak-top"}, h("span", {class:"grow"}, r.label), h("span", {class:"small muted"}, Math.round(r.acc * 100) + "% đúng · " + r.n + " câu")),
+      h("div", {class:"wbar"}, h("i", {class:r.acc < 0.6 ? "lo" : r.acc < 0.8 ? "mid" : "hi", style:"width:" + Math.max(4, Math.round(r.acc * 100)) + "%"})),
+      h("button", {class:"btn ghost sm", type:"button", onclick:r.go}, "Luyện nhóm này"))))
+      : h("p", {class:"muted", style:"margin:0"}, "Làm vài vòng Trắc nghiệm, Đọc hiểu và Nghe hiểu để trang tìm ra nhóm bạn hay sai."));
+  const days = [];
+  for(let i = 29; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); days.push([ds(d), S.days[ds(d)] || 0, d]); }
+  const max = Math.max(1, ...days.map(x => x[1]));
+  const act = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Hoạt động 30 ngày qua"),
+    h("div", {class:"act", role:"img", "aria-label":"Số lượt học mỗi ngày trong 30 ngày"}, days.map(([k, n, d]) => h("div", {class:"act-col", title:d.getDate() + "/" + (d.getMonth() + 1) + ": " + n + " lượt"},
+      h("i", {class:(k === today() ? "today" : "") + (n ? "" : " zero"), style:"height:" + (n ? Math.max(8, Math.round(n / max * 100)) : 3) + "%"})))),
+    h("div", {class:"act-axis small muted"}, h("span", {}, days[0][2].getDate() + "/" + (days[0][2].getMonth() + 1)), h("span", {}, "Hôm nay")),
+    h("p", {class:"small muted", style:"margin:0"}, "Mỗi cột là số lượt học trong ngày (chấm thẻ, trả lời câu hỏi, hoàn thành bài)."));
+  const mocks = S.mocks.slice(-10).reverse();
+  const bestMock = S.mocks.reduce((b, m) => Math.max(b, m.s), 0);
+  const mockBox = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Lịch sử thi thử Part 5"),
+    mocks.length ? [h("p", {class:"small muted", style:"margin:0"}, "Cao nhất: " + bestMock + "/30 · đã thi " + S.mocks.length + " lần"),
+      h("ul", {class:"weak"}, mocks.map(m => { const d = new Date(m.t); return h("li", {},
+        h("div", {class:"weak-top"}, h("span", {class:"grow"}, d.getDate() + "/" + (d.getMonth() + 1) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes())), h("span", {class:"small muted"}, m.s + "/" + m.n + " · " + mmss(m.sec))),
+        h("div", {class:"wbar"}, h("i", {class:m.s / m.n < 0.77 ? (m.s / m.n < 0.6 ? "lo" : "mid") : "hi", style:"width:" + Math.round(m.s / m.n * 100) + "%"}))); }))]
+      : h("p", {class:"muted", style:"margin:0"}, "Chưa thi lần nào. "),
+    h("div", {class:"actions"}, h("button", {class:"btn primary sm", type:"button", onclick:() => { location.hash = "#trac-nghiem"; startMock(); }}, "Thi thử ngay")));
+  const lastB = P.lastBackup ? new Date(P.lastBackup) : null;
+  const codeTa = pg.code ? h("textarea", {id:"backup-code", readonly:true, rows:"3", class:"code", "aria-label":"Mã sao lưu"}) : null;
+  if(codeTa) codeTa.value = pg.code;
+  const restoreTa = h("textarea", {id:"restore-code", rows:"3", class:"code", placeholder:"Dán mã sao lưu (bắt đầu bằng TTC1:) vào đây", "aria-label":"Mã khôi phục", oninput:e => { pg.restore = e.target.value; }});
+  restoreTa.value = pg.restore;
+  const backup = h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Sao lưu và chuyển tiến độ"),
+    h("p", {style:"margin:0"}, IN_CLAUDE ? "Trên claude.ai, tiến độ đã tự lưu vào tài khoản. Bạn vẫn có thể tạo mã để chuyển tiến độ sang bản GitHub." : "Bản GitHub lưu tiến độ trong trình duyệt của máy này. Xóa lịch sử, đổi máy, hoặc Safari tự dọn sau 7 ngày không mở đều có thể làm mất tiến độ. Hãy sao lưu mỗi tuần."),
+    h("p", {class:"small muted", style:"margin:0"}, lastB ? "Lần sao lưu gần nhất: " + lastB.getDate() + "/" + (lastB.getMonth() + 1) + "/" + lastB.getFullYear() : "Bạn chưa sao lưu lần nào."),
+    h("div", {class:"actions"},
+      h("button", {class:"btn primary sm", type:"button", onclick:() => { pg.code = exportCode(); P.lastBackup = Date.now(); savePrefs(); renderStatsPage(); }}, "Tạo mã sao lưu"),
+      pg.code ? h("button", {class:"btn sm", type:"button", onclick:() => copyText(pg.code, $("#backup-code"))}, "Sao chép mã") : null,
+      pg.code && !IN_CLAUDE ? h("button", {class:"btn sm", type:"button", onclick:() => downloadText("tu-trong-cau-sao-luu-" + today() + ".txt", pg.code)}, "Tải file sao lưu") : null),
+    codeTa,
+    h("div", {class:"sub"}, h("h3", {}, "Khôi phục từ mã hoặc file"),
+      restoreTa,
+      h("div", {class:"actions", style:"margin-top:8px"},
+        h("button", {class:"btn sm", type:"button", onclick:prepareRestore}, "Kiểm tra mã"),
+        IN_CLAUDE ? null : h("label", {class:"btn ghost sm filebtn"}, "Chọn file", h("input", {type:"file", accept:".txt,.json,text/plain", onchange:e => {
+          const f = e.target.files && e.target.files[0]; if(!f) return;
+          const fr = new FileReader(); fr.onload = () => { pg.restore = String(fr.result); prepareRestore(); }; fr.readAsText(f);
+        }}))),
+      pg.err ? h("p", {class:"err"}, pg.err) : null,
+      pg.pending ? h("div", {class:"fb warn"},
+        h("p", {class:"fb-t"}, "Thay toàn bộ tiến độ hiện tại bằng bản sao lưu này?"),
+        h("p", {}, "Bản sao lưu có " + Object.keys(pg.pending.srs).length + " thẻ đã học, " + pg.pending.custom.length + " từ tự thêm" + (pg.pending.updated ? ", lưu lúc " + new Date(pg.pending.updated).toLocaleString("vi-VN") : "") + ". Tiến độ đang có trên máy này sẽ bị thay thế."),
+        h("div", {class:"actions"},
+          h("button", {class:"btn primary sm", type:"button", onclick:() => { S = pg.pending; pg.pending = null; pg.restore = ""; fc.queue = null; qz.list = null; save(); toast("Đã khôi phục tiến độ."); renderStatsPage(); }}, "Khôi phục"),
+          h("button", {class:"btn sm", type:"button", onclick:() => { pg.pending = null; renderStatsPage(); }}, "Hủy"))) : null));
+  const install = IN_CLAUDE ? null : h("article", {class:"sheet plain"}, h("p", {class:"label"}, "Cài lên màn hình chính"),
+    isStandalone() ? h("p", {style:"margin:0"}, "Bạn đang mở trang như một ứng dụng. Tiến độ được giữ an toàn hơn, nhưng vẫn nên sao lưu mỗi tuần.")
+      : [installEvt ? h("div", {class:"actions"}, h("button", {class:"btn primary sm", type:"button", onclick:doInstall}, "Cài đặt ứng dụng")) : null,
+         h("ul", {class:"steps"},
+           h("li", {}, h("b", {}, "iPhone (Safari): "), "bấm nút Chia sẻ ở thanh dưới, chọn \"Thêm vào MH chính\", rồi bấm Thêm."),
+           h("li", {}, h("b", {}, "Android (Chrome): "), "bấm dấu ⋮ góc trên, chọn \"Thêm vào màn hình chính\" hoặc \"Cài đặt ứng dụng\".")),
+         h("p", {class:"small muted", style:"margin:0"}, "Sau khi cài, mở trang từ biểu tượng trên màn hình chính. Trang chạy toàn màn hình và Safari không tự xóa dữ liệu.")]);
+  root.replaceChildren(head("Tiến độ", "Bạn đang mạnh và yếu ở đâu, lịch sử thi thử, và cách giữ tiến độ an toàn."),
+    tiles, h("div", {class:"stack", style:"margin-top:16px"}, weak, mockBox, act, backup, install));
+}
+
+/* ============================================================
    8. LỘ TRÌNH 900 — cách học, chiến thuật từng Part, việc mỗi ngày
    ============================================================ */
 const PLAN_TASKS = [
   ["Ôn hết thẻ đến hạn trước khi học từ mới", "#on-the", "Thẻ ghi nhớ"],
   ["Học từ mới theo mục tiêu, gõ đáp án thay vì chỉ nhìn", "#on-the", "Thẻ ghi nhớ"],
   ["1 vòng Trắc nghiệm 10 câu, đọc kỹ giải thích câu sai", "#trac-nghiem", "Trắc nghiệm"],
-  ["15 phút nghe: Nghe chép hoặc Hỏi – Đáp, rồi shadowing 3 câu", "#nghe-chep", "Nghe chép"],
+  ["15 phút nghe: 1 bài Nghe hiểu (Part 2 hoặc 3–4), rồi shadowing 3 câu", "#hoi-dap", "Nghe hiểu"],
   ["Tự đặt 3 câu thật về công việc của bạn với từ vừa học", "#dat-cau", "Đặt câu"],
-  ["Đọc 1 bài Part 7 bấm giờ, thêm từ lạ vào Kho từ", "#kho-tu", "Kho từ"]
+  ["Làm 1 bài Đọc hiểu (Part 7) bấm giờ, thêm từ lạ vào Kho từ", "#doc-hieu", "Đọc hiểu"]
 ];
 const PHASES = [
   {t:"Chặng 1 · 550 → 700", time:"khoảng 2–3 tháng", items:[
@@ -2936,8 +4591,8 @@ function renderGuide(){
 }
 const VIEWS = {
   "on-the":["cards", renderCards], "trac-nghiem":["quiz", renderQuiz], "ghep-cau":["order", renderOrder],
-  "nghe-chep":["dict", renderDict], "hoi-dap":["part2", renderP2], "dat-cau":["write", renderWrite], "kho-tu":["lib", renderLib],
-  "lo-trinh":["guide", renderGuide]
+  "nghe-chep":["dict", renderDict], "hoi-dap":["part2", renderListen], "dat-cau":["write", renderWrite], "kho-tu":["lib", renderLib],
+  "lo-trinh":["guide", renderGuide], "doc-hieu":["read", renderRead], "tro-choi":["game", renderGame], "tien-do":["stats", renderStatsPage]
 };
 let cur = "on-the";
 function route(){
@@ -2969,6 +4624,8 @@ document.addEventListener("keydown", e => {
   if(cur === "on-the" && fc.queue && fc.queue.length){
     if(!fc.flipped && (e.key === " " || e.key === "Enter")){ e.preventDefault(); flip(); }
     else if(fc.flipped && ["1","2","3","4"].includes(e.key)) rate(["again","hard","good","easy"][+e.key - 1]);
+  }else if(cur === "trac-nghiem" && mk.list && !mk.done){
+    if(["1","2","3","4"].includes(e.key)) mkChoose(+e.key - 1);
   }else if(cur === "trac-nghiem" && qz.list && qz.i < qz.list.length){
     const answered = qz.picked !== null || !!qz.res;
     if(!answered && P.quizType === "choose" && ["1","2","3","4"].includes(e.key)) choose(+e.key - 1);
@@ -2979,7 +4636,8 @@ window.addEventListener("hashchange", route);
 try{ if(hasBrowserTTS) window.speechSynthesis.onvoiceschanged = () => { renderVoicePanel(); }; }catch(e){}
 
 loadLocal(); loadPrefs(); updateSpeakUI();
-route(); renderStats();
+route(); renderStats(); updateInstallBanner();
+try{ if(!IN_CLAUDE && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }catch(e){}
 initCloud(); initAI(); initTTS();
 </script>
 
