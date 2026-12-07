@@ -4455,7 +4455,7 @@ function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (naviga
 function updateInstallBanner(){
   const b = $("#install-banner"); if(!b) return;
   let coarse = false; try{ coarse = window.matchMedia("(pointer: coarse)").matches; }catch(e){}
-  const show = !IN_CLAUDE && coarse && !isStandalone() && !P.hideInstall;
+  const show = cur === "trang-chu" && !IN_CLAUDE && coarse && !isStandalone() && !P.hideInstall;
   b.hidden = !show;
   if(!show) return;
   b.replaceChildren(h("span", {class:"grow"}, "Thêm trang vào Màn hình chính để mở như ứng dụng và không bị trình duyệt xóa mất tiến độ."),
@@ -4736,6 +4736,7 @@ function route(){
   const pg = PAGES[k] || PAGES["trang-chu"];
   document.body.dataset.page = pg.c;
   $("#bar-title").textContent = k === "trang-chu" ? "" : pg.name;
+  updateInstallBanner();
   VIEWS[k][1]();
   if(changed) window.scrollTo({top:0});
 }
