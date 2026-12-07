@@ -21,8 +21,8 @@
 </head>
 <body>
 <style>
-/* Layout: one centered column (max 860px) — header with today's numbers, a tab strip of practice modes,
-   then the active exercise on a "vở ô ly" sheet (grid paper + red margin line, mực tím ink). */
+/* Layout: an app — a slim sticky bar, a home page of coloured tiles, and one page per mode.
+   Each page has its own colour (--c-*), the exercises sit on a "vở ô ly" sheet (grid paper + red margin line). */
 :root{
   --bg:#F3F4FA; --surface:#FFFFFF; --grid:#ECEAF7; --margin:#E07070;
   --ink:#1C1A2E; --muted:#615E7E; --line:#DCD9EB;
@@ -33,6 +33,12 @@
   --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --f-read:"Source Serif 4",Georgia,"Times New Roman",serif;
   --r:14px;
+  --c-home:#5A3BC6; --c-home-s:#ECE7FC;   --c-cards:#5A3BC6; --c-cards-s:#ECE7FC;
+  --c-quiz:#1F5FD1; --c-quiz-s:#E3ECFC;   --c-read:#0E7C74; --c-read-s:#DDF3F0;
+  --c-listen:#B24E08; --c-listen-s:#FCEBDD; --c-dict:#B4307A; --c-dict-s:#FBE4F0;
+  --c-order:#5E7D0F; --c-order-s:#EDF4DA; --c-game:#1B7C35; --c-game-s:#DFF3E4;
+  --c-write:#C2393B; --c-write-s:#FBE5E5; --c-lib:#0A7EA4; --c-lib-s:#DDF1F8;
+  --c-stats:#3E5C76; --c-stats-s:#E4EBF1; --c-guide:#A35F00; --c-guide-s:#FBEFD9;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -41,6 +47,12 @@
     --violet:#AB97FF; --violet-soft:#2A234E; --on-violet:#140E30;
     --red:#FF7B7B; --red-soft:#3A1D24; --green:#55D39A; --green-soft:#15302A;
     --amber:#F0B45C; --amber-soft:#36290F; --hl:#6B5A10;
+    --c-home:#AB97FF; --c-home-s:#2A234E;   --c-cards:#AB97FF; --c-cards-s:#2A234E;
+    --c-quiz:#7EA8FF; --c-quiz-s:#1A2A4D;   --c-read:#4FD1C5; --c-read-s:#123532;
+    --c-listen:#FFA25C; --c-listen-s:#3D2512; --c-dict:#F27DBB; --c-dict-s:#3D1A2D;
+    --c-order:#B5D861; --c-order-s:#26300F; --c-game:#5FD47E; --c-game-s:#143222;
+    --c-write:#FF8A80; --c-write-s:#3D1C1C; --c-lib:#5CCBEF; --c-lib-s:#12303B;
+    --c-stats:#9DB7D1; --c-stats-s:#1E2A35; --c-guide:#F0B45C; --c-guide-s:#36290F;
     color-scheme:dark;
   }
 }
@@ -50,6 +62,12 @@
   --violet:#AB97FF; --violet-soft:#2A234E; --on-violet:#140E30;
   --red:#FF7B7B; --red-soft:#3A1D24; --green:#55D39A; --green-soft:#15302A;
   --amber:#F0B45C; --amber-soft:#36290F; --hl:#6B5A10;
+    --c-home:#AB97FF; --c-home-s:#2A234E;   --c-cards:#AB97FF; --c-cards-s:#2A234E;
+    --c-quiz:#7EA8FF; --c-quiz-s:#1A2A4D;   --c-read:#4FD1C5; --c-read-s:#123532;
+    --c-listen:#FFA25C; --c-listen-s:#3D2512; --c-dict:#F27DBB; --c-dict-s:#3D1A2D;
+    --c-order:#B5D861; --c-order-s:#26300F; --c-game:#5FD47E; --c-game-s:#143222;
+    --c-write:#FF8A80; --c-write-s:#3D1C1C; --c-lib:#5CCBEF; --c-lib-s:#12303B;
+    --c-stats:#9DB7D1; --c-stats-s:#1E2A35; --c-guide:#F0B45C; --c-guide-s:#36290F;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -58,30 +76,80 @@ body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 
-/* header */
-.top{padding-block:20px 4px}
-.top-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 24px}
-.brand{display:flex;gap:12px;align-items:center;min-width:0}
-.logo{flex:none;width:46px;height:46px;display:block;filter:drop-shadow(0 2px 6px rgba(60,30,150,.25))}
-.brand h1{font-family:var(--f-display);font-weight:800;font-size:1.65rem;letter-spacing:-.02em;margin:0;line-height:1.1}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+/* Mỗi trang một màu: route() đặt body[data-page], trang đó lấy --violet từ màu riêng của nó. */
+body[data-page]{--violet:var(--c-p);--violet-soft:var(--c-p-s)}
+body[data-page="home"]{--c-p:var(--c-home);--c-p-s:var(--c-home-s)}
+body[data-page="cards"]{--c-p:var(--c-cards);--c-p-s:var(--c-cards-s)}
+body[data-page="quiz"]{--c-p:var(--c-quiz);--c-p-s:var(--c-quiz-s)}
+body[data-page="read"]{--c-p:var(--c-read);--c-p-s:var(--c-read-s)}
+body[data-page="listen"]{--c-p:var(--c-listen);--c-p-s:var(--c-listen-s)}
+body[data-page="dict"]{--c-p:var(--c-dict);--c-p-s:var(--c-dict-s)}
+body[data-page="order"]{--c-p:var(--c-order);--c-p-s:var(--c-order-s)}
+body[data-page="game"]{--c-p:var(--c-game);--c-p-s:var(--c-game-s)}
+body[data-page="write"]{--c-p:var(--c-write);--c-p-s:var(--c-write-s)}
+body[data-page="lib"]{--c-p:var(--c-lib);--c-p-s:var(--c-lib-s)}
+body[data-page="stats"]{--c-p:var(--c-stats);--c-p-s:var(--c-stats-s)}
+body[data-page="guide"]{--c-p:var(--c-guide);--c-p-s:var(--c-guide-s)}
+
+/* thanh trên cùng */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:13}
+.appbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.appbar-in{display:flex;align-items:center;gap:12px;min-height:58px;padding-block:8px}
+.brand{display:flex;gap:10px;align-items:center;min-width:0;text-decoration:none;color:var(--ink);flex:none}
+.logo{flex:none;width:36px;height:36px;display:block}
+.brand-name{font-family:var(--f-display);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
+.bar-title{flex:1;min-width:0;font-weight:700;color:var(--violet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-title:not(:empty)::before{content:"/";color:var(--muted);opacity:.5;margin-right:10px;font-weight:400}
+.hbtns{display:flex;gap:6px;align-items:center;flex:none;margin-left:auto}
+.sync{font-size:.78rem;color:var(--muted);margin-right:6px}
 .sync::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--muted);margin-right:6px;vertical-align:middle}
 .sync.cloud::before{background:var(--green)}
-.stats{display:flex;gap:22px;flex-wrap:wrap}
-.stat{display:flex;flex-direction:column}
-.stat b{font-family:var(--f-display);font-weight:800;font-size:1.45rem;line-height:1.05;font-variant-numeric:tabular-nums}
-.stat span{font-size:.74rem;color:var(--muted)}
+@media (max-width:640px){
+  .sync{display:none}
+  body:not([data-page="home"]) .brand-name{display:none}
+  .bar-title:not(:empty)::before{display:none}
+  .hbtns .btn{padding:.35rem .55rem;font-size:.8rem}
+}
 
-/* tabs */
-.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-top:14px}
-.tabs::-webkit-scrollbar{display:none}
-.tabs a{padding:.7rem .8rem;white-space:nowrap;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;border-bottom:2.5px solid transparent;margin-bottom:-1px}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current="page"]{color:var(--violet);border-color:var(--violet)}
+main{padding-block:20px 64px}
+/* đầu mỗi trang: dải màu riêng, nút về trang chủ */
+.phead{background:var(--violet-soft);border-radius:18px;padding:14px 20px 18px;margin-bottom:18px;position:relative;overflow:hidden}
+.phead::after{content:"";position:absolute;right:-48px;top:-56px;width:180px;height:180px;border-radius:50%;background:var(--violet);opacity:.12;pointer-events:none}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:.85rem;font-weight:600;color:var(--violet);text-decoration:none;margin-bottom:10px;position:relative;z-index:1}
+.back:hover{text-decoration:underline}
+.phead-row{display:flex;gap:14px;align-items:flex-start;position:relative;z-index:1}
+.phead-row>.grow{flex:1;min-width:0}
+.phead-ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--violet);color:var(--on-violet);display:grid;place-items:center}
+.phead h2{font-family:var(--f-display);font-weight:800;font-size:1.55rem;margin:0 0 4px;letter-spacing:-.015em;text-wrap:balance;line-height:1.15}
+.phead p{margin:0;color:var(--muted);max-width:64ch}
+@media (max-width:540px){.phead{padding:12px 16px 16px}.phead-ic{width:40px;height:40px;border-radius:12px}.phead h2{font-size:1.3rem}}
 
-main{padding-block:22px 64px}
-.vhead h2{font-family:var(--f-display);font-weight:800;font-size:1.5rem;margin:0 0 4px;letter-spacing:-.015em;text-wrap:balance}
-.vhead p{margin:0 0 16px;color:var(--muted);max-width:64ch}
+/* trang chủ */
+.hero{background-color:var(--violet);color:var(--on-violet);border-radius:22px;padding:24px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:center;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px}
+.hero .label{color:inherit;opacity:.8}
+.hero-title{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.2rem);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.hero p{margin:0 0 16px;opacity:.88}
+.hero .btn{border-color:transparent}
+.hero .btn.primary{background:var(--on-violet);color:var(--violet)}
+.hero .btn.ghost{background:transparent;color:var(--on-violet);border:1px solid currentColor}
+.hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hstat{background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column}
+.hstat b{font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1.05;font-variant-numeric:tabular-nums}
+.hstat span{font-size:.78rem;opacity:.85}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding:20px}}
+.hgroup{margin-top:26px}
+.hgroup h3{font-family:var(--f-display);font-weight:700;font-size:1.1rem;margin:0 0 10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile-link{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:16px;background:var(--tcs);color:var(--ink);text-decoration:none;border:1.5px solid transparent;transition:transform .15s,border-color .15s;min-height:156px}
+.tile-link:hover{transform:translateY(-2px);border-color:var(--tc)}
+.tile-link:focus-visible{outline:2px solid var(--tc)}
+.tile-ic{width:42px;height:42px;border-radius:12px;background:var(--tc);color:var(--on-violet);display:grid;place-items:center;margin-bottom:4px}
+.tile-name{font-weight:700;font-size:1.05rem}
+.tile-desc{font-size:.85rem;color:var(--muted);flex:1}
+.tile-meta{font-size:.8rem;font-weight:700;color:var(--tc)}
+@media (prefers-reduced-motion:reduce){.tile-link{transition:none}.tile-link:hover{transform:none}}
+@media (max-width:540px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile-link{min-height:150px;padding:13px}.tile-desc{font-size:.8rem}}
 .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.28rem .75rem;font-weight:500;font-size:.85rem;cursor:pointer}
@@ -259,7 +327,6 @@ kbd{font:500 .68rem var(--f-body);border:1px solid currentColor;border-radius:4p
 .err{color:var(--red);margin:0}
 .foot{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--muted);font-size:.85rem}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:10px;font-size:.9rem;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.hbtns{display:flex;gap:6px;align-self:center;flex-wrap:wrap}
 .stack{display:flex;flex-direction:column;gap:16px}
 .banner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
 .banner .grow{flex:1;min-width:200px}
@@ -348,40 +415,18 @@ input[type="range"]{width:100%;accent-color:var(--violet)}
 body:not(.speaking) .stop-tts{display:none}
 </style>
 
-<header class="top">
-  <div class="wrap">
-    <div class="top-in">
-      <div class="brand">
+<header class="appbar">
+  <div class="wrap appbar-in">
+      <a class="brand" href="#trang-chu" aria-label="Từ Trong Câu: về trang chủ">
         <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><clipPath id="logo-clip"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#logo-clip)"><rect width="64" height="64" fill="#5A3BC6"/><rect y="8" width="64" height="0.8" fill="#FFFFFF" fill-opacity="0.1"/><rect y="16" width="64" height="0.8" fill="#FFFFFF" fill-opacity="0.1"/><rect y="48" width="64" height="0.8" fill="#FFFFFF" fill-opacity="0.1"/><rect y="56" width="64" height="0.8" fill="#FFFFFF" fill-opacity="0.1"/><rect x="13.5" width="2.2" height="64" fill="#FF8E8E" fill-opacity="0.95"/><rect x="22" y="18" width="13" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><rect x="38" y="18" width="14" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><rect x="22" y="29" width="8" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><rect x="33" y="27.5" width="21" height="9" rx="3.5" fill="#FFE47A"/><rect x="22" y="40" width="16" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.95"/><rect x="41" y="44.2" width="12" height="2.6" rx="1.3" fill="#FFFFFF" fill-opacity="0.95"/></g></svg>
-        <div>
-          <h1>Từ Trong Câu</h1>
-          <p>Học từ vựng và ngữ pháp qua câu thật · <span id="sync" class="sync">Lưu trên trình duyệt này</span></p>
-        </div>
+        <span class="brand-name">Từ Trong Câu</span>
+      </a>
+      <span id="bar-title" class="bar-title"></span>
+      <div class="hbtns">
+        <span id="sync" class="sync">Lưu trên trình duyệt này</span>
+        <button id="voice-btn" class="btn sm" type="button" aria-expanded="false" aria-controls="voice-panel">Giọng đọc</button>
+        <button id="remind-btn" class="btn sm" type="button" aria-expanded="false" aria-controls="remind-panel">Nhắc học</button>
       </div>
-      <div class="stats" aria-label="Tiến độ hôm nay">
-        <div class="stat"><b id="st-today">0</b><span>thẻ cần học hôm nay</span></div>
-        <div class="stat" title="Từ bạn đã bắt đầu học nhưng chưa qua đủ 4 lần ôn"><b id="st-learning">0</b><span>từ đang học</span></div>
-        <div class="stat" title="Nhớ được qua khoảng 4 lần ôn, cách nhau 1, 3, 7, 14 ngày"><b><span id="st-known">0</span><span class="muted" style="font-size:.9rem;font-weight:600">/<span id="st-total">0</span></span></b><span>từ đã thuộc</span></div>
-        <div class="stat"><b id="st-streak">0</b><span>ngày học liên tiếp</span></div>
-        <div class="hbtns">
-          <button id="voice-btn" class="btn sm" type="button" aria-expanded="false" aria-controls="voice-panel">Giọng đọc</button>
-          <button id="remind-btn" class="btn sm" type="button" aria-expanded="false" aria-controls="remind-panel">Nhắc học</button>
-        </div>
-      </div>
-    </div>
-    <nav class="tabs" aria-label="Chế độ luyện tập">
-      <a href="#on-the">Thẻ ghi nhớ</a>
-      <a href="#trac-nghiem">Trắc nghiệm</a>
-      <a href="#doc-hieu">Đọc hiểu</a>
-      <a href="#hoi-dap">Nghe hiểu</a>
-      <a href="#nghe-chep">Nghe chép</a>
-      <a href="#ghep-cau">Ghép câu</a>
-      <a href="#tro-choi">Trò chơi</a>
-      <a href="#dat-cau">Đặt câu</a>
-      <a href="#kho-tu">Kho từ</a>
-      <a href="#tien-do">Tiến độ</a>
-      <a href="#lo-trinh">Lộ trình 900</a>
-    </nav>
   </div>
 </header>
 
@@ -389,7 +434,8 @@ body:not(.speaking) .stop-tts{display:none}
   <div id="install-banner" class="notice banner" hidden></div>
   <div id="voice-panel" hidden></div>
   <div id="remind-panel" hidden></div>
-  <section id="v-cards"></section>
+  <section id="v-home"></section>
+  <section id="v-cards" hidden></section>
   <section id="v-quiz" hidden></section>
   <section id="v-order" hidden></section>
   <section id="v-dict" hidden></section>
@@ -2904,6 +2950,22 @@ const ICONS = {
   speaker:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
   play:'<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>'
 };
+{
+  const pi = p => '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  Object.assign(ICONS, {
+    cards:pi('<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'),
+    quiz:pi('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>'),
+    read:pi('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'),
+    listen:pi('<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>'),
+    dict:pi('<path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/>'),
+    order:pi('<rect x="3" y="4" width="8" height="6" rx="1.5"/><rect x="13" y="4" width="8" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/>'),
+    game:pi('<rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><path d="M15.5 11.5h.01M18 14h.01"/>'),
+    write:pi('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'),
+    lib:pi('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+    stats:pi('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+    guide:pi('<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>')
+  });
+}
 function icon(n){ const t = document.createElement("template"); t.innerHTML = ICONS[n]; return t.content.firstChild; }
 function spk(text, slow){
   return h("button", {class:"spk", type:"button", "data-say":plain(text), "data-slow":slow ? "1" : null, "aria-label":"Nghe câu: " + plain(text), title:"Nghe"}, icon("speaker"));
@@ -2958,7 +3020,15 @@ function blankInput(id, ans, value, onEnter, onInput, state){
   inp.value = value || "";
   return inp;
 }
-function head(title, desc){ return h("div", {class:"vhead"}, h("h2", {}, title), h("p", {}, desc)); }
+/* Đầu mỗi trang: nút về trang chủ, biểu tượng và màu của trang đang mở. */
+function head(title, desc){
+  const pg = PAGES[cur] || {};
+  return h("div", {class:"phead"},
+    h("a", {class:"back", href:"#trang-chu"}, "← Trang chủ"),
+    h("div", {class:"phead-row"},
+      pg.ic ? h("span", {class:"phead-ic", "aria-hidden":"true"}, icon(pg.ic)) : null,
+      h("div", {class:"grow"}, h("h2", {}, title), h("p", {}, desc))));
+}
 function chips(items, cur, onPick){
   return h("div", {class:"chips", role:"group"}, items.map(([k, label]) =>
     h("button", {class:"chip", type:"button", "aria-pressed":String(k === cur), onclick:() => onPick(k)}, label)));
@@ -3272,14 +3342,16 @@ function counts(){
   const newAvail = Math.min(Math.max(0, npd() - intro), all.length - started);
   return {due, newAvail, known, learning:started - known, total:all.length};
 }
+/* Số liệu "hôm nay" nằm ở trang chủ; chỉ cập nhật khi các ô đó đang có trên trang. */
 function renderStats(){
   const c = counts();
-  $("#st-today").textContent = c.due + c.newAvail;
-  $("#st-learning").textContent = c.learning;
+  const set = (id, v) => { const el = document.getElementById(id); if(el) el.textContent = v; };
+  set("st-today", c.due + c.newAvail);
+  set("st-learning", c.learning);
+  set("st-known", c.known);
+  set("st-total", c.total);
+  set("st-streak", streak());
   if(!$("#remind-panel").hidden) renderRemindPanel();
-  $("#st-known").textContent = c.known;
-  $("#st-total").textContent = c.total;
-  $("#st-streak").textContent = streak();
 }
 function record(id, ok){
   const st = S.q[id] || {r:0, w:0};
@@ -4595,24 +4667,94 @@ function renderGuide(){
   root.replaceChildren(head("Lộ trình 900", "Cách học để nhớ lâu, chiến thuật từng Part và việc cần làm mỗi ngày. Mục tiêu 900 cần đều đặn hơn là học dồn."),
     h("div", {class:"stack"}, plan, phases, princ, parts));
 }
+/* ============================================================
+   TRANG CHỦ — phần hôm nay và các ô lối vào từng trang
+   ============================================================ */
+const PAGES = {
+  "trang-chu":{name:"Trang chủ", c:"home"},
+  "on-the":{name:"Thẻ ghi nhớ", c:"cards", ic:"cards", desc:"Học từ qua câu thật, ôn đúng lúc sắp quên."},
+  "kho-tu":{name:"Kho từ", c:"lib", ic:"lib", desc:"Tra cứu mọi thẻ, thêm từ của riêng bạn."},
+  "tro-choi":{name:"Trò chơi", c:"game", ic:"game", desc:"Ghép cặp từ với nghĩa, xếp chữ thành từ."},
+  "trac-nghiem":{name:"Trắc nghiệm", c:"quiz", ic:"quiz", desc:"Part 5 có giải thích, thi thử 30 câu trong 10 phút."},
+  "doc-hieu":{name:"Đọc hiểu", c:"read", ic:"read", desc:"Bài Part 7 có đồng hồ, tô vàng câu chứa đáp án."},
+  "hoi-dap":{name:"Nghe hiểu", c:"listen", ic:"listen", desc:"Part 2 hỏi đáp, Part 3–4 hội thoại nhiều giọng."},
+  "nghe-chep":{name:"Nghe chép", c:"dict", ic:"dict", desc:"Nghe một câu rồi gõ lại từng từ."},
+  "ghep-cau":{name:"Ghép câu", c:"order", ic:"order", desc:"Xếp từ thành câu đúng trật tự."},
+  "dat-cau":{name:"Đặt câu", c:"write", ic:"write", desc:"Tự viết câu với từ đang học."},
+  "tien-do":{name:"Tiến độ", c:"stats", ic:"stats", desc:"Điểm yếu, lịch sử thi thử, sao lưu tiến độ."},
+  "lo-trinh":{name:"Lộ trình 900", c:"guide", ic:"guide", desc:"Cách học nhớ lâu và việc cần làm mỗi ngày."}
+};
+const HOME_GROUPS = [
+  ["Học từ vựng", ["on-the","kho-tu","tro-choi"]],
+  ["Luyện đề TOEIC", ["trac-nghiem","doc-hieu","hoi-dap","nghe-chep"]],
+  ["Viết câu", ["ghep-cau","dat-cau"]],
+  ["Theo dõi", ["tien-do","lo-trinh"]]
+];
+function tileMeta(k, c){
+  const planDone = (Array.isArray(S.plan[today()]) ? S.plan[today()] : []).filter(Boolean).length;
+  switch(k){
+    case "on-the": return (c.due + c.newAvail) ? (c.due + c.newAvail) + " thẻ cần học hôm nay" : "Đã ôn xong hôm nay";
+    case "kho-tu": return c.total + " thẻ · " + c.known + " đã thuộc";
+    case "tro-choi": return S.games["match:all"] ? "Kỷ lục ghép cặp " + mmss(S.games["match:all"]) : "2 trò chơi";
+    case "trac-nghiem": return S.mocks.length ? "Thi thử cao nhất " + S.mocks.reduce((b, m) => Math.max(b, m.s), 0) + "/30" : GRAMMAR.length + " câu ngữ pháp";
+    case "doc-hieu": return "Đã làm " + Object.keys(S.read).length + "/" + READING.length + " bài";
+    case "hoi-dap": return "Đã nghe " + Object.keys(S.talk).length + "/" + TALKS.length + " hội thoại";
+    case "nghe-chep": return "Câu từ thẻ và hội thoại";
+    case "ghep-cau": return ORDER.length + " câu mẫu";
+    case "dat-cau": return S.writes.length ? S.writes.length + " câu đã viết" : (aiState === "off" ? "Tự viết, so với câu mẫu" : "AI chấm và sửa câu");
+    case "tien-do": return P.lastBackup ? "Sao lưu " + new Date(P.lastBackup).toLocaleDateString("vi-VN") : "Chưa sao lưu tiến độ";
+    case "lo-trinh": return "Việc hôm nay " + planDone + "/" + PLAN_TASKS.length;
+  }
+  return "";
+}
+function renderHome(){
+  const root = $("#v-home");
+  const c = counts(), hr = new Date().getHours();
+  const todo = c.due + c.newAvail;
+  const planDone = (Array.isArray(S.plan[today()]) ? S.plan[today()] : []).filter(Boolean).length;
+  const hero = h("section", {class:"hero", "aria-label":"Hôm nay"},
+    h("div", {},
+      h("p", {class:"label"}, hr < 11 ? "Chào buổi sáng" : hr < 18 ? "Chào buổi chiều" : "Chào buổi tối"),
+      h("h2", {class:"hero-title"}, todo ? "Hôm nay có " + todo + " thẻ chờ bạn" : "Bạn đã ôn xong thẻ hôm nay"),
+      h("p", {}, todo ? "Ôn thẻ đến hạn trước, rồi chọn một phần luyện đề bên dưới. Mục tiêu 900 cần học đều mỗi ngày." : "Làm thêm một bài Đọc hiểu hoặc Nghe hiểu để giữ nhịp nhé."),
+      h("div", {class:"actions"},
+        h("a", {class:"btn primary", href:"#on-the"}, todo ? "Bắt đầu ôn thẻ" : "Mở thẻ ghi nhớ"),
+        h("a", {class:"btn ghost", href:"#lo-trinh"}, "Việc hôm nay " + planDone + "/" + PLAN_TASKS.length))),
+    h("div", {class:"hero-stats"},
+      h("div", {class:"hstat"}, h("b", {id:"st-today"}, String(todo)), h("span", {}, "thẻ cần học hôm nay")),
+      h("div", {class:"hstat"}, h("b", {id:"st-streak"}, String(streak())), h("span", {}, "ngày học liên tiếp")),
+      h("div", {class:"hstat", title:"Từ đã bắt đầu học nhưng chưa qua đủ 4 lần ôn"}, h("b", {id:"st-learning"}, String(c.learning)), h("span", {}, "từ đang học")),
+      h("div", {class:"hstat", title:"Nhớ được qua khoảng 4 lần ôn, cách nhau 1, 3, 7, 14 ngày"}, h("b", {}, h("span", {id:"st-known"}, String(c.known)), h("span", {style:"font-size:.95rem;opacity:.75"}, "/", h("span", {id:"st-total"}, String(c.total)))), h("span", {}, "từ đã thuộc"))));
+  const groups = HOME_GROUPS.map(([title, keys]) => h("section", {class:"hgroup"}, h("h3", {}, title),
+    h("div", {class:"tgrid"}, keys.map(k => {
+      const p = PAGES[k];
+      return h("a", {class:"tile-link", href:"#" + k, style:"--tc:var(--c-" + p.c + ");--tcs:var(--c-" + p.c + "-s)"},
+        h("span", {class:"tile-ic", "aria-hidden":"true"}, icon(p.ic)),
+        h("span", {class:"tile-name"}, p.name),
+        h("span", {class:"tile-desc"}, p.desc),
+        h("span", {class:"tile-meta"}, tileMeta(k, c)));
+    }))));
+  root.replaceChildren(hero, ...groups);
+}
 const VIEWS = {
+  "trang-chu":["home", renderHome],
   "on-the":["cards", renderCards], "trac-nghiem":["quiz", renderQuiz], "ghep-cau":["order", renderOrder],
   "nghe-chep":["dict", renderDict], "hoi-dap":["part2", renderListen], "dat-cau":["write", renderWrite], "kho-tu":["lib", renderLib],
   "lo-trinh":["guide", renderGuide], "doc-hieu":["read", renderRead], "tro-choi":["game", renderGame], "tien-do":["stats", renderStatsPage]
 };
-let cur = "on-the";
+let cur = "trang-chu";
 function route(){
   let k = location.hash.slice(1);
-  if(!VIEWS[k]) k = "on-the";
-  if(k !== cur) stopSpeaking();
+  if(!VIEWS[k]) k = "trang-chu";
+  const changed = k !== cur;
+  if(changed) stopSpeaking();
   cur = k;
   for(const [key, [id]] of Object.entries(VIEWS)) $("#v-" + id).hidden = key !== k;
-  document.querySelectorAll(".tabs a").forEach(a => {
-    const on = a.getAttribute("href") === "#" + k;
-    if(on){ a.setAttribute("aria-current", "page"); try{ a.scrollIntoView({block:"nearest", inline:"nearest"}); }catch(e){} }
-    else a.removeAttribute("aria-current");
-  });
+  const pg = PAGES[k] || PAGES["trang-chu"];
+  document.body.dataset.page = pg.c;
+  $("#bar-title").textContent = k === "trang-chu" ? "" : pg.name;
   VIEWS[k][1]();
+  if(changed) window.scrollTo({top:0});
 }
 function rerender(){ VIEWS[cur][1](); }
 
